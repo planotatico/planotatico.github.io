@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark light">
 <title>Plano Tático — Estudos para Concursos</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -516,7 +517,7 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 
 /* flashcards */
 .fcTopo{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fcCard{border:1px solid var(--line,#2c2c2c);border-radius:14px;padding:18px 16px;min-height:140px;background:color-mix(in srgb,var(--ink) 4%,var(--surface,#151515));color:var(--ink,#ede6d3);font-size:18px;line-height:1.5;margin:10px 0}
+.fcCard{border:1px solid var(--line,#2c2c2c);border-radius:14px;padding:18px 16px;min-height:140px;background:var(--surface,#151515);background:color-mix(in srgb,var(--ink) 4%,var(--surface,#151515));color:var(--ink,#ede6d3);font-size:18px;line-height:1.5;margin:10px 0}
 .fcCard hr{border:0;border-top:1px dashed var(--gold,#d4a72c);margin:14px 0}
 .fcV{color:var(--ink,#ede6d3)}
 .fcNotas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -3063,7 +3064,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 60, PAGES = "https://planotatico.github.io/";
+const APP_V = 61, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
