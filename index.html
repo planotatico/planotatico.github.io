@@ -1519,7 +1519,7 @@ function timerCard(full){
     <div class="bar2" aria-hidden="true"><i id="tmBar" style="width:${Math.min(100,d/META_DIA*100).toFixed(1)}%"></i></div>
     <div class="muted" id="tmInfo">Hoje ${hm(d)} de 4h · semana ${hm(w)} de 20h</div>
     ${seletorAtiv("tm")}
-    <div class="row" style="flex-wrap:wrap"><button class="btn" id="tmToggle">${run?"Pausar":"Iniciar"}</button>${full?`<button class="btn small ghost" data-tmadd="900">+15 min</button><button class="btn small ghost" data-tmadd="-900">−15 min</button><button class="btn small danger" id="tmZero">Zerar hoje</button>`:""}</div>
+    <div class="row" style="flex-wrap:wrap"><button class="btn" id="tmToggle">${run?"Pausar":"Iniciar"}</button>${(() => { const a = (S.tm.cur||{}).a, x = a && byId(a); return x && !(S.t[a]||{}).f ? `<button class="btn small" id="tmFim" title="Marca o assunto escolhido como estudado e programa as revisões">Concluído</button>` : ""; })()}${full?`<button class="btn small ghost" data-tmadd="900">+15 min</button><button class="btn small ghost" data-tmadd="-900">−15 min</button><button class="btn small danger" id="tmZero">Zerar hoje</button>`:""}</div>
     <div class="muted">Pause em qualquer interrupção: só conta tempo de estudo de verdade. A contagem continua mesmo com o app fechado.</div></section>`;
   return h;
 }
@@ -2455,6 +2455,14 @@ function bind(){
   v.querySelectorAll("[data-evz]").forEach(el => el.onclick = () => { const s = evS(el.dataset.evz); s.q = 0; s.ac = 0; s.up = Date.now(); save(); evRe(); });
   v.querySelectorAll("[data-esub]").forEach(el => el.onchange = () => { const [id, i] = el.dataset.esub.split("|"); const s = subS(id); s.ok[Number(i)] = el.checked; s.up = Date.now(); save(); const ab = [...v.querySelectorAll("details")].map(d => d.open); render(); [...document.getElementById("view").querySelectorAll("details")].forEach((d, k) => { if (ab[k]) d.open = true; }); });
   const tg = v.querySelector("#tmToggle"); if (tg) tg.onclick = () => { if (S.tm.run){ tmStop(); toast("Pausado: "+hm(tmDay(today()))+" hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast((S.tm.cur||{}).m ? "Cronômetro rodando: " + nomeAtiv(S.tm.cur.m) : "Cronômetro rodando. Escolha a matéria para o gráfico de atividades"); } render(); };
+  const tf = v.querySelector("#tmFim"); if (tf) tf.onclick = () => { // conclui a aula do cronômetro sem sair da tela
+    const id = (S.tm.cur||{}).a, x = id && byId(id); if (!x) return;
+    if (regraLivre()){ const s = st(id); s.f = today(); s.d48 = s.d7 = s.d30 = false; } else if (!terminar(id)) return;
+    const rodava = !!S.tm.run; if (rodava) tmStop();
+    const m = x[I_MAT], nx = nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f); if (nx) tmTroca(m, nx[I_ID]);
+    save(); render(); toast(`${x[I_AULA] || "Aula"} concluída · revisões programadas` + (rodava ? ". Cronômetro pausado" : ""));
+    fcPosAula(id, () => { closeDlgQuiet(); render(); });
+  };
   const tmM = v.querySelector("#tmM"); if (tmM) tmM.onchange = () => { const m = tmM.value, x = MAT[m] ? (nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === m)) : null; tmTroca(m, x ? x[I_ID] : ""); render(); };
   const tmQ = v.querySelector("#tmQ"); if (tmQ) tmQ.onchange = () => { const ia = !!S.tm.run; if (ia) tmStop(); const c = S.tm.cur || {}; c.qm = tmQ.value; c.a = ""; S.tm.cur = c; if (ia) tmStart(); save(); render(); };
   const tz = v.querySelector("#tmZero"); if (tz){ let arm = 0; tz.onclick = () => {
@@ -3133,7 +3141,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 66, PAGES = "https://planotatico.github.io/";
+const APP_V = 67, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
