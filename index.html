@@ -528,6 +528,9 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .fcLin{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line,#262626);color:inherit;cursor:pointer}
 .fcRes{background:none;color:var(--gold,#d4a72c);font-weight:700}.fcLac{color:var(--gold,#d4a72c);font-weight:700}
 .fcImg{max-width:100%;height:auto;border-radius:8px;margin:6px 0;display:block}
+.tmBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.tmBtns .btn{width:100%;height:46px;min-height:46px;padding:0 10px;font-size:15px;border-radius:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap;margin:0}
+.tmBtns.tm3{margin-top:0}
 </style>
 </head>
 <body>
@@ -1521,7 +1524,8 @@ function timerCard(full){
     <div class="bar2" aria-hidden="true"><i id="tmBar" style="width:${Math.min(100,d/META_DIA*100).toFixed(1)}%"></i></div>
     <div class="muted" id="tmInfo">Hoje ${hm(d)} de 4h · semana ${hm(w)} de 20h</div>
     ${seletorAtiv("tm")}
-    <div class="row" style="flex-wrap:wrap"><button class="btn" id="tmToggle">${run?"Pausar":"Iniciar"}</button>${(() => { const a = (S.tm.cur||{}).a, x = a && byId(a); return x && !(S.t[a]||{}).f ? `<button class="btn small" id="tmFim" title="Marca o assunto escolhido como estudado e programa as revisões">Concluído</button>` : ""; })()}${full?`<button class="btn small ghost" data-tmadd="900">+15 min</button><button class="btn small ghost" data-tmadd="-900">−15 min</button><button class="btn small danger" id="tmZero">Zerar hoje</button>`:""}</div>
+    <div class="tmBtns"><button class="btn" id="tmToggle">${run?"Pausar":"Iniciar"}</button>${(() => { const a = (S.tm.cur||{}).a, x = a && byId(a); return x && !(S.t[a]||{}).f ? `<button class="btn" id="tmFim" title="Marca o assunto escolhido como estudado e programa as revisões">Concluído</button>` : ""; })()}</div>
+    ${full?`<div class="tmBtns tm3"><button class="btn ghost" data-tmadd="900">+15 min</button><button class="btn ghost" data-tmadd="-900">−15 min</button><button class="btn danger" id="tmZero">Zerar hoje</button></div>`:""}
     <div class="muted">Pause em qualquer interrupção: só conta tempo de estudo de verdade. A contagem continua mesmo com o app fechado.</div></section>`;
   return h;
 }
@@ -3143,7 +3147,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 68, PAGES = "https://planotatico.github.io/";
+const APP_V = 69, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
