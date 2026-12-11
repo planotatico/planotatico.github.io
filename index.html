@@ -546,6 +546,7 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .mimg[data-cic],.mascDlg,.mascPromo{position:relative;overflow:visible}
 img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!important;image-rendering:auto}
 .mascPromo{width:120px;height:118px;margin:4px auto 0;position:relative;z-index:2}
+.masc.calado .mimg{width:72px;height:100px}.masc.calado .bal{padding:8px 10px}.masc.calado .bal p{font-size:14px;color:var(--muted)}
 .masc.in{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 0 0;margin:-2px 0 4px}
 .missoes h2{margin-top:2px}
 .missao .mgo{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;flex:1;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -2120,7 +2121,9 @@ function mascSituacao(){
 function mascoteCard(feitas, total){
   const s = mascSituacao(), t = today();
   if (T.length && feitas === total && !S.tm.run) { s.k = "todas"; s.pose = "continencia"; s.tit = "Todas as missões cumpridas"; s.txt = "As " + total + " missões de hoje estão feitas. É assim que se passa em concurso: um dia cumprido de cada vez. Descanse."; s.bt = null; }
-  if (S.mascOk && S.mascOk.d === t && S.mascOk.k === s.k && !MASC_N) return "";
+  if (S.mascOk && S.mascOk.d === t && S.mascOk.k === s.k && !MASC_N)
+    return `<div class="masc in calado" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para uma dica" aria-label="Dica do instrutor" data-cic="respira8"><img class="mfr" src="${MASC_FR("respira8", 1)}" alt=""></button>
+    <div class="bal"><p>Toque em mim para uma dica.</p></div></div>`;
   const d = MASC_N ? MASC_DICAS[(MASC_N - 1) % MASC_DICAS.length] : null;
   const pose = d ? d[0] : s.pose, tit = d ? "Dica do instrutor" : s.tit, txt = d ? d[1] : s.txt;
   return `<div class="masc in" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para outra dica" aria-label="Outra dica do instrutor"${MASC_POSE_CIC[pose] ? ` data-cic="${MASC_POSE_CIC[pose]}"` : ""}><img ${MASC_POSE_CIC[pose] ? `class="mfr" src="${MASC_FR(MASC_POSE_CIC[pose], MASC_CHAVE[MASC_POSE_CIC[pose]])}"` : `src="${MASC(pose)}"`} alt=""></button>
@@ -2128,7 +2131,7 @@ function mascoteCard(feitas, total){
     <div class="mbt">${!d && s.bt ? `<button class="btn small" data-masc="${s.bt[1]}">${esc(s.bt[0])}</button>` : ""}${d ? `<button class="btn small ghost" id="mascVolta">Voltar</button>` : `<button class="lk" id="mascOk" data-k="${s.k}">Entendido</button>`}</div></div></div>`;
 }
 function mascBind(v){
-  const im = v.querySelector("#mascImg"); if (im){ im.onclick = () => { MASC_N++; render(); }; if (im.dataset.cic) mascAnim(im, im.dataset.cic, 124); }
+  const im = v.querySelector("#mascImg"); if (im){ im.onclick = () => { MASC_N++; render(); }; if (im.dataset.cic) mascAnim(im, im.dataset.cic, im.closest(".calado") ? 94 : 124); }
   const vb = v.querySelector("#mascVolta"); if (vb) vb.onclick = () => { MASC_N = 0; render(); };
   const ok = v.querySelector("#mascOk"); if (ok) ok.onclick = () => { S.mascOk = {d: today(), k: ok.dataset.k}; save(); render(); };
   v.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { const el = $({rev:"secRev", aula:"secAula", tm:"secTimer"}[b.dataset.ir]); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); });
@@ -3259,7 +3262,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 73, PAGES = "https://planotatico.github.io/";
+const APP_V = 74, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
