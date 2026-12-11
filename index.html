@@ -1120,9 +1120,27 @@ const N_UNID = {"cfo": 139, "pmgosd": 139, "prf": 117, "cbmgo": 60, "cbmgocad": 
 for (const k in CONC) CONC[k].nT = N_UNID[k] || 0;
 const CONT_SRC = {pmgosd: "cfo", cbmgocad: "cbmgo"}, CONT = {}, CONT_ESP = {};
 const contSrc = c => CONT_SRC[c] || c;
+const CONTX = {}; // conteúdo bruto de cada concurso: T (edital) e, quando houver, TE (aulas do Estratégia na ordem do curso)
+function contEscolhe(src, p){ // escolhe a estrutura do plano pela plataforma do aluno e leva o progresso junto
+  const x = CONTX[src]; if (!x) return; try { p = p || plat(); } catch(e){ p = "estrategia"; }
+  const est = p === "estrategia" && Array.isArray(x.TE) && x.TE.length;
+  for (const k in CONC) if (contSrc(k) === src) CONC[k].T = est ? x.TE : (x.T || []);
+  if (contSrc(cargoAtual()) === src) T = CONC[cargoAtual()].T;
+  if (x.MIGE && typeof S !== "undefined" && S && S.t) estrMigra(src, x.MIGE, est ? "est" : "ed");
+}
+function estrMigra(src, mig, para){ // mig: unidade do edital -> aula do Estratégia
+  S.estr = S.estr || {}; if ((S.estr[src] || "ed") === para) return;
+  const porA = {}; for (const u in mig) (porA[mig[u]] = porA[mig[u]] || []).push(u);
+  const R = ["d48", "d7", "d30"];
+  if (para === "est"){ for (const a in porA){ const us = porA[a].map(u => S.t[u]); if (us.some(s => !s || !s.f) || (S.t[a] || {}).f) continue; const sa = st(a); sa.f = us.map(s => s.f).sort().pop(); for (const k of R) if (us.every(s => s[k])) sa[k] = true; } }
+  else for (const u in mig){ const sa = S.t[mig[u]]; if (!sa || !sa.f || (S.t[u] || {}).f) continue; const su = st(u); su.f = sa.f; for (const k of R) if (sa[k]) su[k] = true; }
+  for (const d in (S.q || {})) for (const r of S.q[d]) if (r.a){ if (para === "est" && mig[r.a]) r.a = mig[r.a]; else if (para === "ed" && porA[r.a]) r.a = porA[r.a][0]; }
+  S.estr[src] = para; save();
+}
 function contAplica(c, r){
   const src = contSrc(c), x = (r && r.x) || {};
-  for (const k in CONC) if (contSrc(k) === src) CONC[k].T = x.T || [];
+  CONTX[src] = x; if (x.AE) Object.assign(AULA_EST, x.AE);
+  contEscolhe(src);
   if (x.PJ) Object.assign(PJ, x.PJ);
   if (x.EDV) EDV[src] = x.EDV;
   if (x.SUB) SUBT = Object.assign(SUBT || {}, x.SUB);
@@ -1131,7 +1149,7 @@ function contAplica(c, r){
   if (contSrc(cargoAtual()) === src) T = CONC[cargoAtual()].T;
 }
 function contCache(c){ const cf = syncCfg(); if (!cf) return false; try { const o = JSON.parse(localStorage.getItem("pt.cont." + contSrc(c)) || "null"); if (o && o.u === cf.u && o.r){ contAplica(c, o.r); return true; } } catch(e){} return false; }
-function contLimpa(){ try { Object.keys(localStorage).filter(k => k.startsWith("pt.cont.") || k.startsWith("pt.deck.")).forEach(k => localStorage.removeItem(k)); } catch(e){} for (const k in CONC) CONC[k].T = []; T = []; for (const k in PJ) delete PJ[k]; for (const k in EDV) delete EDV[k]; SUBT = null; for (const k in SUBEST) delete SUBEST[k]; for (const k in CONT) delete CONT[k]; }
+function contLimpa(){ for (const k in CONTX) delete CONTX[k]; try { Object.keys(localStorage).filter(k => k.startsWith("pt.cont.") || k.startsWith("pt.deck.")).forEach(k => localStorage.removeItem(k)); } catch(e){} for (const k in CONC) CONC[k].T = []; T = []; for (const k in PJ) delete PJ[k]; for (const k in EDV) delete EDV[k]; SUBT = null; for (const k in SUBEST) delete SUBEST[k]; for (const k in CONT) delete CONT[k]; }
 function contGaranta(c, forcar){
   c = c || cargoAtual(); const src = contSrc(c), cf = syncCfg();
   if (!cf) return Promise.resolve(false);
@@ -1320,7 +1338,7 @@ function qzRender(){
     e.preventDefault(); if (!ok) return;
     if (!last){ QZ.step++; qzRender(); return; }
     if (!(CONC[d.cargo] && (CONC[d.cargo].T || []).length)){ toast("Carregando as aulas do concurso… tente de novo em instantes."); contGaranta(d.cargo).then(() => { if (QZ){ aplicaConcurso(d.cargo); qzRender(); } }); return; }
-    aplicaConcurso(d.cargo);
+    contEscolhe(contSrc(d.cargo), d.plat); aplicaConcurso(d.cargo);
     const nivel = qzNivel(d.q), pf = {cargo:d.cargo, motivo:d.motivo.trim(), ident:d.ident, prova:d.prova, semEdital:d.semEdital, leu:d.leu, plat:d.plat, horas:d.horas, dias:d.dias.sort(), q:d.q, dom:d.dom, nivel, feito:today()};
     pf.bl = montaBlocos(pf); S.perfil = pf; delete S.car; QZ = null; limpaCursoLink(); aplicaConcurso(); aplicaMetas(); save();
     $("quiz").classList.remove("on"); QZ = null; tab = "crono"; PLANO_NOVO = true; G = null; render(); try { document.getElementById("main").scrollTop = 0; } catch(e){}
@@ -2420,7 +2438,7 @@ function bind(){
   v.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => { const n = nextRev(b.dataset.rev); if (n){ st(b.dataset.rev)[n.k] = true; save(); render(); toast("Rev "+n.n+" concluída"); } });
   v.querySelectorAll("[data-revfc]").forEach(b => b.onclick = () => revComFlash(b.dataset.revfc));
   v.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { const id = b.dataset.first; if (!terminar(id)) return; render(); toast("Feito. Rev 48h em "+br(add(today(),2))); fcPosAula(id); });
-  v.querySelectorAll("[data-plat]").forEach(b => b.onclick = () => { if (!S.perfil) return; S.perfil.plat = b.dataset.plat; save(); render(); toast("Curso: " + PLATS[b.dataset.plat]); });
+  v.querySelectorAll("[data-plat]").forEach(b => b.onclick = () => { if (!S.perfil) return; S.perfil.plat = b.dataset.plat; contEscolhe(contSrc(cargoAtual())); aplicaConcurso(); save(); render(); toast("Curso: " + PLATS[b.dataset.plat]); });
   const pd = v.querySelector("#plDiag"); if (pd) pd.onclick = abrirDiagnostico;
   const ph = v.querySelector("#plHoje"); if (ph) ph.onclick = () => { tab = "hoje"; render(); try { document.getElementById("main").scrollTop = 0; } catch(e){} };
   v.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openAula(b.dataset.open));
@@ -3115,7 +3133,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 65, PAGES = "https://planotatico.github.io/";
+const APP_V = 66, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
