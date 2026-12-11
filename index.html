@@ -1514,6 +1514,8 @@ const hms = s => { s = Math.floor(s); const h = Math.floor(s/3600), m = Math.flo
 const hm = s => { s = Math.round(s/60); return Math.floor(s/60)+"h"+String(s%60).padStart(2,"0"); };
 function timerCard(full){
   const t = today(), d = tmDay(t), w = tmWeek(), run = !!S.tm.run;
+  { const c = S.tm.cur || {}, x = c.a && byId(c.a); // assunto já concluído e cronômetro parado: passa para a próxima aula da matéria
+    if (!run && x && (S.t[c.a] || {}).f){ const nx = nextOf(x[I_MAT], currentBlock()) || T.find(y => y[I_MAT] === x[I_MAT] && !(S.t[y[I_ID]] || {}).f); if (nx && nx[I_ID] !== c.a){ S.tm.cur = Object.assign({}, c, {a: nx[I_ID]}); save(); } } }
   let h = `<section class="card timer"><div class="row" style="justify-content:space-between;align-items:center"><h2>Horas líquidas</h2><span class="pill ${run?"due":""}">${run?"contando":"pausado"}</span></div>
     <div class="clock" id="tmClock">${hms(d)}</div>
     <div class="bar2" aria-hidden="true"><i id="tmBar" style="width:${Math.min(100,d/META_DIA*100).toFixed(1)}%"></i></div>
@@ -3141,7 +3143,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 67, PAGES = "https://planotatico.github.io/";
+const APP_V = 68, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
