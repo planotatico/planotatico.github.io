@@ -543,6 +543,10 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .masc .mbt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .masc .mbt .lk{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 2px}
 .mascDlg{display:block;height:120px;margin:0 auto -4px}
+.masc.in{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 0 0;margin:-2px 0 4px}
+.missoes h2{margin-top:2px}
+.missao .mgo{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;flex:1;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.missao span.t{flex:1}
 </style>
 </head>
 <body>
@@ -1097,15 +1101,15 @@ function abrirConquistas(){
 function missoes(){
   const t = today(), due = T.filter(x => { const n = nextRev(x[I_ID]); return n && n.d <= t; }).length;
   const novas = T.filter(x => (S.t[x[I_ID]]||{}).f === t).length, h = tmDay(t);
-  const it = [
-    [!due, due ? "Zerar as revisões de hoje (" + due + " pendente" + (due>1?"s":"") + ")" : "Revisões de hoje em dia", "+20 a 35 XP cada"],
-    [novas >= 1, "Estudar 1 aula nova", "+"+XP_AULA+" XP"],
-    [novas >= 2, "Estudar a 2ª aula nova", "+"+XP_AULA+" XP"],
-    [h >= 1800, "30 min líquidos (mantém a sequência)", "sequência"],
-    [h >= META_DIA, "Meta de " + (META_DIA/3600) + "h líquidas (" + hm(h) + ")", "+"+XP_META+" XP bônus"],
+  const it = [ // [feita, texto, recompensa, ação do instrutor]
+    [!due, due ? "Zerar as revisões de hoje (" + due + " pendente" + (due>1?"s":"") + ")" : "Revisões de hoje em dia", "+20 a 35 XP cada", "rev"],
+    [novas >= 1, "Estudar 1 aula nova", "+"+XP_AULA+" XP", "aula"],
+    [novas >= 2, "Estudar a 2ª aula nova", "+"+XP_AULA+" XP", "aula"],
+    [h >= 1800, "30 min líquidos (mantém a sequência)", "sequência", "tm"],
+    [h >= META_DIA, "Meta de " + (META_DIA/3600) + "h líquidas (" + hm(h) + ")", "+"+XP_META+" XP bônus", "tm"],
   ];
   const feitas = it.filter(x => x[0]).length;
-  return `<section class="card"><h2>Missões do dia ${feitas}/${it.length}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span><span class="t">${esc(x[1])}</span><span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
+  return `<section class="card missoes" id="secMissoes">${mascoteCard(feitas, it.length)}<h2>Missões do dia ${feitas}/${it.length}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span>${x[0] || !T.length ? `<span class="t">${esc(x[1])}</span>` : `<button class="t mgo" data-ir="${x[3]}">${esc(x[1])}</button>`}<span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
 }
 
 
@@ -2060,39 +2064,41 @@ const MASC_DICAS = [
 let MASC_N = 0;
 function mascSituacao(){
   const t = today(), dt = new Date(), hr = dt.getHours(), wd = dt.getDay();
-  const g = meuJogo(), pat = g.pat.nome;
+  const pat = "aluno";
   const due = T.map(x => nextRev(x[I_ID])).filter(n => n && n.d <= t), late = due.filter(n => n.d < t).length;
   const pend = Object.keys(fcS().pend || {}).filter(a => byId(a) && (S.t[a]||{}).f).length;
   const feito = tmDay(t), meta = META_DIA, run = !!S.tm.run, b = currentBlock();
   const diaEstudo = S.perfil ? S.perfil.dias.includes(wd) : (wd !== 0 && wd !== 6);
   const saud = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite", pl = (n, a, b2) => n + " " + (n === 1 ? a : b2);
-  if (!T.length) return {k:"sem", pose:"explicando", tit:"Bem-vindo, recruta", txt:"Eu sou o seu instrutor. Faça o diagnóstico para eu montar o seu plano: cargo, horas por dia e o que você já domina.", bt:["Fazer o diagnóstico", "diag"]};
-  if (run) return {k:"run", pose:"correndo", tit:"Em operação", txt:`Isso, ${pat}! Cronômetro rodando. Celular longe, foco total, e só pause se parar de verdade.`};
-  if (late) return {k:"late"+late, pose:"pare", tit:"Alto lá, " + pat, txt:`Você tem ${pl(late, "revisão atrasada", "revisões atrasadas")}. Revisão atrasada é conteúdo indo embora. Execute antes de qualquer aula nova.`, bt:["Ir para as revisões", "rev"]};
+  if (!T.length) return {k:"sem", pose:"explicando", tit:"Bem-vindo, aluno", txt:"Eu sou o seu instrutor. Faça o diagnóstico para eu montar o seu plano: cargo, horas por dia e o que você já domina.", bt:["Fazer o diagnóstico", "diag"]};
+  if (run) return {k:"run", pose:"correndo", tit:"Em operação", txt:`Isso, aluno! Cronômetro rodando. Celular longe, foco total, e só pause se parar de verdade.`};
+  if (late) return {k:"late"+late, pose:"pare", tit:"Alto lá, aluno", txt:`Você tem ${pl(late, "revisão atrasada", "revisões atrasadas")}. Revisão atrasada é conteúdo indo embora. Execute antes de qualquer aula nova.`, bt:["Ir para as revisões", "rev"]};
   if (due.length) return {k:"due"+due.length, pose:"prancheta", tit:saud + ", " + pat, txt:`Tem ${pl(due.length, "revisão", "revisões")} na prancheta de hoje. Primeiro elas, com os flashcards da aula. Depois, aula nova.`, bt:["Ver as revisões", "rev"]};
   if (pend) return {k:"pend"+pend, pose:"apontando-para-voce", tit:"Fixação pendente", txt:`Você deixou ${pl(pend, "fixação", "fixações")} de flashcards para depois. Depois é agora: são poucos minutos.`, bt:["Resolver agora", "fc"]};
-  if (!b) return {k:"fim", pose:"continencia", tit:"Edital fechado", txt:`Parabéns, ${pat}! Agora é manutenção: refazer cadernos com meta de 90%, discursiva e simulados até a prova.`};
+  if (!b) return {k:"fim", pose:"continencia", tit:"Edital fechado", txt:`Parabéns, aluno! Agora é manutenção: refazer cadernos com meta de 90%, discursiva e simulados até a prova.`};
   if (feito >= meta) return {k:"meta", pose:"continencia", tit:"Missão cumprida", txt:`Meta de ${hm(meta)} batida hoje. Missão dada é missão cumprida. Descanse, que amanhã tem mais.`};
   if (!diaEstudo) return {k:"folga", pose:"parado", tit:"Dia de descanso", txt:"Hoje é folga no seu plano. Recarregue as baterias. Se quiser adiantar, só revisões."};
-  if (!feito && hr >= 19) return {k:"tarde0", pose:"apontando-para-voce", tit:"Ei, você", txt:`Já são ${hr}h e o cronômetro está zerado. Ainda dá para cumprir a meta de ${hm(meta)}: comece agora.`, bt:["Iniciar o cronômetro", "tm"]};
+  if (!feito && hr >= 19) return {k:"tarde0", pose:"apontando-para-voce", tit:"Ei, aluno", txt:`Já são ${hr}h e o cronômetro está zerado. Ainda dá para cumprir a meta de ${hm(meta)}: comece agora.`, bt:["Iniciar o cronômetro", "tm"]};
   if (!feito) return {k:"zero", pose:"acenando", tit:saud + ", " + pat, txt:`Sua missão de hoje: ${hm(meta)} líquidas. Revisões em dia, então é aula nova. Inicie o cronômetro e bora.`, bt:["Iniciar o cronômetro", "tm"]};
   if (hr >= 18 && feito < meta / 2) return {k:"metade", pose:"megafone", tit:"Cobre suas metas", txt:`Você fez ${hm(feito)} de ${hm(meta)}. Faltam ${hm(meta - feito)}. Meta não se negocia: termine a missão.`, bt:["Voltar ao cronômetro", "tm"]};
-  if (!feitasHoje()) return {k:"aula", pose:"professor-com-bastao", tit:"Aula nova", txt:`Revisões em dia, ${pat}. Agora a aula nova de hoje. Terminou? Toque em Terminei e fixe com os flashcards.`, bt:["Ver a aula nova", "aula"]};
+  if (!feitasHoje()) return {k:"aula", pose:"professor-com-bastao", tit:"Aula nova", txt:`Revisões em dia, aluno. Agora a aula nova de hoje. Terminou? Toque em Terminei e fixe com os flashcards.`, bt:["Ver a aula nova", "aula"]};
   return {k:"ok", pose:"joinha", tit:"Bom trabalho", txt:`${hm(feito)} de ${hm(meta)} hoje. Mantenha o ritmo e feche a meta.`};
 }
-function mascoteCard(){
+function mascoteCard(feitas, total){
   const s = mascSituacao(), t = today();
+  if (T.length && feitas === total && !S.tm.run) { s.k = "todas"; s.pose = "continencia"; s.tit = "Todas as missões cumpridas"; s.txt = "As " + total + " missões de hoje estão feitas. É assim que se passa em concurso: um dia cumprido de cada vez. Descanse."; s.bt = null; }
   if (S.mascOk && S.mascOk.d === t && S.mascOk.k === s.k && !MASC_N) return "";
   const d = MASC_N ? MASC_DICAS[(MASC_N - 1) % MASC_DICAS.length] : null;
   const pose = d ? d[0] : s.pose, tit = d ? "Dica do instrutor" : s.tit, txt = d ? d[1] : s.txt;
-  return `<section class="masc" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para outra dica" aria-label="Outra dica do instrutor"><img src="${MASC(pose)}" alt=""></button>
+  return `<div class="masc in" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para outra dica" aria-label="Outra dica do instrutor"><img src="${MASC(pose)}" alt=""></button>
     <div class="bal" aria-live="polite"><small>${esc(tit)}</small><p>${esc(txt)}</p>
-    <div class="mbt">${!d && s.bt ? `<button class="btn small" data-masc="${s.bt[1]}">${esc(s.bt[0])}</button>` : ""}${d ? `<button class="btn small ghost" id="mascVolta">Voltar</button>` : `<button class="lk" id="mascOk" data-k="${s.k}">Entendido</button>`}</div></div></section>`;
+    <div class="mbt">${!d && s.bt ? `<button class="btn small" data-masc="${s.bt[1]}">${esc(s.bt[0])}</button>` : ""}${d ? `<button class="btn small ghost" id="mascVolta">Voltar</button>` : `<button class="lk" id="mascOk" data-k="${s.k}">Entendido</button>`}</div></div></div>`;
 }
 function mascBind(v){
   const im = v.querySelector("#mascImg"); if (im) im.onclick = () => { MASC_N++; render(); };
   const vb = v.querySelector("#mascVolta"); if (vb) vb.onclick = () => { MASC_N = 0; render(); };
   const ok = v.querySelector("#mascOk"); if (ok) ok.onclick = () => { S.mascOk = {d: today(), k: ok.dataset.k}; save(); render(); };
+  v.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { const el = $({rev:"secRev", aula:"secAula", tm:"secTimer"}[b.dataset.ir]); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); });
   v.querySelectorAll("[data-masc]").forEach(b => b.onclick = () => {
     const a = b.dataset.masc, alvo = {rev:"secRev", fc:"secFc", aula:"secAula", tm:"secTimer"}[a];
     if (a === "tm"){ const tg = $("tmToggle"); if (tg && !S.tm.run){ tg.click(); return; } }
@@ -2103,7 +2109,7 @@ function mascBind(v){
 function vHoje(){
   const t = today(), dt = new Date();
   const due = T.map(x => ({x, n: nextRev(x[I_ID])})).filter(o => o.n && o.n.d <= t).sort((a,b)=> a.n.d < b.n.d ? -1 : 1);
-  let h = mascoteCard() + testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + provaCard() + missoes() + waCard() + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
+  let h = missoes() + testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + provaCard() + waCard() + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
   if (!due.length) h += `<div class="empty">Nenhuma revisão vencida. Pode ir direto para a aula nova.</div>`;
   for (const o of due){
     const late = o.n.d < t;
@@ -3220,7 +3226,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 70, PAGES = "https://planotatico.github.io/";
+const APP_V = 71, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
