@@ -1678,35 +1678,38 @@ function fcCloze(txt, extra){ // nota de omissão do Anki ({{c1::resposta::dica}
   });
 }
 function fcOpcoesMat(sel){ return `<option value="">Geral (sem matéria)</option>` + Object.keys(MAT).map(m => `<option value="${m}" ${m === sel ? "selected" : ""}>${esc(nomeAtiv(m))}</option>`).join(""); }
-function fcPalavras(t){ return new Set(String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\bfe publica/g, "fepublica").replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !/^(arts?|parte|partes|disposicoes|gerais|geral|preliminares|sobre|para|como|entre|outros|outras|lei|seus|suas|pelo|pela|demais|especie|especies|nocoes|conceito|aula|resumo|questoes|crimes|crime|contra|praticados|direito|direitos|estatuto|criminal|criminais|penal|penais|processual|processuais|constitucional|constitucionais|constitucionalidade|constituicao|emprego|relacoes|entre|atos)$/.test(w)).map(w => w.slice(0, 6))); }
-const FC_SIN = {sujeit:["juiz","acusad","defens","assist"], jurisd:["compet"], delito:["teoria","crime"], pessoa:["vida","honra","lesoes","liberd","pericl","rixa"], patrim:["furto","roubo","dano","apropr","estelio","recept","usurpa"], coorde:["conjun","sintax"], subord:["conjun","sintax"], classe:["substa","adjeti","advérb","adverb","pronom","verbos","numera","preposi","artigo"], sintax:["sintax"], semant:["semant"], textos:["tipolo","coesao"], interp:["tipolo"], reescr:["coesao","sintax"], prisao:["prisao"], busca:["prova"], apreen:["prova"], provas:["prova"], licita:["licita","contrat","fase","habili","julgam"], improb:["improb","prescr"], agente:["agente","provim","direit","regime"], tortur:["tortur"]};
+function fcPalavras(t){ return new Set(String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\bfe publica/g, "fepublica").replace(/\bcontra a pessoa\b/g, "zpessoa").replace(/\bato\b/g, "atos").replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !/^(arts?|parte|partes|disposicoes|gerais|geral|preliminares|sobre|para|como|entre|outros|outras|lei|seus|suas|pelo|pela|demais|especie|especies|nocoes|conceito|aula|resumo|questoes|crimes|crime|contra|praticados|direito|direitos|estatuto|civil|criminal|criminais|penal|penais|processual|processuais|constitucional|constitucionais|constitucionalidade|constituicao|emprego|relacoes|entre)$/.test(w)).map(w => w.slice(0, 6))); }
+const FC_SIN = {zpesso:["vida","honra","lesoes","liberd","pericl","rixa"], sujeit:["juiz","acusad","defens","assist"], jurisd:["compet"], delito:["teoria","crime"], patrim:["furto","roubo","dano","apropr","estelio","recept","usurpa"], coorde:["conjun","sintax"], subord:["conjun","sintax"], classe:["substa","adjeti","advérb","adverb","pronom","verbos","numera","preposi","artigo"], sintax:["sintax"], semant:["semant"], textos:["tipolo","coesao"], interp:["tipolo"], reescr:["coesao","sintax"], prisao:["prisao"], busca:["prova"], apreen:["prova"], provas:["prova"], licita:["licita","contrat","fase","habili","julgam"], improb:["improb","prescr"], agente:["agente","provim","direit","regime"], tortur:["tortur"]};
 const FC_TOP_ALIAS = { // nomes completos dos assuntos dos baralhos "Mais cobrados", para ligar à aula certa
   "Teoria do crime": "Teoria do crime (arts. 13 - 25)", "Crimes contra a Administração": "Crimes contra a Administração Pública (arts. 312 - 359)", "Penas": "Penas (arts. 32 - 95)",
   "Crimes contra o patrimônio": "Crimes contra o patrimônio (arts. 155 - 183)", "Crimes contra a pessoa": "Crimes contra a pessoa (arts. 121 - 154)", "Lei penal": "Aplicação da lei penal (arts. 1º - 12)",
   "Crimes contra a fé pública": "Crimes contra a fé pública (arts. 289 - 311)", "Extinção da punibilidade": "Extinção da punibilidade (arts. 107 - 120)", "Concurso de pessoas": "Concurso de pessoas (arts. 29 - 31)",
   "Provas": "Provas (arts. 155 - 250)", "Prisão": "Prisão e medidas cautelares (arts. 282 - 350)", "Inquérito policial": "Inquérito policial (arts. 4º - 23)", "Ação penal": "Ação penal (arts. 24 - 62)",
-  "Segurança pública (art. 144)": "Segurança pública e defesa do Estado (arts. 136 - 144)", "Nacionalidade": "Nacionalidade (arts. 12 - 13)", "Lei de Execução Penal": "Lei de Execução Penal (Lei 7.210/84)", "Lei de Drogas": "Lei de Drogas (Lei 11.343/06)", "Lei Maria da Penha": "Lei Maria da Penha (Lei 11.340/06)",
+  "Segurança pública (art. 144)": "Segurança pública e defesa do Estado (arts. 136 - 144)", "Nacionalidade": "Nacionalidade (arts. 12 - 13)", "Princípios Administrativos": "Princípios da Administração Pública", "Atos administrativos": "Atos administrativos: atributos, vícios, revogação e anulação", "Atos Administrativos": "Atos administrativos: atributos, vícios, revogação e anulação", "Lei de Execução Penal": "Lei de Execução Penal (Lei 7.210/84)", "Lei de Drogas": "Lei de Drogas (Lei 11.343/06)", "Lei Maria da Penha": "Lei Maria da Penha (Lei 11.340/06)",
   "Estatuto do Desarmamento": "Estatuto do Desarmamento (Lei 10.826/03)", "Abuso de autoridade": "Abuso de autoridade (Lei 13.869/19)", "Crime organizado": "Crime organizado (Lei 12.850/13)", "Juizados Especiais Criminais": "Juizados Especiais Criminais (Lei 9.099/95)", "Direitos políticos": "Direitos políticos (arts. 14 - 16)", "Direitos sociais": "Direitos sociais (arts. 6º - 11)"};
 const FC_ALG = 3; // versão do critério que liga cartões ao assunto da aula
 function fcArts(t){ // faixa de artigos citada no título: "arts. 1º a 12", "(arts. 155 - 250)", "art. 5º"
   const m = String(t||"").match(/arts?\.?\s*(\d+)[º°o]?(?:-[A-Z])?\s*(?:(?:a|ao|-|–|e)\s*(\d+))?/i); if (!m) return null;
   const a = +m[1], b = m[2] ? +m[2] : a; return [Math.min(a,b), Math.max(a,b)];
 }
+function fcNorm(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim(); }
 function fcLeis(t){ return new Set([...String(t||"").matchAll(/\b(?:lei|dl|decreto-lei)\s*(?:n[º°.]?\s*)?(\d{1,2})\.?(\d{3})\b/gi)].map(m => m[1] + m[2])); }
 function fcNotaTopicos(tops, titulo, bruto){ // nota de cada assunto do baralho para o título da aula; 0 = não é deste assunto
-  const direto = fcPalavras(titulo), comSin = fcPalAula(titulo), ra = fcArts(titulo), rl = fcLeis(titulo), pals = {}, df = {}, vistos = new Set();
+  const tit = fcNorm(titulo), direto = fcPalavras(titulo), comSin = fcPalAula(titulo), ra = fcArts(titulo), rl = fcLeis(titulo), pals = {}, df = {}, vistos = new Set();
   for (const tp of tops){ const nome = FC_TOP_ALIAS[tp] || tp; pals[tp] = fcPalavras(nome); const k = nome.toLowerCase().replace(/\(.*?\)/g, "").trim(); if (vistos.has(k)) continue; vistos.add(k); for (const w of pals[tp]) df[w] = (df[w] || 0) + 1; }
-  const calc = (pal) => { const n = {}; for (const tp of tops){ const ws = pals[tp]; let sc = 0, dir = 0, hit = 0; for (const w of ws) if (pal.has(w)){ const d = direto.has(w); sc += (d ? 1 : 0.8) / (df[w] || 1); hit++; if (d) dir++; }
-      sc = ws.size ? sc / Math.sqrt(ws.size) : 0; if (direto.size) sc *= Math.sqrt(Math.min(1, (dir || (hit ? 0.75 * direto.size : 0)) / direto.size)); const rt = fcArts(FC_TOP_ALIAS[tp] || tp);
+  const ex = {}, calc = (pal) => { const n = {}; for (const tp of tops){ const ws = pals[tp]; let sc = 0, dir = 0, hit = 0; for (const w of ws) if (pal.has(w)){ const d = direto.has(w); sc += (d ? 1 : 0.6) / (df[w] || 1); hit++; if (d) dir++; }
+      sc = ws.size ? sc / Math.sqrt(ws.size) : 0; if (direto.size) sc *= Math.sqrt(Math.min(1, (dir || (hit ? 0.4 * direto.size : 0)) / direto.size)); const rt = fcArts(FC_TOP_ALIAS[tp] || tp);
+      const tn = fcNorm(FC_TOP_ALIAS[tp] || tp); if (tn.length >= 8 && ((" " + tit + " ").includes(" " + tn + " ") || (" " + tn + " ").includes(" " + tit + " "))) ex[tp] = 1;
       if (ra && rt){ if (rt[1] >= ra[0] && rt[0] <= ra[1]) sc += 1; else sc = 0; }
       const tl = fcLeis(FC_TOP_ALIAS[tp] || tp); if (rl.size && tl.size){ if ([...tl].some(l => rl.has(l))) sc += 1; else sc = 0; }
+      if ((ra && rt && sc === 0) || (rl.size && tl.size && sc === 0)) ex[tp] = 0;
       n[tp] = sc; } return n; };
   const nota = calc(comSin); // sinônimos pesam um pouco menos que as palavras do título
-  const melhor = Math.max(0, ...Object.values(nota)); if (bruto) return nota;
-  for (const tp in nota) if (melhor < 0.2 || nota[tp] < 0.6 * melhor) nota[tp] = 0;
+  const melhor = Math.max(0, ...Object.keys(nota).filter(tp => !ex[tp]).map(tp => nota[tp])); if (bruto) return nota;
+  for (const tp in nota){ if (ex[tp]) nota[tp] += 0.5; else if (melhor < 0.2 || nota[tp] < 0.6 * melhor) nota[tp] = 0; } // o assunto com o mesmo nome da aula entra sempre
   return nota;
 }
-function fcPalAula(t){ const p = fcPalavras(t), contra = /contra/i.test(t); for (const w of [...p]) if (w !== "pessoa" || contra) (FC_SIN[w] || []).forEach(x => p.add(x.slice(0, 6))); return p; }
+function fcPalAula(t){ const p = fcPalavras(t); for (const w of [...p]) (FC_SIN[w] || []).forEach(x => p.add(x.slice(0, 6))); return p; }
 const FC_POR_AULA = 15; // cartões de fixação por aula; os mesmos voltam nas revisões de 48h, 7 e 30 dias
 async function fcDaAula(id, rev){ // cartões ligados ao assunto da aula: os criados nela e os dos baralhos prontos da mesma matéria (rev: inclui os que ainda não venceram no Anki)
   const x = byId(id); if (!x) return [];
@@ -3112,7 +3115,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 64, PAGES = "https://planotatico.github.io/";
+const APP_V = 65, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
