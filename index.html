@@ -2046,7 +2046,7 @@ function painelHoje(){
 }
 
 /* ---------- instrutor (mascote): o superior que cobra o aluno conforme a situação do dia ---------- */
-const MASC = p => "mascote/" + p + ".png";
+const MASC = p => "mascote/" + p + ".png?v=" + APP_V;
 const MASC_DICAS = [
   ["ideia", "Errou o flashcard? Marque Errei sem dó. É assim que o cartão volta no dia certo."],
   ["explicando", "Questão da banca vale mais que reler o PDF. Teoria curta, muita questão."],
@@ -3226,7 +3226,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 71, PAGES = "https://planotatico.github.io/";
+const APP_V = 72, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
