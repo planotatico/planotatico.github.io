@@ -531,6 +531,17 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .tmBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0 4px}
 .tmBtns .btn{width:100%;height:46px;min-height:46px;padding:0 10px;font-size:15px;border-radius:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap;margin:0}
 .tmBtns.tm3{margin-top:0}
+.paResumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
+.paResumo>div,.paNums>div{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.paResumo b{font-size:22px}.paResumo span,.paNums span{font-size:12px;color:var(--muted,#9a9384)}
+.paResumo .paAlerta b{color:var(--warn,#e0a526)}
+.paAl{margin:10px 0;padding:14px}
+.paMot{font-size:13px;color:var(--warn,#e0a526);margin-top:6px}
+.paProg{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+.paMb{flex:1;height:8px;border-radius:99px;background:var(--line,#2c2c2c);overflow:hidden;display:block;min-width:60px}.paMb i{display:block;height:100%;background:var(--accent,#d4a72c)}
+.paNums{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:10px}.paNums b{font-size:17px}
+.paBar{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:4px}.paBar i{flex:1;background:var(--accent,#d4a72c);border-radius:3px 3px 0 0;min-width:4px}
+.paMat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(50px,1fr) 10.5em;gap:8px;align-items:center;font-size:13px;margin:6px 0}.paMat>span:last-child{text-align:right}
 </style>
 </head>
 <body>
@@ -2777,6 +2788,74 @@ function paywall(){
   if ($("payOutro")) $("payOutro").onclick = () => { w.classList.remove("on"); CURSO_LINK = outro; abrirDiagnostico(); };
   $("paySair").onclick = () => { w.classList.remove("on"); sair(); };
 }
+async function abrirPainelAlunos(){ // acompanhamento dos alunos: só o administrador vê
+  const c = syncCfg(); if (!c || !ACC.dono) return;
+  const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">Painel dos alunos</h2><div class="muted">Carregando…</div>`; $("dlg").classList.add("open"); sh.scrollTop = 0;
+  let r; try { r = await api({acao:"admin_usuarios", t:c.t}); } catch(e){ sh.innerHTML = `<h2>Painel dos alunos</h2><div class="alert on bad">Sem conexão.</div>`; return; }
+  if (!r.ok){ sh.innerHTML = `<h2>Painel dos alunos</h2><div class="alert on bad">${esc(r.erro || "Erro")}</div>`; return; }
+  const dt = n => n ? new Date(n).toLocaleDateString("pt-BR") : "—", hj = today(), dDias = d => d ? Math.max(0, Math.round((Date.parse(hj) - Date.parse(d)) / 864e5)) : null;
+  const ativo = x => Object.values(x.acessos || {}).some(v => v.ativo);
+  const nomeCg = k => (CONC[k] && (CONC[k].curto || CONC[k].nome) || k || "—").replace(/^Plano /, "");
+  const pc = (a, b) => b ? Math.round(100 * a / b) : null;
+  const alunos = r.usuarios.filter(x => !x.dono).map(x => { const m = x.met || {}, sem = dDias(m.ult);
+    const mot = [];
+    if (!m.ult && m.em) mot.push("ainda não concluiu nenhuma aula"); else if (sem !== null && sem >= 4) mot.push(`${sem} dias sem estudar`);
+    if ((m.late || 0) >= 5) mot.push(`${m.late} revisões atrasadas`);
+    if (m.meta7 > 0 && m.aulas7 / m.meta7 < .5 && !(sem >= 4)) mot.push(`semana fraca: ${m.aulas7} de ${m.meta7} aulas`);
+    if (m.q30 && m.q30[0] >= 20 && pc(m.q30[1], m.q30[0]) < 60) mot.push(`acerto baixo nas questões (${pc(m.q30[1], m.q30[0])}%)`);
+    return {x, m, sem, mot, temDados: !!m.em, ativo: ativo(x)}; });
+  let fil = "atencao", ord = "ult";
+  const FIL = {
+    atencao: ["Precisam de atenção", a => a.temDados && a.mot.length],
+    semana: ["Estudaram na semana", a => a.sem !== null && a.sem < 7],
+    todos: ["Todos", a => true],
+    sem: ["Sem plano ainda", a => !a.temDados]
+  };
+  const ORD = {ult: ["Último estudo", (a, b) => (b.m.ult || "").localeCompare(a.m.ult || "")], horas: ["Horas na semana", (a, b) => (b.m.h7 || 0) - (a.m.h7 || 0)], prog: ["Progresso", (a, b) => (pc(b.m.feitas, b.m.total) || 0) - (pc(a.m.feitas, a.m.total) || 0)], nome: ["Nome", (a, b) => String(a.x.nome).localeCompare(String(b.x.nome))]};
+  const barras = h => { const mx = Math.max(1, ...h); return `<div class="paBar" aria-label="Horas nos últimos 14 dias">${h.map((v, i) => `<i title="${br(add(hj, i - 13))}: ${String(v).replace(".", ",")}h" style="height:${Math.max(2, Math.round(v / mx * 36))}px${v ? "" : ";opacity:.25"}"></i>`).join("")}</div>`; };
+  const pinta = () => {
+    const com = alunos.filter(a => a.temDados), estudaram7 = alunos.filter(a => a.sem !== null && a.sem < 7);
+    const hMed = estudaram7.length ? estudaram7.reduce((s, a) => s + (a.m.h7 || 0), 0) / estudaram7.length : 0;
+    const qs = com.reduce((s, a) => [s[0] + ((a.m.q30 || [0])[0] || 0), s[1] + ((a.m.q30 || [0,0])[1] || 0)], [0, 0]);
+    const lista = alunos.filter(FIL[fil][1]).sort(ORD[ord][1]);
+    sh.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Painel dos alunos</h2><button class="btn small ghost" id="paFecha">Fechar</button></div>
+      <div class="muted" style="font-size:13px">Os números chegam quando cada aluno abre o app. Quem ainda não abriu a versão nova aparece só com o resumo da semana.</div>
+      <div class="paResumo">
+        <div><b>${alunos.length}</b><span>contas</span></div><div><b>${alunos.filter(a => a.ativo).length}</b><span>com acesso ativo</span></div>
+        <div><b>${alunos.filter(a => a.m.ult === hj || (a.m.hoje || 0) > 0).length}</b><span>estudaram hoje</span></div><div><b>${estudaram7.length}</b><span>estudaram na semana</span></div>
+        <div><b>${String(Math.round(hMed * 10) / 10).replace(".", ",")}h</b><span>média semanal de quem estuda</span></div><div><b>${qs[0] ? pc(qs[1], qs[0]) + "%" : "—"}</b><span>acerto em questões (30 dias)</span></div>
+        <div class="paAlerta"><b>${alunos.filter(FIL.atencao[1]).length}</b><span>precisam de atenção</span></div>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar alunos">${Object.entries(FIL).map(([k, [n, f]]) => `<button class="chip" data-paf="${k}" aria-pressed="${fil === k}">${n} (${alunos.filter(f).length})</button>`).join("")}</div>
+      <label class="f" style="max-width:260px">Ordenar por<select id="paOrd" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px">${Object.entries(ORD).map(([k, [n]]) => `<option value="${k}"${ord === k ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+      ${lista.length ? "" : `<div class="muted" style="margin:12px 0">Ninguém neste filtro.</div>`}
+      ${lista.map(a => { const {x, m} = a, p = pc(m.feitas, m.total), qa = m.q30 && m.q30[0] ? pc(m.q30[1], m.q30[0]) : null, fa = m.fc7 && m.fc7[0] ? pc(m.fc7[1], m.fc7[0]) : null;
+        const zap = x.wa && x.wa.n ? `<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/${esc(x.wa.n)}?text=${encodeURIComponent("Oi, " + String(x.nome || "").split(" ")[0] + "! Aqui é o Jean, do Plano Tático. ")}">WhatsApp</a>` : "";
+        const mail = x.email ? `<a class="btn small ghost" href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Plano Tático: como estão os estudos?")}">E-mail</a>` : "";
+        const pm = m.pm ? Object.entries(m.pm).filter(([k, v]) => v[1]).map(([k, v]) => { const q = (m.qm || {})[k]; return `<div class="paMat"><span>${esc(nomeAtiv(k))}</span><span class="paMb"><i style="width:${pc(v[0], v[1])}%"></i></span><span class="muted">${v[0]}/${v[1]}${q && q[0] ? ` · ${pc(q[1], q[0])}% (${q[0]}q)` : ""}</span></div>`; }).join("") : "";
+        return `<div class="card paAl">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div style="min-width:0"><b>${esc(x.nome)}</b><div class="muted" style="font-size:13px">${esc(nomeCg(m.cargo || x.cargo))}${m.plat ? " · " + esc({estrategia: "Estratégia", gran: "Gran"}[m.plat] || m.plat) : ""} · ${a.sem === null ? (a.temDados ? "nenhuma aula concluída" : "ainda sem plano") : a.sem === 0 ? "estudou hoje" : "último estudo há " + a.sem + " dia" + (a.sem === 1 ? "" : "s")}</div></div>
+          <span class="pill">${a.ativo ? "com acesso" : "sem acesso"}</span></div>
+          ${a.mot.length ? `<div class="paMot">${esc(a.mot.join(" · "))}</div>` : ""}
+          ${a.temDados ? `<div class="paProg"><span class="paMb"><i style="width:${p || 0}%"></i></span><span>${m.feitas || 0} de ${m.total || 0} aulas (${p || 0}%)</span></div>
+          <div class="paNums">
+            <div><b>${m.aulas7 || 0}/${m.meta7 || 0}</b><span>aulas na semana</span></div>
+            <div><b>${String(m.h7 || 0).replace(".", ",")}h</b><span>de ${String(m.metaH7 || 0).replace(".", ",")}h na semana</span></div>
+            <div><b>${m.seq != null ? m.seq : "—"}</b><span>dias seguidos</span></div>
+            <div><b>${m.late || 0}</b><span>revisões atrasadas</span></div>
+            <div><b>${qa != null ? qa + "%" : "—"}</b><span>${m.q30 && m.q30[0] ? m.q30[0] + " questões (30 d)" : "questões (30 d)"}</span></div>
+            <div><b>${fa != null ? fa + "%" : "—"}</b><span>${m.fc7 && m.fc7[0] ? m.fc7[0] + " flashcards (7 d)" : "flashcards (7 d)"}</span></div>
+          </div>
+          ${m.h14 ? `<div class="muted" style="font-size:12px;margin-top:6px">Horas por dia nos últimos 14 dias</div>${barras(m.h14)}` : ""}
+          ${pm ? `<details style="margin-top:6px"><summary class="muted">Por matéria</summary>${pm}</details>` : ""}` : `<div class="muted" style="font-size:13px;margin-top:6px">Conta criada em ${dt(x.criado)}. Ainda não fez o diagnóstico ou não abriu o app desde então.</div>`}
+          <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${zap}${mail}</div>
+        </div>`; }).join("")}`;
+    sh.querySelectorAll("[data-paf]").forEach(b => b.onclick = () => { fil = b.dataset.paf; pinta(); });
+    $("paOrd").onchange = e => { ord = e.target.value; pinta(); };
+    $("paFecha").onclick = closeDlg;
+  };
+  pinta();
+}
 async function abrirAdminVendas(){
   const c = syncCfg(); if (!c || !ACC.dono) return;
   const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">Painel de vendas</h2><div class="muted">Carregando…</div>`; $("dlg").classList.add("open");
@@ -2916,7 +2995,7 @@ function openConta(){
       <input type="password" id="pAtual" placeholder="Senha atual" autocomplete="current-password" aria-label="Senha atual">
       <input type="password" id="pNova" placeholder="Nova senha (mínimo 6)" autocomplete="new-password" aria-label="Nova senha">
       <button class="btn small ghost" id="pTroca" style="margin-top:8px">Trocar senha</button></details>
-    ${ACC.dono ? `<div class="row"><button class="btn small" id="pVendas">Painel de vendas</button></div>` : ""}
+    ${ACC.dono ? `<div class="row"><button class="btn small" id="pAlunos">Painel dos alunos</button><button class="btn small" id="pVendas">Painel de vendas</button></div>` : ""}
     <label class="f">Aparência<select id="pApar" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px">${[["escuro","Modo escuro"],["claro","Modo claro"],["auto","Automático (igual ao aparelho)"]].map(([v,l]) => `<option value="${v}"${aparencia()===v?" selected":""}>${l}</option>`).join("")}</select></label>
     <div class="row"><button class="btn small" id="pAgenda">${S.ag && S.ag.on ? "Plano no Google Agenda: ligado" : "Ligar ao Google Agenda"}</button></div>
     <div class="row"><button class="btn small" id="pLembrete">${S.push && S.push.on ? "Lembrete no celular: ligado" : "Ligar lembrete no celular"}</button></div>
@@ -2925,7 +3004,7 @@ function openConta(){
     <div class="row"><button class="btn small danger" id="pSair">Sair da conta</button><button class="btn small ghost" id="pFechar">Fechar</button></div>
     <div class="muted">Ao sair, o progresso continua salvo na conta e neste aparelho.</div>`;
   $("dlg").classList.add("open");
-  $("pFechar").onclick = closeDlg; $("pSair").onclick = sair; $("pDiag").onclick = () => { closeDlgQuiet(); abrirDiagnostico(); }; $("pTour").onclick = abrirTour; if ($("pVendas")) $("pVendas").onclick = abrirAdminVendas;
+  $("pFechar").onclick = closeDlg; $("pSair").onclick = sair; $("pDiag").onclick = () => { closeDlgQuiet(); abrirDiagnostico(); }; $("pTour").onclick = abrirTour; if ($("pVendas")) $("pVendas").onclick = abrirAdminVendas; if ($("pAlunos")) $("pAlunos").onclick = abrirPainelAlunos;
   $("pApar").onchange = e => setAparencia(e.target.value); $("pAgenda").onclick = abrirAgenda; $("pLembrete").onclick = abrirLembrete; $("pIndica").onclick = abrirIndicacao;
   if ($("pCar")) $("pCar").onchange = e => { S.car = e.target.value; G = null; save(); render(); toast("Carreira: " + {pm:"Polícia Militar", bm:"Bombeiro Militar", prf:"Policial Rodoviário Federal", pc:"Polícia Civil"}[S.car]); };
   $("pSalvar").onclick = async () => {
@@ -3063,6 +3142,12 @@ function metaAtualiza(){
     for (const d in (S.tm.days || {})) if (S.tm.days[d] >= 600 && d > ult) ult = d;
     const resta = filaPlano().length;
     S.met = {em: t, ult, aulas7: aulas, meta7: resta ? Math.min(resta, dias * porDiaPlano()) : 0, h7: Math.round(r.ult7 / 360) / 10, metaH7: Math.round(dias * (pf.horas || 4) * 10) / 10, late: r.late, hoje: r.hoje, feitas: r.seen, total: T.length, cargo: cargoAtual()};
+    // detalhes para o acompanhamento do professor (Painel dos alunos)
+    const g = jogo(S.t, S.tm.days || {}), h14 = [], q = {7: [0,0], 30: [0,0]}, qm = {}, fc7 = [0,0];
+    for (let i = 13; i >= 0; i--) h14.push(Math.round(((S.tm.days || {})[add(t, -i)] || 0) / 360) / 10);
+    for (const d in (S.q || {})){ if (d <= add(t, -30)) continue; for (const x of S.q[d]){ const ac = x.ac || 0, er = x.er || 0; q[30][0] += ac + er; q[30][1] += ac; if (d > add(t, -7)){ q[7][0] += ac + er; q[7][1] += ac; } const o = (qm[x.m] = qm[x.m] || [0,0]); o[0] += ac + er; o[1] += ac; } }
+    for (const d in (fcS().l || {})) if (d > add(t, -7)){ fc7[0] += fcS().l[d].n || 0; fc7[1] += fcS().l[d].ok || 0; }
+    Object.assign(S.met, {v: 2, seq: g.streak, pm: g.porMat, h14, q7: q[7], q30: q[30], qm, fc7, plat: pf.plat || "", hd: pf.horas || 4});
   } catch(e){ console.warn("metas", e); }
 }
 function waNum(x){ let d = String(x || "").replace(/\D/g, ""); if (d.length === 10 || d.length === 11) d = "55" + d; return d.length >= 12 && d.length <= 13 ? d : ""; }
@@ -3147,7 +3232,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 69, PAGES = "https://planotatico.github.io/";
+const APP_V = 70, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
