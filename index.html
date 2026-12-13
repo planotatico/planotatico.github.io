@@ -531,17 +531,26 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .tmBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0 4px}
 .tmBtns .btn{width:100%;height:46px;min-height:46px;padding:0 10px;font-size:15px;border-radius:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap;margin:0}
 .tmBtns.tm3{margin-top:0}
-.paResumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:12px 0}
-.paResumo>div,.paNums>div{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px}
-.paResumo b{font-size:22px}.paResumo span,.paNums span{font-size:12px;color:var(--muted,#9a9384)}
-.paResumo .paAlerta b{color:var(--warn,#e0a526)}
-.paAl{margin:10px 0;padding:14px}
-.paMot{font-size:13px;color:var(--warn,#e0a526);margin-top:6px}
-.paProg{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
-.paMb{flex:1;height:8px;border-radius:99px;background:var(--line,#2c2c2c);overflow:hidden;display:block;min-width:60px}.paMb i{display:block;height:100%;background:var(--accent,#d4a72c)}
-.paNums{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:10px}.paNums b{font-size:17px}
-.paBar{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:4px}.paBar i{flex:1;background:var(--accent,#d4a72c);border-radius:3px 3px 0 0;min-width:4px}
-.paMat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(50px,1fr) 10.5em;gap:8px;align-items:center;font-size:13px;margin:6px 0}.paMat>span:last-child{text-align:right}
+
+/* instrutor (mascote) */
+.masc{display:flex;gap:10px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 0 6px;overflow:hidden}
+.masc .mimg{flex:none;width:96px;height:132px;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
+.masc .mimg img{max-width:96px;max-height:132px;display:block}
+.masc .bal{flex:1;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;display:grid;gap:8px}
+.masc .bal:before{content:"";position:absolute;left:-8px;bottom:18px;border:8px solid transparent;border-left:0;border-right-color:var(--line)}
+.masc .bal small{font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.masc .bal p{margin:0;font-size:15px;line-height:1.4}
+.masc .mbt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.masc .mbt .lk{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 2px}
+.mascDlg{display:block;position:relative;width:120px;height:124px;margin:0 auto -4px}
+.mimg[data-cic],.mascDlg,.mascPromo{position:relative;overflow:visible}
+img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!important;image-rendering:auto}
+.mascPromo{width:120px;height:118px;margin:4px auto 0;position:relative;z-index:2}
+.masc.calado .mimg{width:72px;height:100px}.masc.calado .bal{padding:8px 10px}.masc.calado .bal p{font-size:14px;color:var(--muted)}
+.masc.in{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 0 0;margin:-2px 0 4px}
+.missoes h2{margin-top:2px}
+.missao .mgo{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;flex:1;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.missao span.t{flex:1}
 </style>
 </head>
 <body>
@@ -1062,9 +1071,10 @@ function promo3D(g, preview){
   w.setAttribute("aria-label", kicker + " " + titulo + ". " + P.nome);
   w.innerHTML = `<div class="rays"></div><div class="ring"></div>${sp}
     <div class="stage"><div class="coin">${lay}<div class="lay front">${svg}</div><div class="sheen" style="--m:${mask}"></div></div></div>
-    <div class="pk">${kicker}</div><div class="pt">${esc(titulo)}</div><div class="pr">${esc(P.nome)}</div><div class="pl">${linha}</div>
+    <div class="pk">${kicker}</div><div class="pt">${esc(titulo)}</div><div class="pr">${esc(P.nome)}</div><div class="pl">${linha}</div>${preview ? "" : '<div class="mascPromo"></div>'}
     <button class="abtn" type="button">${preview ? "Fechar" : "Continuar"}</button>`;
   document.body.appendChild(w);
+  if (!preview) setTimeout(() => mascAnim(w.querySelector(".mascPromo"), "continencia8", 114), 900);
   if (!preview){ somPromo(); try { navigator.vibrate && navigator.vibrate(promo ? [60,40,60,40,160] : [80,40,80]); } catch(e){} }
   const fim = () => { w.remove(); if (!preview) proxC(); };
   w.querySelector("button").onclick = fim; setTimeout(() => { const b = w.querySelector("button"); if (b && b.isConnected) b.focus(); }, 1700);
@@ -1096,15 +1106,15 @@ function abrirConquistas(){
 function missoes(){
   const t = today(), due = T.filter(x => { const n = nextRev(x[I_ID]); return n && n.d <= t; }).length;
   const novas = T.filter(x => (S.t[x[I_ID]]||{}).f === t).length, h = tmDay(t);
-  const it = [
-    [!due, due ? "Zerar as revisões de hoje (" + due + " pendente" + (due>1?"s":"") + ")" : "Revisões de hoje em dia", "+20 a 35 XP cada"],
-    [novas >= 1, "Estudar 1 aula nova", "+"+XP_AULA+" XP"],
-    [novas >= 2, "Estudar a 2ª aula nova", "+"+XP_AULA+" XP"],
-    [h >= 1800, "30 min líquidos (mantém a sequência)", "sequência"],
-    [h >= META_DIA, "Meta de " + (META_DIA/3600) + "h líquidas (" + hm(h) + ")", "+"+XP_META+" XP bônus"],
+  const it = [ // [feita, texto, recompensa, ação do instrutor]
+    [!due, due ? "Zerar as revisões de hoje (" + due + " pendente" + (due>1?"s":"") + ")" : "Revisões de hoje em dia", "+20 a 35 XP cada", "rev"],
+    [novas >= 1, "Estudar 1 aula nova", "+"+XP_AULA+" XP", "aula"],
+    [novas >= 2, "Estudar a 2ª aula nova", "+"+XP_AULA+" XP", "aula"],
+    [h >= 1800, "30 min líquidos (mantém a sequência)", "sequência", "tm"],
+    [h >= META_DIA, "Meta de " + (META_DIA/3600) + "h líquidas (" + hm(h) + ")", "+"+XP_META+" XP bônus", "tm"],
   ];
   const feitas = it.filter(x => x[0]).length;
-  return `<section class="card"><h2>Missões do dia ${feitas}/${it.length}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span><span class="t">${esc(x[1])}</span><span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
+  return `<section class="card missoes" id="secMissoes">${mascoteCard(feitas, it.length)}<h2>Missões do dia ${feitas}/${it.length}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span>${x[0] || !T.length ? `<span class="t">${esc(x[1])}</span>` : `<button class="t mgo" data-ir="${x[3]}">${esc(x[1])}</button>`}<span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
 }
 
 
@@ -1796,10 +1806,10 @@ async function fcPosAula(id, volta){
   if (!cs.length) return volta && volta();
   st(id).fcIds = cs.map(c => c.id); st(id).fcV = FC_ALG; save();
   const sh = $("sheet");
-  sh.innerHTML = `<h2 style="margin:0">Aula concluída</h2><div class="muted">${esc(x[I_TIT])}</div>
+  sh.innerHTML = `<div class="mascDlg" id="mascDlgA"></div><h2 style="margin:0">Aula concluída</h2><div class="muted">${esc(x[I_TIT])}</div>
     <div class="fcAula"><b>Agora fixe com ${cs.length} flashcard${cs.length === 1 ? "" : "s"} deste assunto</b><span class="muted">Leva poucos minutos. O resultado entra nas suas estatísticas da matéria, ao lado das questões, e estes mesmos cartões voltam nas revisões de 48 horas, 7 e 30 dias desta aula.</span></div>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="paSim">Resolver agora</button><button class="btn ghost" id="paDepois">Depois</button></div>`;
-  $("dlg").classList.add("open");
+  $("dlg").classList.add("open"); mascAnim($("mascDlgA"), "joinha8", 118);
   sh.querySelector("#paSim").onclick = () => { FC_SESS_AULA = id; delete (fcS().pend || {})[id]; save();
     fcRevisar(null, "Fixação · " + nomeAtiv(x[I_MAT]), cs, (n, ok) => { toast(n ? `Fixação: ${Math.round(100*ok/n)}% de acerto` : "Fixação encerrada"); if (volta) volta(); else { closeDlgQuiet(); render(); } }); };
   sh.querySelector("#paDepois").onclick = () => { (fcS().pend = fcS().pend || {})[id] = today(); save(); toast("Fica pendente no Hoje"); if (volta) volta(); else { closeDlgQuiet(); render(); } };
@@ -2039,10 +2049,103 @@ function painelHoje(){
       </div></div></section>`;
   } catch(e){ console.warn("painel", e); return ""; }
 }
+
+/* ---------- instrutor (mascote): o superior que cobra o aluno conforme a situação do dia ---------- */
+const MASC_VER = () => { try { return APP_V; } catch(e){ return ""; } };
+const MASC = p => "mascote/" + p + ".png?v=" + MASC_VER();
+const MASC_DICAS = [
+  ["ideia", "Errou o flashcard? Marque Errei sem dó. É assim que o cartão volta no dia certo."],
+  ["explicando", "Questão da banca vale mais que reler o PDF. Teoria curta, muita questão."],
+  ["professor-com-bastao", "Caderno de erros é a sua arma nas revisões de 7 e 30 dias. Anote o porquê do erro, não só a resposta."],
+  ["prancheta", "Planeje a semana na sexta. Quem chega na segunda sem plano perde a manhã decidindo o que estudar."],
+  ["radio", "Pelo menos 30 minutos líquidos por dia mantêm a sua sequência viva. Dia ruim também conta."],
+  ["ideia", "Não domina um assunto? Marque em vermelho na aula. O plano dá mais tempo para ele."],
+  ["apontando-para-voce", "O seu concorrente está estudando agora. A diferença está na constância, não no talento."],
+  ["binoculo", "De olho na prova: confira na aba Plano quantos dias faltam e se o seu ritmo fecha o edital a tempo."],
+  ["tablet", "Registre os acertos das questões. Sem número, você não sabe qual matéria está te derrubando."],
+  ["lanterna", "Estudando à noite? Tudo bem, mas durma. Sono é quando a memória grava o que você estudou."],
+  ["bracos-cruzados", "Desculpa não passa na prova. Se faltou tempo hoje, faça pelo menos as revisões."],
+  ["dedo-pra-cima", "Um assunto por vez: aula, resumo curto, questões. Só depois a próxima."]
+];
+const MASC_CIC = {"boasvindas":[374,[[137,374,68.2],[198,374,98.6],[215,374,108.7],[205,374,112.5],[184,374,96.9],[197,374,104.9],[163,374,90.8],[137,374,68.3]],374],"aceno":[419,[[161,419,79.8],[160,419,86.1],[168,419,97.0],[180,419,112.6],[160,419,94.0],[169,419,103.2],[158,419,93.3],[164,419,95.9]],400],"respira8":[401,[[157,401,78.5],[158,401,78.7],[157,401,78.2],[157,401,78.0],[156,401,77.4],[157,401,77.8],[157,401,78.1],[157,401,78.1]],401],"prancheta8":[434,[[170,434,86.8],[170,434,86.8],[169,434,86.3],[170,434,86.6],[169,434,86.1],[169,434,86.8],[170,434,86.7],[171,434,87.2]],434],"pare":[421,[[167,421,83.9],[170,421,92.5],[159,421,90.4],[149,421,80.5],[151,421,82.5],[148,421,79.5],[148,421,79.8],[148,421,80.0]],421],"duvida8":[396,[[157,396,77.8],[163,396,93.4],[158,396,94.0],[158,396,94.1],[160,396,95.8],[199,396,100.7],[167,396,89.9],[166,396,86.4]],395],"professor":[414,[[159,414,78.8],[163,414,88.2],[166,414,94.4],[167,414,95.4],[208,414,136.4],[161,414,90.6],[140,414,75.2],[161,414,90.2]],413],"relogio":[418,[[165,418,82.3],[165,418,91.1],[159,418,70.2],[160,418,69.4],[159,418,68.6],[159,418,69.5],[167,418,83.8],[160,418,70.6]],418],"bracos8":[415,[[166,415,82.2],[160,415,79.9],[128,415,63.5],[127,415,62.5],[127,415,62.8],[128,415,62.9],[140,415,75.2],[128,415,62.8]],413],"megafone8":[379,[[186,379,96.7],[163,379,76.6],[153,379,71.8],[153,379,71.0],[153,379,72.1],[151,379,68.9],[155,379,73.1],[167,379,76.8]],379],"corrida8":[413,[[161,413,83.3],[155,413,78.2],[157,413,77.7],[158,413,73.6],[155,413,80.9],[155,413,77.0],[157,413,77.7],[154,413,71.7]],413],"joinha8":[419,[[170,419,85.1],[169,419,90.1],[169,419,93.0],[163,419,88.4],[163,419,89.1],[159,419,85.8],[161,419,86.8],[162,419,87.3]],419],"continencia8":[418,[[143,418,71.0],[163,418,93.5],[161,418,91.9],[183,418,121.0],[183,418,121.2],[182,418,120.5],[158,418,89.0],[143,418,70.9]],418]};
+const MASC_SEQ = {"boasvindas":[[1,1200],[2,170],[3,170],[4,170],[5,900],[6,170],[7,170],[8,1200]],"aceno":[[1,900],[2,150],[3,150],[4,160],[5,200],[6,200],[7,200],[8,200],[5,200],[6,200],[3,150],[2,150]],"respira8":[[1,500],[2,500],[3,500],[4,500],[5,500],[6,160],[7,500],[8,500]],"prancheta8":[[1,500],[2,250],[3,250],[4,600],[5,900],[6,600],[7,400],[8,500]],"pare":[[1,900],[2,150],[3,150],[4,600],[5,250],[6,400],[7,250],[8,1400]],"duvida8":[[1,900],[2,170],[3,300],[4,300],[5,300],[6,600],[7,600],[8,1200]],"professor":[[1,900],[2,150],[3,500],[4,500],[5,700],[6,400],[7,250],[8,900]],"relogio":[[1,900],[2,170],[3,300],[4,700],[5,500],[6,400],[7,600],[8,1300]],"bracos8":[[1,900],[2,170],[3,600],[4,500],[5,700],[6,400],[7,250],[8,600],[7,250],[8,800]],"megafone8":[[1,900],[2,170],[3,300],[4,400],[5,300],[6,400],[7,170],[8,1300]],"corrida8":[[1,120],[2,120],[3,120],[4,120],[5,120],[6,120],[7,120],[8,120]],"joinha8":[[1,700],[2,150],[3,150],[4,600],[5,250],[6,500],[7,300],[8,2000]],"continencia8":[[1,900],[2,160],[3,160],[4,700],[5,700],[6,700],[7,160],[8,0]]};
+const MASC_CHAVE = {"boasvindas":4,"aceno":5,"respira8":1,"prancheta8":4,"pare":4,"duvida8":3,"professor":3,"relogio":4,"bracos8":4,"megafone8":4,"corrida8":1,"joinha8":4,"continencia8":5};
+const MASC_POSE_CIC = {explicando:"boasvindas", correndo:"corrida8", pare:"pare", prancheta:"prancheta8", "apontando-para-voce":"duvida8", continencia:"continencia8", parado:"respira8", acenando:"aceno", megafone:"megafone8", relogio:"relogio", "professor-com-bastao":"professor", joinha:"joinha8", "bracos-cruzados":"bracos8"};
+const MASC_UMA = {continencia8:1};
+const MASC_FR = (c, i) => "mascote/c/" + c + "-" + i + ".png?v=" + MASC_VER();
+function mascQuadro(box, img, c, i, alt){
+  const m = MASC_CIC[c], f = m[1][i-1], k = alt / m[2];
+  img.src = MASC_FR(c, i); img.style.width = (f[0]*k) + "px"; img.style.height = (f[1]*k) + "px";
+  img.style.left = (box.clientWidth/2 - f[2]*k) + "px";
+}
+const MASC_TM = new WeakMap();
+function mascAnim(box, c, alt){
+  if (!box || !MASC_CIC[c]) return;
+  clearTimeout(MASC_TM.get(box));
+  let img = box.querySelector("img.mfr"); if (!img){ box.innerHTML = '<img class="mfr" alt="">'; img = box.firstChild; }
+  const calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calmo){ mascQuadro(box, img, c, MASC_CHAVE[c], alt); return; }
+  const sq = MASC_SEQ[c]; let n = 0;
+  for (let i = 1; i <= 8; i++){ const p = new Image(); p.src = MASC_FR(c, i); }
+  const passo = () => {
+    if (!box.isConnected) return;
+    const [i, ms] = sq[n]; mascQuadro(box, img, c, i, alt);
+    n++; if (n >= sq.length){ if (MASC_UMA[c]) return; n = 0; }
+    MASC_TM.set(box, setTimeout(passo, ms));
+  };
+  passo();
+}
+let MASC_N = 0;
+function mascSituacao(){
+  const t = today(), dt = new Date(), hr = dt.getHours(), wd = dt.getDay();
+  const pat = "aluno";
+  const due = T.map(x => nextRev(x[I_ID])).filter(n => n && n.d <= t), late = due.filter(n => n.d < t).length;
+  const pend = Object.keys(fcS().pend || {}).filter(a => byId(a) && (S.t[a]||{}).f).length;
+  const feito = tmDay(t), meta = META_DIA, run = !!S.tm.run, b = currentBlock();
+  const diaEstudo = S.perfil ? S.perfil.dias.includes(wd) : (wd !== 0 && wd !== 6);
+  const saud = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite", pl = (n, a, b2) => n + " " + (n === 1 ? a : b2);
+  if (!T.length) return {k:"sem", pose:"explicando", tit:"Bem-vindo, aluno", txt:"Eu sou o seu instrutor. Faça o diagnóstico para eu montar o seu plano: cargo, horas por dia e o que você já domina.", bt:["Fazer o diagnóstico", "diag"]};
+  if (run) return {k:"run", pose:"correndo", tit:"Em operação", txt:`Isso, aluno! Cronômetro rodando. Celular longe, foco total, e só pause se parar de verdade.`};
+  if (late) return {k:"late"+late, pose:"pare", tit:"Alto lá, aluno", txt:`Você tem ${pl(late, "revisão atrasada", "revisões atrasadas")}. Revisão atrasada é conteúdo indo embora. Execute antes de qualquer aula nova.`, bt:["Ir para as revisões", "rev"]};
+  if (due.length) return {k:"due"+due.length, pose:"prancheta", tit:saud + ", " + pat, txt:`Tem ${pl(due.length, "revisão", "revisões")} na prancheta de hoje. Primeiro elas, com os flashcards da aula. Depois, aula nova.`, bt:["Ver as revisões", "rev"]};
+  if (pend) return {k:"pend"+pend, pose:"apontando-para-voce", tit:"Fixação pendente", txt:`Você deixou ${pl(pend, "fixação", "fixações")} de flashcards para depois. Depois é agora: são poucos minutos.`, bt:["Resolver agora", "fc"]};
+  if (!b) return {k:"fim", pose:"continencia", tit:"Edital fechado", txt:`Parabéns, aluno! Agora é manutenção: refazer cadernos com meta de 90%, discursiva e simulados até a prova.`};
+  if (feito >= meta) return {k:"meta", pose:"joinha", tit:"Missão cumprida", txt:`Meta de ${hm(meta)} batida hoje. Missão dada é missão cumprida. Descanse, que amanhã tem mais.`};
+  if (!diaEstudo) return {k:"folga", pose:"parado", tit:"Dia de descanso", txt:"Hoje é folga no seu plano. Recarregue as baterias. Se quiser adiantar, só revisões."};
+  if (!feito && hr >= 19) return {k:"tarde0", pose:"megafone", tit:"Ei, aluno", txt:`Já são ${hr}h e o cronômetro está zerado. Ainda dá para cumprir a meta de ${hm(meta)}: comece agora.`, bt:["Iniciar o cronômetro", "tm"]};
+  if (!feito) return {k:"zero", pose:"acenando", tit:saud + ", " + pat, txt:`Sua missão de hoje: ${hm(meta)} líquidas. Revisões em dia, então é aula nova. Inicie o cronômetro e bora.`, bt:["Iniciar o cronômetro", "tm"]};
+  if (hr >= 18 && feito < meta / 2) return {k:"metade", pose:"relogio", tit:"Cobre suas metas", txt:`Você fez ${hm(feito)} de ${hm(meta)}. Faltam ${hm(meta - feito)}. Meta não se negocia: termine a missão.`, bt:["Voltar ao cronômetro", "tm"]};
+  if (!feitasHoje()) return {k:"aula", pose:"professor-com-bastao", tit:"Aula nova", txt:`Revisões em dia, aluno. Agora a aula nova de hoje. Terminou? Toque em Terminei e fixe com os flashcards.`, bt:["Ver a aula nova", "aula"]};
+  return {k:"ok", pose:"joinha", tit:"Bom trabalho", txt:`${hm(feito)} de ${hm(meta)} hoje. Mantenha o ritmo e feche a meta.`};
+}
+function mascoteCard(feitas, total){
+  const s = mascSituacao(), t = today();
+  if (T.length && feitas === total && !S.tm.run) { s.k = "todas"; s.pose = "continencia"; s.tit = "Todas as missões cumpridas"; s.txt = "As " + total + " missões de hoje estão feitas. É assim que se passa em concurso: um dia cumprido de cada vez. Descanse."; s.bt = null; }
+  if (S.mascOk && S.mascOk.d === t && S.mascOk.k === s.k && !MASC_N)
+    return `<div class="masc in calado" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para uma dica" aria-label="Dica do instrutor" data-cic="respira8"><img class="mfr" src="${MASC_FR("respira8", 1)}" alt=""></button>
+    <div class="bal"><p>Toque em mim para uma dica.</p></div></div>`;
+  const d = MASC_N ? MASC_DICAS[(MASC_N - 1) % MASC_DICAS.length] : null;
+  const pose = d ? d[0] : s.pose, tit = d ? "Dica do instrutor" : s.tit, txt = d ? d[1] : s.txt;
+  return `<div class="masc in" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para outra dica" aria-label="Outra dica do instrutor"${MASC_POSE_CIC[pose] ? ` data-cic="${MASC_POSE_CIC[pose]}"` : ""}><img ${MASC_POSE_CIC[pose] ? `class="mfr" src="${MASC_FR(MASC_POSE_CIC[pose], MASC_CHAVE[MASC_POSE_CIC[pose]])}"` : `src="${MASC(pose)}"`} alt=""></button>
+    <div class="bal" aria-live="polite"><small>${esc(tit)}</small><p>${esc(txt)}</p>
+    <div class="mbt">${!d && s.bt ? `<button class="btn small" data-masc="${s.bt[1]}">${esc(s.bt[0])}</button>` : ""}${d ? `<button class="btn small ghost" id="mascVolta">Voltar</button>` : `<button class="lk" id="mascOk" data-k="${s.k}">Entendido</button>`}</div></div></div>`;
+}
+function mascBind(v){
+  const im = v.querySelector("#mascImg"); if (im){ im.onclick = () => { MASC_N++; render(); }; if (im.dataset.cic) mascAnim(im, im.dataset.cic, im.closest(".calado") ? 94 : 124); }
+  const vb = v.querySelector("#mascVolta"); if (vb) vb.onclick = () => { MASC_N = 0; render(); };
+  const ok = v.querySelector("#mascOk"); if (ok) ok.onclick = () => { S.mascOk = {d: today(), k: ok.dataset.k}; save(); render(); };
+  v.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { const el = $({rev:"secRev", aula:"secAula", tm:"secTimer"}[b.dataset.ir]); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); });
+  v.querySelectorAll("[data-masc]").forEach(b => b.onclick = () => {
+    const a = b.dataset.masc, alvo = {rev:"secRev", fc:"secFc", aula:"secAula", tm:"secTimer"}[a];
+    if (a === "tm"){ const tg = $("tmToggle"); if (tg && !S.tm.run){ tg.click(); return; } }
+    if (a === "diag"){ abrirDiagnostico(); return; }
+    const el = alvo && $(alvo); if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
 function vHoje(){
   const t = today(), dt = new Date();
   const due = T.map(x => ({x, n: nextRev(x[I_ID])})).filter(o => o.n && o.n.d <= t).sort((a,b)=> a.n.d < b.n.d ? -1 : 1);
-  let h = testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + provaCard() + missoes() + waCard() + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
+  let h = missoes() + testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + provaCard() + waCard() + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
   if (!due.length) h += `<div class="empty">Nenhuma revisão vencida. Pode ir direto para a aula nova.</div>`;
   for (const o of due){
     const late = o.n.d < t;
@@ -2451,6 +2554,7 @@ function render(){
 }
 function bind(){
   const v = document.getElementById("view");
+  mascBind(v);
   fcBindHoje(v);
   v.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => { const n = nextRev(b.dataset.rev); if (n){ st(b.dataset.rev)[n.k] = true; save(); render(); toast("Rev "+n.n+" concluída"); } });
   v.querySelectorAll("[data-revfc]").forEach(b => b.onclick = () => revComFlash(b.dataset.revfc));
@@ -3232,7 +3336,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 70, PAGES = "https://planotatico.github.io/";
+const APP_V = 74, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
