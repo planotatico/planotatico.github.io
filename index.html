@@ -569,6 +569,13 @@ img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!impo
 .rkNm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rkNm span{font-size:12px;color:var(--muted,#9a9384)}
 .rkPts{flex:none;font-size:20px;font-weight:800;color:var(--accent,#d4a72c);text-align:right}.rkPts small{font-size:11px;margin-left:2px;color:var(--muted,#9a9384);font-weight:600}
 .rkOff{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted,#9a9384);margin-top:12px}
+#marcaDagua{position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:.07;background-repeat:repeat}
+:root[data-theme="light"] #marcaDagua{opacity:.09}
+main,#sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main input,main textarea,main select,#sheet input,#sheet textarea,#sheet select,[contenteditable="true"],.copiavel{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+@media print{body>*{display:none!important}body::after{content:"Conteúdo protegido · Plano Tático. A impressão não está disponível.";display:block;padding:40px;font:16px Arial,sans-serif;color:#000}}
+.copyr{font-size:11px;line-height:1.45;color:var(--muted,#9a9384);text-align:center;margin:18px auto 8px;max-width:520px;opacity:.85}
 </style>
 </head>
 <body>
@@ -645,6 +652,7 @@ img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!impo
     </form>
   </div>
   <div class="vit" id="vitrine" hidden></div>
+  <p class="copyr">© 2026 Plano Tático. Todo o conteúdo (planos, ordem das aulas, edital verticalizado, flashcards e textos) é protegido pela Lei de Direitos Autorais (Lei 9.610/98). Proibida a cópia, a reprodução e o compartilhamento sem autorização.</p>
   <button type="button" class="alink lpvolta" id="goInicio" onclick="INICIO_FECHADO=false;paginaInicial()">Conhecer o Plano Tático</button>
   <div class="asec">Senhas são guardadas com criptografia. Seu progresso fica salvo na sua conta e também neste aparelho.</div>
 </div></div>
@@ -766,7 +774,7 @@ async function syncNow(pushOnly){
     if (!p.ok) throw new Error(p.erro||"erro");
     if (p.antigo && p.s) adopt(p.s);
     syncSt.last = Date.now(); syncSt.err = "";
-  } catch(e){ if (e && e.message === "sessao"){ setConta(null); syncSt.err = ""; authMsg("login","Sua sessão expirou. Entre novamente.","bad"); } else syncSt.err = "falhou, tento de novo"; }
+  } catch(e){ if (e && e.message === "sessao"){ setConta(null); syncSt.err = ""; authMsg("login","Sua sessão foi encerrada. Cada conta abre em até 3 aparelhos ao mesmo tempo: entrar em um 4º desconecta o mais antigo. Entre novamente.","bad"); } else syncSt.err = "falhou, tento de novo"; }
   finally { syncSt.busy = false; paintSync(); if (syncAgain){ syncAgain = false; syncSoon(); } }
 }
 function syncTxt(){
@@ -1200,6 +1208,7 @@ function contGaranta(c, forcar){
   if (CONT_ESP[src] && !forcar) return CONT_ESP[src];
   return CONT_ESP[src] = api({acao: "conteudo", t: cf.t, c}).then(r => {
     delete CONT_ESP[src];
+    if (r && r.erro === "limite") toast("Limite diário de downloads de conteúdo atingido. Amanhã libera de novo.");
     if (!r || !r.ok) return !!CONT[src];
     contAplica(c, r); CONT[src].fresco = true;
     try { localStorage.setItem("pt.cont." + src, JSON.stringify({u: cf.u, r})); } catch(e){}
@@ -1690,7 +1699,7 @@ function fcCarrega(id){
   if (FC_DK[id]) return Promise.resolve(FC_DK[id]); if (FC_DK_ESP[id]) return FC_DK_ESP[id];
   return FC_DK_ESP[id] = fcIndice().then(() => { const cf = syncCfg(), ck = "pt.deck." + id, cache = () => { try { const o = JSON.parse(localStorage.getItem(ck) || "null"); return o && cf && o.u === cf.u ? o.d : null; } catch(e){ return null; } };
     if (!cf) throw new Error("login");
-    return api({acao: "baralho", t: cf.t, id}).then(r => { if (r && r.ok && r.deck){ try { localStorage.setItem(ck, JSON.stringify({u: cf.u, d: r.deck})); } catch(e){} return r.deck; } return cache(); }, () => cache()); }).then(d => { if (!d || !Array.isArray(d.c)) throw new Error("baralho"); return d; }).then(d => { FC_DK[id] = d; delete FC_DK_ESP[id]; return d; }).catch(e => { delete FC_DK_ESP[id]; throw e; });
+    return api({acao: "baralho", t: cf.t, id}).then(r => { if (r && r.erro === "limite") toast("Limite diário de downloads de flashcards atingido. Amanhã libera de novo."); if (r && r.ok && r.deck){ try { localStorage.setItem(ck, JSON.stringify({u: cf.u, d: r.deck})); } catch(e){} return r.deck; } return cache(); }, () => cache()); }).then(d => { if (!d || !Array.isArray(d.c)) throw new Error("baralho"); return d; }).then(d => { FC_DK[id] = d; delete FC_DK_ESP[id]; return d; }).catch(e => { delete FC_DK_ESP[id]; throw e; });
 }
 function fcCarregaAtivos(){ const usados = new Set(Object.keys(fcS().dk).filter(k => fcS().dk[k])); for (const id in fcS().p) usados.add(id.split(":")[1]); const ps = [...usados].filter(k => k && !FC_DK[k]).map(k => fcCarrega(k).catch(() => null)); if (ps.length) Promise.all(ps).then(() => { const dl = $("dlg"); if (!dl || !dl.classList.contains("open")) render(); }); }
 function fcTodos(){
@@ -3148,6 +3157,7 @@ function openConta(){
       <input type="password" id="pNova" placeholder="Nova senha (mínimo 6)" autocomplete="new-password" aria-label="Nova senha">
       <button class="btn small ghost" id="pTroca" style="margin-top:8px">Trocar senha</button></details>
     ${ACC.dono ? `<div class="row"><button class="btn small" id="pAlunos">Painel dos alunos</button><button class="btn small" id="pVendas">Painel de vendas</button></div>` : ""}
+    <p class="copyr" style="text-align:left;margin:14px 0 0">© 2026 Plano Tático. Conteúdo protegido pela Lei 9.610/98: proibida a cópia, a reprodução e o compartilhamento. Cada conta é pessoal e abre em até 3 aparelhos ao mesmo tempo.</p>
     <label class="f">Aparência<select id="pApar" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px">${[["escuro","Modo escuro"],["claro","Modo claro"],["auto","Automático (igual ao aparelho)"]].map(([v,l]) => `<option value="${v}"${aparencia()===v?" selected":""}>${l}</option>`).join("")}</select></label>
     <div class="row"><button class="btn small" id="pAgenda">${S.ag && S.ag.on ? "Plano no Google Agenda: ligado" : "Ligar ao Google Agenda"}</button></div>
     <div class="row"><button class="btn small" id="pLembrete">${S.push && S.push.on ? "Lembrete no celular: ligado" : "Ligar lembrete no celular"}</button></div>
@@ -3384,7 +3394,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 76, PAGES = "https://planotatico.github.io/";
+const APP_V = 77, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
@@ -3406,6 +3416,29 @@ async function checkUpdate(){
 setTimeout(checkUpdate, 2500); setInterval(checkUpdate, 5*60*1000);
 try { if (/[?&]v=\d+/.test(location.search)){ const u = new URL(location.href); u.searchParams.delete("v"); history.replaceState(null, "", u.pathname + u.search + u.hash); } } catch(e){}
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
+
+// ---------- proteção do conteúdo: dificulta copiar, imprimir e repassar o material ----------
+(function(){
+  const livre = el => !!(el && el.closest && el.closest('input,textarea,select,[contenteditable="true"],.copiavel'));
+  const dono = () => !!(typeof ACC !== "undefined" && ACC && ACC.dono);
+  const aviso = "Conteúdo protegido · Plano Tático (planotatico.github.io). Reprodução proibida — Lei 9.610/98.";
+  document.addEventListener("copy", e => { if (dono() || livre(e.target)) return; const sel = String(getSelection() || ""); if (!sel.trim()) return; e.preventDefault(); try { e.clipboardData.setData("text/plain", aviso); } catch(_){} toast("O conteúdo do Plano Tático é protegido e não pode ser copiado."); });
+  document.addEventListener("cut", e => { if (!dono() && !livre(e.target)) e.preventDefault(); });
+  document.addEventListener("contextmenu", e => { if (!dono() && !livre(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", e => { if (!dono() && !livre(e.target)) e.preventDefault(); });
+  document.addEventListener("selectstart", e => { if (!dono() && !livre(e.target) && e.target.closest && e.target.closest("main,#sheet,#dlg")) e.preventDefault(); });
+  document.addEventListener("keydown", e => { if (dono() || !(e.ctrlKey || e.metaKey)) return; const k = (e.key || "").toLowerCase(); if (["s","u","p"].includes(k) || (e.shiftKey && ["i","j","c"].includes(k))){ e.preventDefault(); if (k === "p") toast("A impressão do conteúdo não está disponível."); } });
+  // marca d'água com o e-mail de quem está logado: quem repassa print ou tela fica identificado
+  let ultimo = "";
+  const marca = () => { const c = typeof syncCfg === "function" ? syncCfg() : null, id = c && !dono() ? (c.u || "") : "";
+    let el = document.getElementById("marcaDagua"); if (id === ultimo && (el || !id)) return; ultimo = id;
+    if (!id){ if (el) el.remove(); return; }
+    if (!el){ el = document.createElement("div"); el.id = "marcaDagua"; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el); }
+    const t = id.replace(/[<>&"]/g, "") + " · Plano Tático";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="190"><text x="10" y="120" transform="rotate(-24 170 95)" font-family="Arial,sans-serif" font-size="14" fill="#888">${t}</text></svg>`;
+    el.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`; };
+  setInterval(marca, 3000); setTimeout(marca, 800);
+})();
 </script>
 </body>
 </html>
