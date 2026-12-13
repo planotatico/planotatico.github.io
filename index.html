@@ -562,6 +562,13 @@ img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!impo
 .missoes h2{margin-top:2px}
 .missao .mgo{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;flex:1;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .missao span.t{flex:1}
+.rkEu{margin:12px 0;padding:12px 14px;border:1px solid var(--accent,#d4a72c);border-radius:12px;display:flex;flex-direction:column;gap:2px}.rkEu b{font-size:20px}.rkEu span{font-size:13px;color:var(--muted,#9a9384)}
+.rkRow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}.rkRow.eu{background:color-mix(in srgb,var(--accent,#d4a72c) 10%,transparent);border-radius:10px}
+.rkPos{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;border:1px solid var(--line)}
+.rkPos.p1{background:#d4a72c;color:#0a0a0a;border-color:#d4a72c}.rkPos.p2{background:#c0c4cc;color:#0a0a0a;border-color:#c0c4cc}.rkPos.p3{background:#c07a43;color:#0a0a0a;border-color:#c07a43}
+.rkNm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rkNm span{font-size:12px;color:var(--muted,#9a9384)}
+.rkPts{flex:none;font-size:20px;font-weight:800;color:var(--accent,#d4a72c);text-align:right}.rkPts small{font-size:11px;margin-left:2px;color:var(--muted,#9a9384);font-weight:600}
+.rkOff{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted,#9a9384);margin-top:12px}
 </style>
 </head>
 <body>
@@ -595,7 +602,7 @@ img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!impo
   <button role="tab" data-tab="horas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Horas</button>
   <button role="tab" data-tab="crono" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 14l3-3 3 2 5-6"/></svg>Plano</button>
   <button role="tab" data-tab="rotina" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Rotina</button>
-  <button role="tab" data-tab="grupo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.8"/></svg>Grupo</button>
+  <button role="tab" data-tab="grupo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.8"/></svg>Ranking</button>
 </nav>
 
 
@@ -2372,11 +2379,38 @@ function resumoMembro(m){
   return {seen, late, hoje, pct: pcts.length ? Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length) : null, hojeH: dia(t), sem, ult7, porMat, porBl, run: !!m.run};
 }
 function convite(g){ return "Entre no meu grupo de estudos. 1) Abra " + PAGES + " (ou instale o app que eu te passar). 2) Na aba Rotina, crie sua conta. 3) Na aba Grupo, digite o código " + g.codigo + "."; }
+let RK = null, rkBusy = false, rkErr = "", rkEm = 0, rkFil = "todos";
+async function rkLoad(){ // ranking da semana entre todos os alunos
+  const c = syncCfg(); if (!c || rkBusy) return; rkBusy = true; rkErr = "";
+  try { metaAtualiza(); await syncNow(true); } catch(e){}
+  try { const r = await api({acao:"ranking", t:c.t}); if (r.ok){ RK = r; rkEm = Date.now(); } else rkErr = r.erro === "sessao" ? "Entre de novo na sua conta." : (r.erro || "Não deu para carregar o ranking."); }
+  catch(e){ rkErr = "Sem conexão para carregar o ranking."; }
+  rkBusy = false; if (tab === "grupo") render();
+}
+function vRanking(){
+  if ((!RK || Date.now() - rkEm > 120000) && !rkBusy && !rkErr) setTimeout(rkLoad, 0);
+  const n1 = x => String(x).replace(".", ",");
+  let h = `<section class="card rkCard"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Ranking da semana</h2><button class="btn small ghost" id="rkRe">Atualizar</button></div>
+    <div class="muted" style="font-size:13px">Últimos 7 dias entre todos os alunos do Plano Tático. Pontos: 10 por hora líquida, 20 por aula concluída, 30 por dia com a meta de horas batida e 100 por bater a meta da semana (aulas e horas).</div>`;
+  if (!RK) return h + `<div class="muted" style="margin-top:10px">${rkErr ? esc(rkErr) : "Carregando…"}</div></section>`;
+  const meu = cargoAtual(), lista = rkFil === "meu" ? RK.lista.filter(x => contSrc(x.c || "") === contSrc(meu)) : RK.lista;
+  const eu = RK.eu;
+  h += RK.off ? `<div class="rkEu">Você escolheu não aparecer no ranking.</div>`
+    : eu ? `<div class="rkEu"><b>${eu.pos}º lugar</b> de ${RK.total} · ${eu.p} pontos<span>${n1(eu.h)}h · ${eu.a} aula${eu.a === 1 ? "" : "s"} · ${eu.dm} dia${eu.dm === 1 ? "" : "s"} na meta${eu.sm ? " · meta da semana batida" : ""}</span></div>`
+    : `<div class="rkEu">Você ainda não pontuou nesta semana. Estude com o cronômetro ligado e conclua uma aula para entrar no ranking.</div>`;
+  h += `<div class="chips" role="group" aria-label="Filtrar ranking"><button class="chip" data-rkf="todos" aria-pressed="${rkFil === "todos"}">Todos os concursos</button><button class="chip" data-rkf="meu" aria-pressed="${rkFil === "meu"}">${esc((CONC[meu] && CONC[meu].curto || "Meu concurso").replace(/^Plano /, ""))}</button></div>`;
+  h += lista.length ? lista.map((x, i) => { const pos = rkFil === "meu" ? i + 1 : x.pos;
+      return `<div class="rkRow${x.eu ? " eu" : ""}"><span class="rkPos p${pos}">${pos}º</span><div class="rkNm"><div><b>${esc(x.n)}</b>${x.eu ? ` <span class="pill">você</span>` : ""}</div><span>${esc(((CONC[x.c] && CONC[x.c].curto) || x.c || "").replace(/^Plano /, ""))}${x.s ? ` · ${x.s} dia${x.s === 1 ? "" : "s"} seguido${x.s === 1 ? "" : "s"}` : ""}</span><span>${n1(x.h)}h · ${x.a} aula${x.a === 1 ? "" : "s"} · ${x.dm} dia${x.dm === 1 ? "" : "s"} na meta${x.sm ? " · meta da semana ✓" : ""}</span></div><span class="rkPts">${x.p}<small>pts</small></span></div>`; }).join("")
+    : `<div class="muted" style="margin:10px 0">Ninguém pontuou nesta semana ainda. Seja o primeiro!</div>`;
+  h += `<label class="rkOff"><input type="checkbox" id="rkMostra"${S.rkOff ? "" : " checked"}> Aparecer no ranking (só o primeiro nome e a inicial do sobrenome)</label></section>`;
+  return h;
+}
 function vGrupo(){
   const c = syncCfg();
-  if (!c) return `<section class="card"><h2>Grupo de estudos</h2><div class="muted">Entre na sua conta para usar grupos.</div></section>`;
-  if (!GR){ if (!grBusy) setTimeout(grLoad, 0); return `<section class="card"><h2>Grupo de estudos</h2><div class="muted">${grErr ? esc(grErr) : "Carregando…"}</div>${grErr ? `<div class="row"><button class="btn small" id="grRe">Tentar de novo</button></div>` : ""}</section>`; }
-  let h = "";
+  if (!c) return `<section class="card"><h2>Ranking</h2><div class="muted">Entre na sua conta para ver o ranking e usar grupos.</div></section>`;
+  const rk = vRanking() + `<h2 class="secT" style="margin:18px 4px 6px">Grupos de estudo</h2>`;
+  if (!GR){ if (!grBusy) setTimeout(grLoad, 0); return rk + `<section class="card"><h2>Grupo de estudos</h2><div class="muted">${grErr ? esc(grErr) : "Carregando…"}</div>${grErr ? `<div class="row"><button class="btn small" id="grRe">Tentar de novo</button></div>` : ""}</section>`; }
+  let h = rk;
   for (const g of GR.admin){
     const ms = g.membros.map(m => ({m, r: resumoMembro(m)})).sort((a,b) => b.r.sem - a.r.sem);
     h += `<section class="card"><h2>${esc(g.nome)}</h2>
@@ -2414,6 +2448,9 @@ function vGrupo(){
   return h;
 }
 function bindGrupo(v){
+  const rr = v.querySelector("#rkRe"); if (rr) rr.onclick = () => { RK = null; rkErr = ""; render(); };
+  v.querySelectorAll("[data-rkf]").forEach(b => b.onclick = () => { rkFil = b.dataset.rkf; render(); });
+  const rm = v.querySelector("#rkMostra"); if (rm) rm.onchange = async () => { S.rkOff = !rm.checked; save(); toast(rm.checked ? "Você aparece no ranking" : "Você não aparece mais no ranking"); try { await syncNow(true); } catch(e){} RK = null; rkErr = ""; render(); };
   const re = v.querySelectorAll("#grRe"); re.forEach(b => b.onclick = () => { GR = null; grErr = ""; render(); });
   v.querySelectorAll("[data-conv]").forEach(b => b.onclick = async () => {
     const g = GR.admin.find(x => x.codigo === b.dataset.conv), txt = convite(g);
@@ -2492,7 +2529,7 @@ const TOUR = [
   {sel:'nav.tabs [data-tab="horas"]', tab:"horas", t:"Horas", x:"O gráfico do seu tempo por matéria e por assunto, na semana, no mês ou no período que quiser. Aqui você também registra as questões do TEC, com acertos e erros."},
   {sel:'nav.tabs [data-tab="crono"]', tab:"crono", t:"Plano", x:"Seu plano semana a semana até a prova, montado pelo diagnóstico. Também mostra o curso indicado na plataforma que você escolheu."},
   {sel:'nav.tabs [data-tab="rotina"]', tab:"rotina", t:"Rotina", x:"Como organizar o dia de estudo, os filtros do caderno de questões, os seus blocos de matérias e o backup dos dados."},
-  {sel:'nav.tabs [data-tab="grupo"]', tab:"grupo", t:"Grupo", x:"Estude junto: crie um grupo ou entre com um código e acompanhe o progresso dos colegas ou dos seus alunos."},
+  {sel:'nav.tabs [data-tab="grupo"]', tab:"grupo", t:"Ranking", x:"Veja quem mais estudou e bateu metas na semana, e crie ou entre em grupos de estudo."},
   {sel:"#player", t:"Patente e conquistas", x:"Cada aula, revisão e hora estudada dá experiência. Suba de patente, mantenha a sequência de dias e desbloqueie conquistas. Toque aqui para ver."},
   {sel:"#acct", t:"Minha conta", x:"Seus dados, a troca de senha, refazer o diagnóstico e rever este tutorial quando quiser."},
   {t:"Tudo pronto!", x:"Agora é com você. Comece pela aba Hoje e siga o plano um dia de cada vez. Bons estudos!", fim:true}
@@ -3347,7 +3384,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 75, PAGES = "https://planotatico.github.io/";
+const APP_V = 76, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
