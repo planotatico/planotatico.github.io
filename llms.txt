@@ -1,0 +1,7 @@
+# ai.txt · Plano Tático
+# Todo o conteúdo deste site e do aplicativo Plano Tático é protegido pela Lei 9.610/98 (direitos autorais).
+# NÃO é permitido usar este conteúdo para treinar, ajustar, avaliar ou alimentar modelos de IA,
+# nem extraí-lo, resumi-lo em massa ou reproduzi-lo por ferramentas automatizadas.
+User-Agent: *
+Disallow: /
+Disallow: *
