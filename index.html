@@ -375,6 +375,11 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .evDet{background:var(--bg);border-radius:0 0 8px 8px;padding:6px 8px 10px;display:flex;flex-direction:column;gap:6px}
 .evA{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .evAdd{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}.evAdd span{width:100%}.evAdd input{width:84px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.evR.jaM{grid-template-columns:34px 1fr!important}.evR.jaM .evG{display:none}.evR.jaM .evTx{grid-column:auto!important}
+.evJaCk{display:flex;align-items:center;justify-content:center;cursor:pointer}.evJaCk input{width:22px;height:22px;accent-color:var(--gold,#d4a72c);cursor:pointer}
+.evJe{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--gold,#d4a72c) 18%,transparent);color:var(--ink);margin-left:4px}
+.evJaBox{display:grid;gap:8px;margin-top:10px;padding:12px;border:1px solid var(--gold,#d4a72c);border-radius:12px}.evJaBox span{font-size:14px;color:var(--muted,inherit)}
+.evJaMat{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
 @media (max-width:640px){.evH,.evR{grid-template-columns:80px 74px 54px 80px;justify-content:space-between}.evR .evTx{grid-column:1/-1}.evH .evTx{display:none}}
 .subHoje{margin-top:6px}.subHoje summary{font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;padding:4px 0}.subHoje .subBar{margin:4px 0 6px}.subHoje .subIt{font-size:13px}
 /* painel do dia */
@@ -969,6 +974,7 @@ function jogo(t, days, extra){
   for (const id in t){
     const s = t[id], x = idx[id];
     if (!s || !s.f) continue;
+    if (s.ja) continue; // estudada antes do plano: fora do XP, das patentes e das conquistas
     aulas++; xp += XP_AULA; if (x){ porMat[x[I_MAT]][0]++; porBl[x[I_BL]][0]++; }
     for (const k in XP_REV) if (s[k]){ revs++; xp += XP_REV[k]; }
     if (s.d48 && s.d7 && s.d30) ciclos++;
@@ -2249,6 +2255,18 @@ function vAulas(){
 /* ---------- edital verticalizado (modelo do Jean): itens oficiais do edital × lei seca, questões, curso e revisões ---------- */
 const EDV = {};
 let EVX = "";   // item aberto
+let EVJA = false, EVJAM = ""; // modo "já estudei" e a matéria aberta nele
+const JA_F = "2000-01-01"; // data simbólica das aulas estudadas antes do plano (fora das metas, revisões e ranking)
+/* aula estudada antes do plano: fica concluída quando todos os itens do edital ligados a ela estão marcados como já estudados */
+function jaSync(){
+  const cg = cargoAtual(), E = edEstrutura(), cob = {};
+  for (const m of E) for (const it of m.its){ const ev = (S.ev||{})[cg + "|" + m.k + "|" + it.n] || {}, je = !!(ev.je || ev.pdf || ev.vid); for (const id of it.a){ const c = (cob[id] = cob[id] || {n:0, je:0}); c.n++; if (je) c.je++; } }
+  let n = 0;
+  for (const id in cob){ const s = S.t[id], tudo = cob[id].je === cob[id].n;
+    if (tudo && !(s && s.f)){ S.t[id] = Object.assign(s || {}, {f: JA_F, ja: today(), d48: true, d7: true, d30: true}); n++; }
+    else if (!tudo && s && s.ja){ delete s.f; delete s.ja; s.d48 = s.d7 = s.d30 = false; n--; } }
+  return n;
+}
 function edCodes(x){ const out = []; let pre = ""; for (const p0 of String(x[I_ED]||"").split(/,\s*/)){ const p = p0.trim(), m = p.match(/^([A-Z]+)\s+(\d+)/); if (m){ pre = m[1]; out.push(m[1] + " " + m[2].padStart(2,"0")); } else if (/^\d+/.test(p) && pre) out.push(pre + " " + p.match(/^\d+/)[0].padStart(2,"0")); } return out; }
 function edEstrutura(){
   const cg = cargoAtual(), mapa = {}; for (const x of T) for (const c of edCodes(x)) (mapa[c] = mapa[c] || []).push(x[I_ID]);
@@ -2269,24 +2287,27 @@ function edItem(it, key, qa){
   const vid = n && a.every(id => { if ((S.t[id]||{}).f) return true; const p = (() => { try { const x = T.find(y => y[I_ID] === id); return x ? subProg(x) : null; } catch(e){ return null; } })(); return p && p.t && p.n === p.t; });
   const rvA = [0,1,2].map(k => n > 0 && a.every(id => { const r = revs(id); return r && r[k] && r[k].ok; }));
   let qt = s.q||0, ac = s.ac||0; for (const id of a){ const o = qa[id]; if (o){ qt += o.ac + o.er; ac += o.ac; } }
-  return {s, n, feitas, pdfA: !!todas, vidA: !!vid, rvA, qt, ac, pdf: !!todas || !!s.pdf, vidOk: !!vid || !!s.vid, rv: rvA.map((v, k) => v || !!s.rv[k]), ls: s.ls.map(Boolean)};
+  const je = !!(s.je || s.pdf || s.vid);
+  return {s, n, feitas, je, pdfA: !!todas, vidA: !!vid, rvA, qt, ac, pdf: !!todas || !!s.pdf, vidOk: !!vid || !!s.vid, rv: rvA.map((v, k) => v || !!s.rv[k]), ls: s.ls.map(Boolean)};
 }
 function vEdital(){
   const cg = cargoAtual(), E = edEstrutura(), qa = edQ(), pc = (x, y) => y ? Math.round(100 * x / y) : 0;
   let tot = 0, teo = 0, andT = 0, ls1 = 0, r3 = 0, qt = 0, ac = 0; const linhas = [];
-  for (const m of E){ const rs = m.its.map(it => { const key = cg + "|" + m.k + "|" + it.n, e = edItem(it, key, qa); tot++; if (e.pdf || e.vidOk) teo++; else if (e.feitas) andT++; if (e.ls[0]) ls1++; if (e.rv[2]) r3++; qt += e.qt; ac += e.ac; return {it, key, e}; }); linhas.push({m, rs}); }
+  for (const m of E){ const rs = m.its.map(it => { const key = cg + "|" + m.k + "|" + it.n, e = edItem(it, key, qa); tot++; if (e.pdf || e.vidOk || e.je) teo++; else if (e.feitas) andT++; if (e.ls[0]) ls1++; if (e.rv[2]) r3++; qt += e.qt; ac += e.ac; return {it, key, e}; }); linhas.push({m, rs}); }
   const ck = (on, auto, attr, tit, meio) => `<button class="evc${on ? " on" : ""}${auto ? " auto" : ""}${!on && meio ? " meio" : ""}" ${attr} title="${tit}${auto ? " (marcado pela aula)" : !on && meio ? ` (${meio} aulas concluídas)` : ""}" aria-pressed="${on}">${on ? "✓" : meio || ""}</button>`;
   const cab = `<div class="evH"><span class="evTx">Item do edital</span><span class="evG ls"><i>Lei seca</i><b>1</b><b>2</b><b>3</b></span><span class="evG q"><i>Questões</i><b>Qtd</b><b>Ac.</b></span><span class="evG c"><i>Curso</i><b>PDF</b><b>Víd.</b></span><span class="evG r"><i>Revisões</i><b>1</b><b>2</b><b>3</b></span></div>`;
   let h = `<section class="card"><h2>Edital verticalizado</h2><div class="muted">${esc(CONC[cg].edital)}${EDV[cg] ? " · texto oficial do conteúdo programático" : " · itens agrupados pelas aulas do plano"}. PDF, vídeo, questões e revisões se marcam sozinhos quando você conclui a aula; lei seca você marca a cada leitura. Toque no item para ver as aulas ligadas a ele.</div>
     <div class="edTot"><div><b>${pc(teo, tot)}%</b><span>teoria (${teo}/${tot} itens${andT ? `, ${andT} em andamento` : ""})</span></div><div><b>${pc(ls1, tot)}%</b><span>lei seca lida 1x</span></div><div><b>${qt ? pc(ac, qt) + "%" : "–"}</b><span>${qt} questões</span></div></div>
     <div class="subBar"><i style="width:${pc(teo, tot)}%"></i></div>
-    <div class="edLeg muted"><span class="evc on auto mini">✓</span> marcado pela aula · <span class="evc meio mini">1/3</span> item com parte das aulas feitas · <span class="evc on mini">✓</span> marcado por você. Um item só fica completo quando todas as aulas ligadas a ele forem concluídas.</div></section>`;
+    <div class="edLeg muted"><span class="evc on auto mini">✓</span> marcado pela aula · <span class="evc meio mini">1/3</span> item com parte das aulas feitas · <span class="evc on mini">✓</span> marcado por você. Um item só fica completo quando todas as aulas ligadas a ele forem concluídas.</div>
+    ${EVJA ? `<div class="evJaBox"><b>Marcando o que você já estudou</b><span>Toque nos itens que você já estudou antes do Plano Tático. Quando todos os itens de uma aula estiverem marcados, a aula sai da sua fila e não gera revisões nem XP. Use "Marcar a matéria toda" para matérias que você já fechou.</span><button class="btn" id="evJaOk">Pronto</button></div>`
+      : `<div class="row"><button class="btn ghost" id="evJa">Já estudei parte do edital: marcar</button></div>`}</section>`;
   for (const {m, rs} of linhas){
-    const f = rs.filter(r => r.e.pdf || r.e.vidOk).length, and = rs.filter(r => !(r.e.pdf || r.e.vidOk) && r.e.feitas).length, aberto = EVX && EVX.startsWith(cg + "|" + m.k + "|");
-    h += `<details class="mat evMat"${aberto ? " open" : ""}><summary><span>${esc(m.nome)}${PESO && PESO[m.k] ? ` <span class="muted">· ${PESO[m.k]} questões</span>` : ""}</span><span class="pill">${f}/${rs.length}${and ? ` · ${and} em andamento` : ""}</span></summary><div class="evTab">${cab}`;
+    const f = rs.filter(r => r.e.pdf || r.e.vidOk || r.e.je).length, and = rs.filter(r => !(r.e.pdf || r.e.vidOk || r.e.je) && r.e.feitas).length, aberto = (EVX && EVX.startsWith(cg + "|" + m.k + "|")) || EVJAM === m.k;
+    h += `<details class="mat evMat"${aberto ? " open" : ""}><summary><span>${esc(m.nome)}${PESO && PESO[m.k] ? ` <span class="muted">· ${PESO[m.k]} questões</span>` : ""}</span><span class="pill">${f}/${rs.length}${and ? ` · ${and} em andamento` : ""}</span></summary><div class="evTab">${EVJA ? `<div class="evJaMat"><button class="btn small" data-evjam="${esc(m.k)}|1">Marcar a matéria toda</button><button class="btn small ghost" data-evjam="${esc(m.k)}|0">Desmarcar a matéria</button></div>` : cab}`;
     for (const {it, key, e} of rs){
       const k = esc(key), ab = EVX === key;
-      h += `<div class="evR${e.pdf || e.vidOk ? " feito" : ""}${ab ? " ab" : ""}"><button class="evTx" data-evx="${k}"><b>${esc(it.n)}</b> ${esc(it.t)}${e.n && !e.pdf && e.feitas ? ` <span class="evP">em andamento: ${e.feitas} de ${e.n} aulas</span>` : ""}</button>
+      h += `<div class="evR${e.pdf || e.vidOk || e.je ? " feito" : ""}${ab ? " ab" : ""}${EVJA ? " jaM" : ""}">${EVJA ? `<label class="evJaCk"><input type="checkbox" data-evja="${k}" ${e.je || e.pdfA ? "checked" : ""} ${e.pdfA && !it.a.some(id => (S.t[id]||{}).ja) ? "disabled title=\"Concluído pela aula\"" : ""} aria-label="Já estudei o item ${esc(it.n)}"></label>` : ""}<button class="evTx" data-evx="${k}"><b>${esc(it.n)}</b> ${esc(it.t)}${e.je || (e.pdfA && it.a.some(id => (S.t[id]||{}).ja)) ? ` <span class="evJe">já estudado</span>` : ""}${e.n && !e.pdf && e.feitas ? ` <span class="evP">em andamento: ${e.feitas} de ${e.n} aulas</span>` : ""}</button>
         <span class="evG ls">${[0,1,2].map(i => ck(e.ls[i], false, `data-evc="${k}|ls|${i}"`, `Lei seca: leitura ${i+1}`)).join("")}</span>
         <span class="evG q"><span class="evN">${e.qt || ""}</span><span class="evN">${e.qt ? e.ac : ""}</span></span>
         <span class="evG c">${ck(e.pdf, e.pdfA, `data-evc="${k}|pdf"`, "PDF", e.feitas ? e.feitas + "/" + e.n : "")}${ck(e.vidOk, e.vidA, `data-evc="${k}|vid"`, "Videoaulas", e.feitas ? e.feitas + "/" + e.n : "")}</span>
@@ -2502,10 +2523,11 @@ function openAula(id){
     <label class="switch"><input type="checkbox" id="dNd" ${s.nd?"checked":""}> Não domino (marcar em vermelho)</label>
     ${regraLivre() ? `<label class="f" for="dF">Data em que terminei a aula<input type="date" id="dF" value="${s.f||""}"></label>
     <div class="row"><button class="btn small" id="dToday">Terminei hoje</button>${s.f?`<button class="btn small danger" id="dClear">Limpar datas</button>`:""}</div>`
+    : s.ja ? `<div class="kv"><b>Situação</b><span>Já estudada antes do plano (marcada em ${br(s.ja)}/${s.ja.slice(0,4)} no edital verticalizado)</span></div><div class="row"><button class="btn small ghost" id="dJaDes">Desmarcar: quero estudar esta aula</button></div>`
     : s.f ? `<div class="kv"><b>Concluída em</b><span>${br(s.f)}/${s.f.slice(0,4)}</span></div>${s.f === today() ? `<div class="row"><button class="btn small danger" id="dClear">Desfazer (marquei sem querer)</button></div>` : ""}`
     : podeTerminar(x) ? `<div class="alert on bad">${esc(podeTerminar(x))}</div>` : `<div class="row"><button class="btn small" id="dToday">Terminei esta aula hoje</button></div>`}`;
   h += subHtml(x);
-  if (r){
+  if (r && !s.ja){
     h += `<div>`;
     for (const v of r){
       const t = today(), cls = v.ok ? "done" : (v.d < t ? "late" : v.d===t ? "due" : "");
@@ -2525,6 +2547,7 @@ function openAula(id){
   sh.querySelector("#dNd").onchange = e => { s.nd = e.target.checked; save(); render(); };
   const dF = sh.querySelector("#dF"); if (dF) dF.onchange = e => { s.f = e.target.value || undefined; if (!s.f){ s.d48=s.d7=s.d30=false; } reopen(); };
   const dT = sh.querySelector("#dToday"); if (dT) dT.onclick = () => { if (regraLivre()){ s.f = today(); s.d48=s.d7=s.d30=false; } else if (!terminar(id)) return; save(); render(); toast("Revisões programadas"); fcPosAula(id, () => openAula(id)); };
+  const dJ = sh.querySelector("#dJaDes"); if (dJ) dJ.onclick = () => { const cg = cargoAtual(); for (const m of edEstrutura()) for (const it of m.its) if (it.a.includes(id)){ const e = evS(cg + "|" + m.k + "|" + it.n); e.je = 0; e.pdf = 0; e.vid = 0; e.up = Date.now(); } delete s.f; delete s.ja; s.d48 = s.d7 = s.d30 = false; reopen(); toast("A aula voltou para a sua fila"); };
   const c = sh.querySelector("#dClear"); if (c) c.onclick = () => { delete s.f; s.d48=s.d7=s.d30=false; reopen(); };
   sh.querySelectorAll("[data-rk]").forEach(el => el.onchange = e => { const rv = (revs(id)||[]).find(v => v.k === el.dataset.rk); if (e.target.checked && rv && rv.d > today() && !regraLivre()){ e.target.checked = false; toast("Esta revisão é só em " + br(rv.d)); return; } s[el.dataset.rk] = e.target.checked; reopen(); });
   sh.querySelector("#dPct").oninput = e => { const v = e.target.value; s.pct = v===""?undefined:Math.max(0,Math.min(100,Number(v))); save(); };
@@ -2641,6 +2664,11 @@ function bind(){
   v.querySelectorAll("[data-evx]").forEach(el => el.onclick = () => { EVX = EVX === el.dataset.evx ? "" : el.dataset.evx; evRe(); });
   v.querySelectorAll("[data-evc]").forEach(el => el.onclick = () => { if (el.classList.contains("auto")){ toast("Marcado automaticamente pela aula concluída"); return; } const p = el.dataset.evc.split("|"), key = p.slice(0, 3).join("|"), c = p[3], i = p[4], s = evS(key);
     if (c === "pdf" || c === "vid") s[c] = s[c] ? 0 : 1; else { s[c] = s[c] || [0,0,0]; s[c][+i] = s[c][+i] ? 0 : 1; } s.up = Date.now(); EVX = EVX || ""; save(); evRe(); });
+  const eja = v.querySelector("#evJa"); if (eja) eja.onclick = () => { EVJA = true; EVX = ""; evRe(); };
+  const ejo = v.querySelector("#evJaOk"); if (ejo) ejo.onclick = () => { EVJA = false; EVJAM = ""; const n = T.filter(x => (S.t[x[I_ID]]||{}).ja).length; save(); render(); document.getElementById("main").scrollTop = 0; window.scrollTo(0, 0); toast(n ? `${n} aula${n > 1 ? "s" : ""} marcada${n > 1 ? "s" : ""} como já estudada${n > 1 ? "s" : ""}: saíram da sua fila` : "Itens marcados no edital"); };
+  const jaMarca = (key, on) => { const s = evS(key); if (on) s.je = 1; else { s.je = 0; s.pdf = 0; s.vid = 0; } s.up = Date.now(); };
+  v.querySelectorAll("[data-evja]").forEach(el => el.onchange = () => { jaMarca(el.dataset.evja, el.checked); EVJAM = el.dataset.evja.split("|")[1]; jaSync(); save(); evRe(); });
+  v.querySelectorAll("[data-evjam]").forEach(el => el.onclick = () => { const [mk, on] = el.dataset.evjam.split("|"), cg = cargoAtual(), m = edEstrutura().find(y => y.k === mk); if (!m) return; for (const it of m.its) jaMarca(cg + "|" + mk + "|" + it.n, on === "1"); EVJAM = mk; jaSync(); save(); evRe(); });
   v.querySelectorAll("[data-evq]").forEach(el => el.onclick = () => { const q = Math.max(0, parseInt(v.querySelector("#evQ").value) || 0), a = Math.max(0, parseInt(v.querySelector("#evA").value) || 0); if (!q || a > q){ toast(a > q ? "Acertos maiores que as questões feitas" : "Informe quantas questões fez"); return; } const s = evS(el.dataset.evq); s.q = (s.q||0) + q; s.ac = (s.ac||0) + a; s.up = Date.now(); save(); toast(`${q} questões somadas`); evRe(); });
   v.querySelectorAll("[data-evz]").forEach(el => el.onclick = () => { const s = evS(el.dataset.evz); s.q = 0; s.ac = 0; s.up = Date.now(); save(); evRe(); });
   v.querySelectorAll("[data-esub]").forEach(el => el.onchange = () => { const [id, i] = el.dataset.esub.split("|"); const s = subS(id); s.ok[Number(i)] = el.checked; s.up = Date.now(); save(); const ab = [...v.querySelectorAll("details")].map(d => d.open); render(); [...document.getElementById("view").querySelectorAll("details")].forEach((d, k) => { if (ab[k]) d.open = true; }); });
@@ -3406,7 +3434,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 79, PAGES = "https://planotatico.github.io/";
+const APP_V = 80, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
