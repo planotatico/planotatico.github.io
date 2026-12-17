@@ -66,5 +66,6 @@ Disallow: /
 User-agent: *
 Allow: /$
 Disallow: /baralhos/
+Disallow: /admin.js
 Disallow: /mascote/
 Disallow: /capas/

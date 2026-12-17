@@ -2868,7 +2868,7 @@ let VENDAS = (() => { try { return JSON.parse(localStorage.getItem(VKEY)||"null"
 let ACC = (() => { try { return JSON.parse(localStorage.getItem(VKEY+".acc")||"null"); } catch(e){ return null; } })() || {dono:false, acessos:{}};
 function guardaV(){ try { localStorage.setItem(VKEY, JSON.stringify(VENDAS)); localStorage.setItem(VKEY+".acc", JSON.stringify(ACC)); } catch(e){} }
 async function carregaVitrine(){ try { const r = await (await fetch(SYNC_URL + "?vitrine=1&_=" + Date.now(), {redirect:"follow"})).json(); if (r.ok){ VENDAS = {ativa:!!r.ativa, cursos:r.cursos||{}, teste:Number(r.teste)||0}; guardaV(); vitrineAuth(); paywall(); } } catch(e){} }
-async function carregaAcesso(){ const c = syncCfg(); if (!c) return; try { const r = await api({acao:"acesso", t:c.t}); if (r.ok){ ACC = {dono:!!r.dono, acessos:r.acessos||{}}; VENDAS.ativa = !!r.ativa; guardaV(); paywall(); const src = contSrc(cargoAtual()); if (CONT[src] && CONT[src].parcial && temAcesso(cargoAtual())) contGaranta(cargoAtual(), true).then(() => { aplicaConcurso(); render(); }); } } catch(e){} }
+async function carregaAcesso(){ const c = syncCfg(); if (!c) return; try { const r = await api({acao:"acesso", t:c.t}); if (r.ok){ ACC = {dono:!!r.dono, acessos:r.acessos||{}}; if (ACC.dono && location.hash === "#professor") setTimeout(abrirCentral, 300); VENDAS.ativa = !!r.ativa; guardaV(); paywall(); const src = contSrc(cargoAtual()); if (CONT[src] && CONT[src].parcial && temAcesso(cargoAtual())) contGaranta(cargoAtual(), true).then(() => { aplicaConcurso(); render(); }); } } catch(e){} }
 function podeTeste(){ return VENDAS.ativa && VENDAS.teste > 0 && !ACC.dono && !Object.keys(ACC.acessos || {}).length; }
 function testeCard(){
   let a; try { a = (ACC.acessos || {})[cargoAtual()]; if (!VENDAS.ativa) return ""; } catch(e){ return ""; } /* antes de ACC existir (primeira pintura) */
@@ -2988,6 +2988,14 @@ function paywall(){
   };
   if ($("payOutro")) $("payOutro").onclick = () => { w.classList.remove("on"); CURSO_LINK = outro; abrirDiagnostico(); };
   $("paySair").onclick = () => { w.classList.remove("on"); sair(); };
+}
+/* Central do professor (só o administrador): arquivo separado, carregado só quando ele abre */
+let centralP = null;
+function abrirCentral(){
+  if (!ACC.dono) return;
+  if (window.CentralProf) return window.CentralProf.abrir();
+  if (!centralP) centralP = new Promise((ok, erro) => { const sc = document.createElement("script"); sc.src = "admin.js?v=" + APP_V; sc.onload = ok; sc.onerror = () => { centralP = null; erro(); }; document.head.appendChild(sc); });
+  centralP.then(() => window.CentralProf && window.CentralProf.abrir()).catch(() => toast("Não consegui abrir a Central do professor. Verifique a conexão."));
 }
 async function abrirPainelAlunos(){ // acompanhamento dos alunos: só o administrador vê
   const c = syncCfg(); if (!c || !ACC.dono) return;
@@ -3196,7 +3204,7 @@ function openConta(){
       <input type="password" id="pAtual" placeholder="Senha atual" autocomplete="current-password" aria-label="Senha atual">
       <input type="password" id="pNova" placeholder="Nova senha (mínimo 6)" autocomplete="new-password" aria-label="Nova senha">
       <button class="btn small ghost" id="pTroca" style="margin-top:8px">Trocar senha</button></details>
-    ${ACC.dono ? `<div class="row"><button class="btn small" id="pAlunos">Painel dos alunos</button><button class="btn small" id="pVendas">Painel de vendas</button></div>` : ""}
+    ${ACC.dono ? `<div class="row"><button class="btn small" id="pAlunos">Central do professor</button><button class="btn small" id="pVendas">Painel de vendas</button></div>` : ""}
     <p class="copyr" style="text-align:left;margin:14px 0 0">© 2026 Plano Tático. Conteúdo protegido pela Lei 9.610/98: proibida a cópia, a reprodução, o compartilhamento e o uso por inteligência artificial. Cada conta é pessoal e abre em até 3 aparelhos ao mesmo tempo.</p>
     <label class="f">Aparência<select id="pApar" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px">${[["escuro","Modo escuro"],["claro","Modo claro"],["auto","Automático (igual ao aparelho)"]].map(([v,l]) => `<option value="${v}"${aparencia()===v?" selected":""}>${l}</option>`).join("")}</select></label>
     <div class="row"><button class="btn small" id="pAgenda">${S.ag && S.ag.on ? "Plano no Google Agenda: ligado" : "Ligar ao Google Agenda"}</button></div>
@@ -3206,7 +3214,7 @@ function openConta(){
     <div class="row"><button class="btn small danger" id="pSair">Sair da conta</button><button class="btn small ghost" id="pFechar">Fechar</button></div>
     <div class="muted">Ao sair, o progresso continua salvo na conta e neste aparelho.</div>`;
   $("dlg").classList.add("open");
-  $("pFechar").onclick = closeDlg; $("pSair").onclick = sair; $("pDiag").onclick = () => { closeDlgQuiet(); abrirDiagnostico(); }; $("pTour").onclick = abrirTour; if ($("pVendas")) $("pVendas").onclick = abrirAdminVendas; if ($("pAlunos")) $("pAlunos").onclick = abrirPainelAlunos;
+  $("pFechar").onclick = closeDlg; $("pSair").onclick = sair; $("pDiag").onclick = () => { closeDlgQuiet(); abrirDiagnostico(); }; $("pTour").onclick = abrirTour; if ($("pVendas")) $("pVendas").onclick = abrirAdminVendas; if ($("pAlunos")) $("pAlunos").onclick = () => { closeDlgQuiet(); abrirCentral(); };
   $("pApar").onchange = e => setAparencia(e.target.value); $("pAgenda").onclick = abrirAgenda; $("pLembrete").onclick = abrirLembrete; $("pIndica").onclick = abrirIndicacao;
   if ($("pCar")) $("pCar").onchange = e => { S.car = e.target.value; G = null; save(); render(); toast("Carreira: " + {pm:"Polícia Militar", bm:"Bombeiro Militar", prf:"Policial Rodoviário Federal", pc:"Polícia Civil"}[S.car]); };
   $("pSalvar").onclick = async () => {
@@ -3434,7 +3442,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 80, PAGES = "https://planotatico.github.io/";
+const APP_V = 81, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
