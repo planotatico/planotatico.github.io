@@ -87,7 +87,7 @@
   }
   const tile = (rot, val, sub, cls) => `<div class="cpT${cls ? " " + cls : ""}"><span>${E(rot)}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
   const pill = s => `<span class="cpP ${SIT[s][1]}">${SIT[s][0]}</span>`;
-  const delta = (a, b) => { if (!b) return a ? "nova atividade" : "igual à semana anterior"; const p = Math.round(100 * (a - b) / b); return (p >= 0 ? "▲ " : "▼ ") + Math.abs(p) + "% vs. semana anterior"; };
+  const delta = (a, b) => { if (!b) return a ? "semana anterior sem estudo" : "igual à semana anterior"; if (b < 3600 || a > b * 5) return "semana anterior: " + hh(b); const p = Math.round(100 * (a - b) / b); return (p >= 0 ? "▲ " : "▼ ") + Math.abs(p) + "% vs. semana anterior"; };
 
   /* ---------- visão geral ---------- */
   function vGeral(L){
