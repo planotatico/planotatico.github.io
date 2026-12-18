@@ -210,6 +210,8 @@
         <section class="cpCard"><h3>Questões por matéria</h3><p class="cpSub">Últimos 30 dias</p>
           ${qm.length ? `<div class="cpH">${qm.map(([m, [t, a]]) => `<div class="cpHr"><span class="cpHk">${E(nomeMat(x.cargo, m))}</span><span class="cpHt"><i class="${pct(a, t) < 60 ? "ruim" : pct(a, t) >= 80 ? "bom" : ""}" style="width:${pct(a, t)}%"></i></span><span class="cpHv">${pct(a, t)}% · ${t}</span></div>`).join("")}</div>` : `<p class="cpVazio">Nenhuma questão lançada nos últimos 30 dias.</p>`}</section>
       </div>
+      <section class="cpCard"><h3>Assuntos com mais erros</h3><p class="cpSub">Nas questões táticas do app (certo ou errado)</p>
+        ${(x.met.qf || []).length ? `<div class="cpH">${x.met.qf.map(([m, t, tx, n]) => `<div class="cpHr"><span class="cpHk">${E(nomeMat(x.cargo, m))} · ${E(t)}</span><span class="cpHt"><i class="ruim" style="width:${tx}%"></i></span><span class="cpHv">${tx}% de erro · ${n}</span></div>`).join("")}</div>` : `<p class="cpVazio">Ainda sem questões táticas respondidas.</p>`}</section>
       <section class="cpCard"><h3>Revisões atrasadas</h3>
         ${lates.length ? `<div class="cpRevs">${lates.slice(0, 40).map(([id, d, tipo]) => { const r = T[id]; return `<div><span>${r ? `<b>${E(nomeMat(x.cargo, r[1]))}</b> · ${E(r[2])} · ${E(r[3])}` : E(id)}</span><small>rev. ${tipo} · venceu ${ddmm(d)} (${dif(HOJE, d)} dia${dif(HOJE, d) === 1 ? "" : "s"})</small></div>`; }).join("")}${lates.length > 40 ? `<p class="cpLeg">e mais ${lates.length - 40}.</p>` : ""}</div>` : `<p class="cpVazio">Nenhuma revisão atrasada.</p>`}</section>
       <section class="cpCard"><h3>Suas anotações sobre ${E(pn)}</h3><p class="cpSub">Só você vê. O aluno não tem acesso.</p>

@@ -375,6 +375,16 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .evDet{background:var(--bg);border-radius:0 0 8px 8px;padding:6px 8px 10px;display:flex;flex-direction:column;gap:6px}
 .evA{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .evAdd{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}.evAdd span{width:100%}.evAdd input{width:84px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.qsEnun{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.qsEnun small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px}.qsEnun p{margin:6px 0 0;font-size:17px;line-height:1.5}
+.qsBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.qsBtns .btn{min-height:52px;font-size:17px}
+.qsC{background:#15803d!important;border-color:#15803d!important;color:#fff!important}.qsE{background:#b91c1c!important;border-color:#b91c1c!important;color:#fff!important}
+.qsRes{border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}.qsRes.ok{background:color-mix(in srgb,#15803d 16%,transparent)}.qsRes.err{background:color-mix(in srgb,#b91c1c 16%,transparent)}
+.qsRefTit{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.6px;color:var(--gold);margin:12px 0 4px}
+.qsDica{display:grid;gap:10px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;background:var(--surface)}.qsDica.err{border-left-color:#b91c1c}
+.qsDl{display:grid;grid-template-columns:24px 1fr;gap:8px}.qsDl .qsDt{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.4px}.qsDl p{margin:2px 0 0;line-height:1.5}.qsDi{font-size:18px;line-height:1.2}
+.qsRef{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 18%,transparent);margin-left:4px}
+.qsVer summary{cursor:pointer;font-weight:700;margin:6px 0}.qsVolta{font-size:13px;font-weight:700;color:var(--gold);margin-top:6px}
+.qsFr{display:grid;gap:6px;margin-top:10px}.qsFr>b{font-size:13px}.qsFr>div,.qsFrB{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;background:transparent;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}.qsFr small{color:#b91c1c;font-weight:700;white-space:nowrap}
 .evR.jaM{grid-template-columns:34px 1fr!important}.evR.jaM .evG{display:none}.evR.jaM .evTx{grid-column:auto!important}
 .evJaCk{display:flex;align-items:center;justify-content:center;cursor:pointer}.evJaCk input{width:22px;height:22px;accent-color:var(--gold,#d4a72c);cursor:pointer}
 .evJe{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--gold,#d4a72c) 18%,transparent);color:var(--ink);margin-left:4px}
@@ -615,6 +625,7 @@ img{-webkit-user-drag:none}
   <a href="#" class="sbX soDesk" data-ir="edital" style="order:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Edital verticalizado</a>
   <a href="#" class="sbX soDesk" data-ir="rev" style="order:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Revisões</a>
   <a href="#" class="sbX soDesk" data-ir="fc" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+  <a href="#" class="sbX soDesk" data-ir="qs" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Questões</a>
   <div class="sbProva soDesk" id="sbProva" hidden></div>
   <button role="tab" data-tab="hoje" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hoje</button>
   <button role="tab" data-tab="aulas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Aulas</button>
@@ -1912,6 +1923,134 @@ function fcBindHoje(v){
   v.querySelectorAll("[data-fcpend]").forEach(x => x.onclick = () => fcPosAula(x.dataset.fcpend));
   v.querySelectorAll("[data-fcass]").forEach(x => x.onclick = () => fcAssunto(x.dataset.fcass));
 }
+/* ===================== QUESTÕES TÁTICAS =====================
+   Banco próprio de questões (certo/errado), por assunto. Errou: dica de reforço na hora, sempre no mesmo padrão
+   (Ponto da lei · Pegadinha · Macete). O app guarda os assuntos que o aluno mais erra, monta o Reforço com questões
+   novas desses assuntos e traz as erradas de volta nos dias seguintes até ele acertar. */
+const QS_BANCOS = [
+  {id:"qtpp", mk:["PP"], nome:"Processo Penal"},
+  {id:"qtpen", mk:["PEN"], nome:"Direito Penal"},
+  {id:"qtconst", mk:["CONST"], nome:"Direito Constitucional"},
+  {id:"qtadm", mk:["ADM"], nome:"Direito Administrativo"},
+  {id:"qtlpe", mk:["LPE", "LEG"], nome:"Legislação Penal Especial"},
+  {id:"qtport", mk:["PORT"], nome:"Língua Portuguesa"}];
+const QS_DK = {}, QS_ESP = {}, QS_SESSAO_MAX = 10, QS_VOLTA = [1, 3, 7]; // erradas voltam amanhã; acertou depois de errar: confirma em 3 e 7 dias
+function qsS(){ const q = (S.qs = S.qs || {}); q.r = q.r || {}; q.d = q.d || {}; return q; }
+function qsMat(b){ return (b.mk || []).find(k => MAT[k]) || ""; }
+function qsBancos(){ return QS_BANCOS.filter(b => qsMat(b)); }
+function qsCarrega(id){
+  if (QS_DK[id]) return Promise.resolve(QS_DK[id]); if (QS_ESP[id]) return QS_ESP[id];
+  const cf = syncCfg(), ck = "pt.qs." + id;
+  const cache = () => { try { const o = JSON.parse(localStorage.getItem(ck) || "null"); return o && cf && o.u === cf.u && o.v === APP_V ? o.d : null; } catch(e){ return null; } };
+  if (!cf) return Promise.reject(new Error("login"));
+  if (robo()) return Promise.reject(new Error("protegido"));
+  const c0 = cache(); if (c0){ QS_DK[id] = c0; return Promise.resolve(c0); }
+  return QS_ESP[id] = api({acao: "baralho", t: cf.t, id}).then(r => {
+    delete QS_ESP[id];
+    if (r && r.erro === "limite") toast("Limite diário de downloads atingido. Amanhã libera de novo.");
+    if (!r || !r.ok || !r.deck) throw new Error((r && r.erro) || "erro");
+    QS_DK[id] = r.deck; try { localStorage.setItem(ck, JSON.stringify({u: cf.u, v: APP_V, d: r.deck})); } catch(e){}
+    return r.deck;
+  }).catch(e => { delete QS_ESP[id]; throw e; });
+}
+async function qsTodas(){ const out = []; for (const b of qsBancos()){ try { const dk = await qsCarrega(b.id); for (const q of dk.c) out.push(Object.assign({b: b.id, m: qsMat(b)}, q)); } catch(e){} } return out; }
+const qsKey = q => q.b + ":" + q.id, qsTop = q => q.m + "|" + q.t;
+/* assuntos mais difíceis: taxa de erro com no mínimo 2 tentativas, desempate pelo número de erros */
+function qsFracos(n){
+  const d = qsS().d;
+  return Object.entries(d).filter(([k, v]) => v[0] >= 2 && v[1] > 0).map(([k, v]) => ({k, m: k.split("|")[0], t: k.split("|").slice(1).join("|"), n: v[0], e: v[1], tx: v[1] / v[0]}))
+    .sort((a, b) => b.tx - a.tx || b.e - a.e).slice(0, n || 3);
+}
+function qsDevidas(){ const r = qsS().r, t = today(); return Object.keys(r).filter(k => r[k].p && r[k].p <= t); }
+async function qsMonta(modo, arg){
+  const todas = await qsTodas(), r = qsS().r, t = today(), mapa = {}; for (const q of todas) mapa[qsKey(q)] = q;
+  const novas = l => l.filter(q => !r[qsKey(q)]), emb = l => l.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  let fila = [];
+  if (modo === "reforco"){
+    fila = qsDevidas().map(k => mapa[k]).filter(Boolean);
+    for (const f of qsFracos(3)) fila = fila.concat(emb(novas(todas.filter(q => qsTop(q) === f.k))).slice(0, 4));
+    if (fila.length < QS_SESSAO_MAX) fila = fila.concat(emb(novas(todas.filter(q => !fila.includes(q)))).slice(0, QS_SESSAO_MAX - fila.length));
+  } else if (modo === "mat"){
+    const l = todas.filter(q => q.m === arg); fila = emb(novas(l)).concat(emb(l.filter(q => r[qsKey(q)] && !r[qsKey(q)].ok)));
+  } else if (modo === "top"){
+    const l = todas.filter(q => qsTop(q) === arg); fila = emb(novas(l)).concat(emb(l.filter(q => r[qsKey(q)] && !r[qsKey(q)].ok)));
+  } else if (modo === "aula"){
+    const x = byId(arg); if (x){ const l = todas.filter(q => q.m === x[I_MAT]), nota = fcNotaTopicos([...new Set(l.map(q => q.t))], x[I_TIT]);
+      fila = emb(l.filter(q => nota[q.t] > 0)).sort((a, b) => (r[qsKey(a)] ? 1 : 0) - (r[qsKey(b)] ? 1 : 0)); }
+  }
+  return [...new Set(fila)].slice(0, QS_SESSAO_MAX);
+}
+function qsResp(q, certo){
+  const s = qsS(), k = qsKey(q), t = today(), o = (s.r[k] = s.r[k] || {n:0, a:0, e:0});
+  o.n++; o.u = t; o.up = Date.now();
+  const tp = (s.d[qsTop(q)] = s.d[qsTop(q)] || [0, 0]); tp[0]++;
+  if (certo){ o.a++; if (o.e && !o.ok){ o.c = (o.c || 0) + 1; o.p = o.c < QS_VOLTA.length ? add(t, QS_VOLTA[o.c]) : null; if (!o.p) o.ok = 1; } else { o.ok = 1; o.p = null; } }
+  else { o.e++; tp[1]++; o.ok = 0; o.c = 0; o.p = add(t, QS_VOLTA[0]); }
+}
+function qsTxt(s){ return esc(s || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
+function qsDica(q, errou){ const d = q.d || {};
+  return `<div class="qsDica${errou ? " err" : ""}" role="note">
+    <div class="qsDl"><span class="qsDi">📌</span><div><b class="qsDt">Ponto da lei</b><p>${qsTxt(d.p)}${q.ref ? ` <span class="qsRef">${esc(q.ref)}</span>` : ""}</p></div></div>
+    <div class="qsDl"><span class="qsDi">⚠️</span><div><b class="qsDt">Pegadinha</b><p>${qsTxt(d.pg)}</p></div></div>
+    <div class="qsDl"><span class="qsDi">🧠</span><div><b class="qsDt">Macete</b><p>${qsTxt(d.mc)}</p></div></div></div>`; }
+async function qsSessao(modo, arg, titulo){
+  const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">${esc(titulo || "Questões")}</h2><div class="muted">Carregando questões…</div>`; $("dlg").classList.add("open"); sh.scrollTop = 0;
+  let fila; try { fila = await qsMonta(modo, arg); } catch(e){ fila = []; }
+  if (!fila.length){ sh.innerHTML = `<h2 style="margin:0">${esc(titulo || "Questões")}</h2><div class="empty">${modo === "reforco" ? "Nada para reforçar agora: você não tem questões erradas para refazer hoje." : "Sem questões novas neste assunto por enquanto."}</div><div class="row"><button class="btn" id="qsOk">Fechar</button></div>`; sh.querySelector("#qsOk").onclick = () => { closeDlgQuiet(); render(); }; return; }
+  const ini = Date.now(), porMat = {}; let i = 0, ac = 0, er = 0; const erradas = [];
+  const fim = () => {
+    const sec = Math.round((Date.now() - ini) / 1000);
+    for (const m in porMat) regQuestoes(m, porMat[m][0], porMat[m][1], "");
+    if (!S.tm.run && sec >= 20) tmAdd(today(), Math.min(sec, 3 * 3600), {m: "_qs"});
+    save();
+    const fr = qsFracos(3);
+    sh.innerHTML = `<h2 style="margin:0">Sessão concluída</h2>
+      <div class="kv"><b>Questões</b><span>${ac + er}</span><b>Acertos</b><span>${ac + er ? Math.round(100 * ac / (ac + er)) : 0}%</span><b>Tempo</b><span>${Math.max(1, Math.round(sec / 60))} min</span></div>
+      ${erradas.length ? `<div class="muted">As ${erradas.length} que você errou voltam no seu Reforço de amanhã. Quando acertar, elas ainda aparecem mais duas vezes (em 3 e em 7 dias) para confirmar.</div>` : `<div class="muted">Nenhum erro nesta sessão. 👊</div>`}
+      ${fr.length ? `<div class="qsFr"><b>Seus assuntos mais difíceis</b>${fr.map(f => `<div><span>${esc(nomeAtiv(f.m))} · ${esc(f.t)}</span><small>${Math.round(100 * f.tx)}% de erro</small></div>`).join("")}</div>` : ""}
+      <div class="row"><button class="btn" id="qsOk">Fechar</button>${fr.length ? `<button class="btn ghost" id="qsMais">Reforço agora</button>` : ""}</div>`;
+    sh.querySelector("#qsOk").onclick = () => { closeDlgQuiet(); render(); };
+    const mais = sh.querySelector("#qsMais"); if (mais) mais.onclick = () => qsSessao("reforco", null, "Reforço");
+  };
+  const mostra = () => {
+    if (i >= fila.length) return fim();
+    const q = fila[i], r0 = qsS().r[qsKey(q)], volta = r0 && !r0.ok;
+    sh.innerHTML = `<div class="fcTopo"><span class="muted">${esc(nomeAtiv(q.m))} · ${esc(q.t)}</span><span class="pill">${i + 1} de ${fila.length}</span></div>
+      ${volta ? `<div class="qsVolta">Você errou esta antes. Agora vai!</div>` : ""}
+      <div class="qsEnun"><small>Julgue o item.</small><p>${qsTxt(q.e)}</p></div>
+      <div class="qsBtns" role="group" aria-label="Sua resposta"><button class="btn qsC" data-qr="C">Certo</button><button class="btn qsE" data-qr="E">Errado</button></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn small ghost" id="qsSai">Encerrar</button></div>`;
+    sh.querySelectorAll("[data-qr]").forEach(b => b.onclick = () => {
+      const certo = b.dataset.qr === q.g; qsResp(q, certo); save();
+      (porMat[q.m] = porMat[q.m] || [0, 0])[certo ? 0 : 1]++; if (certo) ac++; else { er++; erradas.push(q); }
+      sh.innerHTML = `<div class="fcTopo"><span class="muted">${esc(nomeAtiv(q.m))} · ${esc(q.t)}</span><span class="pill">${i + 1} de ${fila.length}</span></div>
+        <div class="qsEnun"><small>Julgue o item.</small><p>${qsTxt(q.e)}</p></div>
+        <div class="qsRes ${certo ? "ok" : "err"}" aria-live="polite"><b>${certo ? "Acertou!" : "Errou."}</b> Gabarito: <b>${q.g === "C" ? "Certo" : "Errado"}</b></div>
+        ${certo ? `<details class="qsVer"><summary>Ver a dica de reforço</summary>${qsDica(q, false)}</details>` : `<div class="qsRefTit">Reforço</div>${qsDica(q, true)}`}
+        <div class="row"><button class="btn" id="qsProx">${i + 1 < fila.length ? "Próxima" : "Ver resultado"}</button></div>`;
+      sh.querySelector("#qsProx").onclick = () => { i++; mostra(); sh.scrollTop = 0; };
+      sh.scrollTop = 0;
+    });
+    sh.querySelector("#qsSai").onclick = () => fim();
+  };
+  mostra();
+}
+function qsCardHoje(){
+  const bs = qsBancos(); if (!bs.length) return "";
+  const dev = qsDevidas().length, fr = qsFracos(3), e = fcEstudadas(1)[0], r = qsS().r, tot = Object.keys(r).length;
+  const ac = Object.values(r).reduce((a, o) => a + (o.a || 0), 0), n = Object.values(r).reduce((a, o) => a + (o.n || 0), 0);
+  return `<section class="card qsHoje" id="secQs"><h2>Questões táticas</h2>
+    <div class="muted">${tot ? `${n} respostas · ${Math.round(100 * ac / Math.max(1, n))}% de acerto${dev ? ` · <b>${dev}</b> para refazer hoje` : ""}` : "Questões de certo ou errado por assunto. Errou, recebe na hora o ponto da lei, a pegadinha e um macete."}</div>
+    ${fr.length ? `<div class="qsFr"><b>Seus 3 assuntos mais difíceis</b>${fr.map(f => `<button class="qsFrB" data-qstop="${esc(f.k)}"><span>${esc(nomeAtiv(f.m))} · ${esc(f.t)}</span><small>${Math.round(100 * f.tx)}% de erro em ${f.n}</small></button>`).join("")}</div>` : ""}
+    ${e ? `<div class="fcAula" style="margin-top:8px"><b>Do assunto que você estudou</b><div class="row" style="justify-content:space-between;gap:8px"><span class="muted">${esc(nomeAtiv(e.x[I_MAT]))} · ${esc(e.x[I_TIT])}</span><button class="btn small" data-qsaula="${e.id}">Treinar</button></div></div>` : ""}
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${dev || fr.length ? `<button class="btn small" id="qsRef">Reforço${dev ? ` (${dev})` : ""}</button>` : ""}${bs.map(b => `<button class="btn small ghost" data-qsmat="${qsMat(b)}">${esc(nomeAtiv(qsMat(b)))}</button>`).join("")}</div></section>`;
+}
+function qsBind(v){
+  const r = v.querySelector("#qsRef"); if (r) r.onclick = () => qsSessao("reforco", null, "Reforço");
+  v.querySelectorAll("[data-qsmat]").forEach(b => b.onclick = () => qsSessao("mat", b.dataset.qsmat, nomeAtiv(b.dataset.qsmat)));
+  v.querySelectorAll("[data-qstop]").forEach(b => b.onclick = () => qsSessao("top", b.dataset.qstop, "Reforço · " + b.dataset.qstop.split("|").slice(1).join("|")));
+  v.querySelectorAll("[data-qsaula]").forEach(b => b.onclick = () => { const x = byId(b.dataset.qsaula); qsSessao("aula", b.dataset.qsaula, x ? x[I_TIT] : "Questões"); });
+}
 function fcEditar(id, pre, volta){
   const c = id ? fcS().c[id] : null, sh = $("sheet");
   sh.innerHTML = `<h2 style="margin:0">${c ? "Editar cartão" : "Novo cartão"}</h2>
@@ -2217,7 +2356,7 @@ function vHoje(){
       <div style="margin-top:4px"><span class="pill ${late?"late":"due"}">Rev ${o.n.n}${late?" · desde "+br(o.n.d):""}</span> <span class="muted">${o.n.tipo} + flashcards da aula</span></div>${subHoje(o.x, true)}</div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:stretch"><button class="btn small" data-revfc="${o.x[I_ID]}">Revisar</button><button class="btn small ghost" data-rev="${o.x[I_ID]}" title="Marcar como feita sem os flashcards">Já fiz</button></div></div>`;
   }
-  h += `</section><div id="secFc">${fcCardHoje()}</div>`;
+  h += `</section><div id="secFc">${fcCardHoje()}</div>${qsCardHoje()}`;
 
   const b = currentBlock(), wd = dt.getDay(), fh = feitasHoje(), cheio = !regraLivre() && fh >= MAX_DIA;
   h += `<section class="card" id="secAula"><h2>Aula nova · ${WD[wd]}</h2>`;
@@ -2667,6 +2806,7 @@ function bind(){
   const v = document.getElementById("view");
   mascBind(v);
   fcBindHoje(v);
+  qsBind(v);
   v.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => { const n = nextRev(b.dataset.rev); if (n){ st(b.dataset.rev)[n.k] = true; save(); render(); toast("Rev "+n.n+" concluída"); } });
   v.querySelectorAll("[data-revfc]").forEach(b => b.onclick = () => revComFlash(b.dataset.revfc));
   v.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { const id = b.dataset.first; if (!terminar(id)) return; render(); toast("Feito. Rev 48h em "+br(add(today(),2))); fcPosAula(id); });
@@ -2766,7 +2906,7 @@ function sbAtualiza(){
 }
 document.querySelectorAll("nav.tabs .sbX").forEach(a => a.onclick = ev => { ev.preventDefault(); const ir = a.dataset.ir; const main = document.getElementById("main");
   if (ir === "edital"){ tab = "aulas"; fVis = "edital"; main.scrollTop = 0; render(); return; }
-  if (fVis === "edital") fVis = "aulas"; tab = "hoje"; render(); const alvo = document.getElementById(ir === "rev" ? "secRev" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
+  if (fVis === "edital") fVis = "aulas"; tab = "hoje"; render(); const alvo = document.getElementById(ir === "rev" ? "secRev" : ir === "qs" ? "secQs" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
 document.querySelectorAll("nav.tabs button[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "aulas" && fVis === "edital" && window.innerWidth >= 1000) fVis = "aulas"; if (tab==="grupo" && GR){ GR = null; } document.getElementById("main").scrollTop = 0; render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} });
 let tt; function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 2200); }
 const h0 = (location.hash||"").slice(1); if (["hoje","aulas","horas","crono","rotina","grupo"].includes(h0)) tab = h0;
@@ -3370,7 +3510,7 @@ function metaAtualiza(){
     for (const x of T){ const f = (S.t[x[I_ID]] || {}).f; if (!f) continue; if (f > add(t, -7)) aulas++; if (f > ult) ult = f; }
     for (const d in (S.tm.days || {})) if (S.tm.days[d] >= 600 && d > ult) ult = d;
     const resta = filaPlano().length;
-    S.met = {em: t, ult, aulas7: aulas, meta7: resta ? Math.min(resta, dias * porDiaPlano()) : 0, h7: Math.round(r.ult7 / 360) / 10, metaH7: Math.round(dias * (pf.horas || 4) * 10) / 10, late: r.late, hoje: r.hoje, feitas: r.seen, total: T.length, cargo: cargoAtual()};
+    S.met = {em: t, ult, aulas7: aulas, meta7: resta ? Math.min(resta, dias * porDiaPlano()) : 0, h7: Math.round(r.ult7 / 360) / 10, metaH7: Math.round(dias * (pf.horas || 4) * 10) / 10, late: r.late, hoje: r.hoje, feitas: r.seen, total: T.length, cargo: cargoAtual(), qf: (() => { try { return qsFracos(3).map(f => [f.m, f.t, Math.round(100 * f.tx), f.n]); } catch(e){ return []; } })()};
     // detalhes para o acompanhamento do professor (Painel dos alunos)
     const g = jogo(S.t, S.tm.days || {}), h14 = [], q = {7: [0,0], 30: [0,0]}, qm = {}, fc7 = [0,0];
     for (let i = 13; i >= 0; i--) h14.push(Math.round(((S.tm.days || {})[add(t, -i)] || 0) / 360) / 10);
@@ -3461,7 +3601,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 82, PAGES = "https://planotatico.github.io/";
+const APP_V = 83, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
