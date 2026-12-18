@@ -2163,6 +2163,12 @@ async function abrirLeiSeca(lei, art, aoLer){
 async function lsDaAula(id){
   const x = byId(id); if (!x) return [];
   const m = x[I_MAT], out = [], vis = new Set(), add = ref => { for (const la of lsRefs(ref)){ const k = la.join("|"); if (!vis.has(k)){ vis.add(k); out.push(la); } } };
+  try { /* artigos citados no próprio título da aula: "Princípios fundamentais (arts. 1º a 4º)" */
+    const fx = fcArts(x[I_TIT]); let lei = {CONST: "cf", PEN: "cp", PP: "cpp", DPM: "cpm", DPPM: "cppm", CPM: "cpm", CPPM: "cppm"}[m];
+    const ln = [...fcLeis(x[I_TIT])][0]; if (ln && /^\d{4,5}$/.test(ln)) lei = "l" + ln;
+    if (fx && lei && (await lsIndice()).some(l => l.id === lei)){ const L = await lsLei(lei);
+      for (const a of [...new Set(L.c.filter(p => p[2]).map(p => p[2]))]){ const n = parseFloat(a); if (n >= fx[0] && n <= fx[1] && !vis.has(lei + "|" + a)){ vis.add(lei + "|" + a); out.push([lei, a]); } } }
+  } catch(e){}
   try { const qs = (await qsTodas()).filter(q => q.m === m); const nota = fcNotaTopicos([...new Set(qs.map(q => q.t))], x[I_TIT]); for (const q of qs) if (nota[q.t] > 0) add(q.ref); } catch(e){}
   try { const lst = await fcIndice(); for (const d of lst.filter(d => /^mc/.test(d.id) && (d.mk || []).includes(m))){ const dk = await fcCarrega(d.id), nota = fcNotaTopicos([...new Set(dk.c.map(c => c.t))], x[I_TIT]);
       for (const c of dk.c) if (nota[c.t] > 0){ const mm = String(c.v || "").match(/\n\n([^\n]*(?:art|Art)[^\n]*)$/); if (mm) add(mm[1]); } } } catch(e){}
@@ -3750,7 +3756,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 84, PAGES = "https://planotatico.github.io/";
+const APP_V = 85, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
