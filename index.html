@@ -388,6 +388,9 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .lsLido{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;margin:4px 0}.lsLido input{width:18px;height:18px;accent-color:#15803d}
 .lsBox{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;margin:8px 0 10px 6px;font-size:14px;line-height:1.5;background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .lsTag{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#2563eb;margin-bottom:2px}
+.lsEt{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#2563eb;background:color-mix(in srgb,#2563eb 12%,transparent);border-radius:99px;padding:1px 9px}
+.lsU{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--gold)}
+.lsBox.t-macete{border-color:#16a34a}.lsBox.t-macete .lsTag{color:#16a34a}.lsBox.t-stf .lsTag,.lsBox.t-stj .lsTag{color:#7c3aed}.lsBox.t-stf,.lsBox.t-stj{border-color:#7c3aed}.lsBox.t-atencao{border-color:#dc2626}.lsBox.t-atencao .lsTag{color:#dc2626}.lsBox.t-doutrina{border-style:dashed}
 .lsPend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.lsChip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.lsChip span{color:var(--gold);font-weight:700;margin-left:4px}.lsChip.ok{border-color:#15803d;color:#15803d}
 .lsAulaBox{margin:10px 0}.lsAulaBox summary{cursor:pointer;font-weight:700}
 .qsEnun{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.qsEnun small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px}.qsEnun p{margin:6px 0 0;font-size:17px;line-height:1.5}
@@ -2074,7 +2077,7 @@ function qsBind(v){
    destaque com as dicas dos nossos baralhos e questões nos artigos mais cobrados. O aluno marca cada
    artigo como lido e pode grifar parágrafos. Cada aula mostra a lei seca dela, de leitura obrigatória. */
 const LS_BASE = () => (window.CFO || !/^https?:$/.test(location.protocol) ? "https://planotatico.github.io/" : "") + "leis/";
-let LS_IDX = null; const LS_TXT = {}, LS_NOTAS = {}; let LS_NOTAS_OK = false;
+let LS_IDX = null; const LS_TXT = {}, LS_NOTAS = {}, LS_ANOT = {}; let LS_NOTAS_OK = false;
 const LS_SIG = {CF: "cf", CP: "cp", CPP: "cpp", CPM: "cpm", CPPM: "cppm", CTB: "l9503", ECA: "l8069", LODF: "lodf"};
 function lsS(){ const l = (S.ls = S.ls || {}); l.r = l.r || {}; l.g = l.g || {}; return l; }
 async function lsIndice(){ if (LS_IDX) return LS_IDX; try { LS_IDX = (await (await fetch(LS_BASE() + "index.json?v=" + APP_V)).json()).leis || []; } catch(e){ LS_IDX = []; } return LS_IDX; }
@@ -2094,6 +2097,7 @@ function lsRefs(ref){
 /* caixas de destaque: dicas dos baralhos "Mais cobrados" e das questões táticas, presas ao artigo citado */
 async function lsCarregaNotas(){
   if (LS_NOTAS_OK) return; LS_NOTAS_OK = true;
+  try { const cf = syncCfg(); if (cf && !robo()){ const r = await api({acao: "baralho", t: cf.t, id: "lsnotas"}); if (r && r.ok) for (const [l, a, tag, subs, ns] of r.deck.c) (LS_ANOT[l] = LS_ANOT[l] || {})[a] = {tag, subs, ns}; } } catch(e){}
   const add = (ref, tag, txt) => { for (const [l, a] of lsRefs(ref)){ const o = ((LS_NOTAS[l] = LS_NOTAS[l] || {})[a] = LS_NOTAS[l][a] || []); if (o.length < 3 && !o.some(x => x[1] === txt)) o.push([tag, txt]); } };
   try { const qs = await qsTodas(); for (const q of qs) if (q.ref) add(q.ref, "Pegadinha de prova", q.d.pg); } catch(e){}
   try { const lst = await fcIndice(); for (const d of lst.filter(d => /^mc/.test(d.id))){ try { const dk = await fcCarrega(d.id); for (const c of dk.c){ const m = String(c.v || "").match(/\n\n([^\n]*(?:art|Art)[^\n]*)$/); if (m) add(m[1], "Mais cobrado · " + c.t, String(c.v).replace(/\n\n[^\n]*$/, "")); } } catch(e){} } } catch(e){}
@@ -2101,8 +2105,10 @@ async function lsCarregaNotas(){
 /* marcações automáticas do Plano Tático (o texto da lei nunca é alterado, só realçado) */
 const LS_RED = /(?<![\p{L}\d])(\d+(?:[.,]\d+)?\s*\([^)]{2,40}\)\s*(?:dias?|meses|mês|anos?|horas?|semanas?|vezes)|\d+\s*(?:dias?|meses|anos?|horas?)|\d+\/\d+|um\s+(?:sexto|terço|quinto|quarto)|dois\s+terços|metade|não|nunca|salvo|exceto|vedad[ao]s?|proibid[ao]s?|somente|apenas|exclusivamente|privativ[ao](?:mente)?|inafiançáve(?:l|is)|imprescritíve(?:l|is)|insuscetíve(?:l|is)|indispensáve(?:l|is)|obrigatóri[ao]s?|independentemente|ainda que|em qualquer caso)(?![\p{L}])/giu;
 const LS_NEG = /^(Pena\s*[-–—]|Parágrafo único|§\s*\d+º?)/;
-function lsMarca(t){
-  let h = esc(t).replace(LS_RED, m => `<b class="lsR">${m}</b>`);
+function lsMarca(t, subs){
+  let h = esc(t);
+  for (const sb of (subs || [])){ const e = esc(sb); if (e && h.includes(e)) h = h.split(e).join(`\u0001${e}\u0002`); }
+  h = h.replace(LS_RED, m => `<b class="lsR">${m}</b>`).replace(/\u0001/g, '<u class="lsU">').replace(/\u0002/g, "</u>");
   h = h.replace(/^(Art\.?\s*\d+(?:\.\d+)?(?:º|°|o)?(?:-[A-Z])?)/, '<b class="lsA">$1</b>').replace(LS_NEG, '<b>$1</b>');
   return h;
 }
@@ -2134,10 +2140,14 @@ async function abrirLeiSeca(lei, art, aoLer){
       const [tp, t, a] = p;
       if (q && !fcNorm(t).includes(q)) return;
       if (a && a !== artAt){ if (artAt !== null) h += `</div>`; artAt = a; const primeiro = !vistos.has(a); vistos.add(a);
-        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>` : ""); }
+        const an = (LS_ANOT[lei] || {})[a];
+        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>${an && an.tag ? `<span class="lsEt">${esc(an.tag)}</span>` : ""}` : ""); }
       else if (!a && artAt !== null && tp === "h"){ h += `</div>`; artAt = null; }
-      h += tp === "h" ? `<h4 class="lsH">${esc(t)}</h4>` : `<p class="lsP${g[i] ? " grifo" : ""}" data-gi="${i}">${lsMarca(t)}</p>`;
-      const prox = L.c[i + 1]; if (a && notas[a] && (!prox || prox[2] !== a)) h += (notas[a].some(n => n[0].startsWith("Pegadinha")) ? notas[a].filter(n => n[0].startsWith("Pegadinha")) : notas[a].slice(0, 1)).map(([tag, txt]) => `<div class="lsBox"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt)}</div>`).join("");
+      const an2 = a && (LS_ANOT[lei] || {})[a];
+      h += tp === "h" ? `<h4 class="lsH">${esc(t)}</h4>` : `<p class="lsP${g[i] ? " grifo" : ""}" data-gi="${i}">${lsMarca(t, an2 ? an2.subs : null)}</p>`;
+      const prox = L.c[i + 1], an3 = a && (LS_ANOT[lei] || {})[a];
+      if (an3 && an3.ns && an3.ns.length && (!prox || prox[2] !== a)) h += an3.ns.map(([tag, txt]) => `<div class="lsBox t-${esc(fcNorm(tag).split(" ")[0])}"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt).replace(/\*([^*]+)\*/g, "<i>$1</i>")}</div>`).join("");
+      if (a && notas[a] && (!prox || prox[2] !== a)) h += (notas[a].some(n => n[0].startsWith("Pegadinha")) ? notas[a].filter(n => n[0].startsWith("Pegadinha")) : notas[a].slice(0, 1)).map(([tag, txt]) => `<div class="lsBox"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt)}</div>`).join("");
     });
     if (artAt !== null) h += `</div>`;
     return h || `<p class="muted">Nada encontrado.</p>`;
@@ -3756,7 +3766,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 85, PAGES = "https://planotatico.github.io/";
+const APP_V = 86, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
