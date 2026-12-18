@@ -375,6 +375,21 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .evDet{background:var(--bg);border-radius:0 0 8px 8px;padding:6px 8px 10px;display:flex;flex-direction:column;gap:6px}
 .evA{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .evAdd{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}.evAdd span{width:100%}.evAdd input{width:84px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+#leiseca{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow:auto;display:none}#leiseca.on{display:block}html.lsAberto,html.lsAberto body{overflow:hidden}
+.lsW{max-width:860px;margin:0 auto;padding:16px 16px 80px}.lsTopo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:0;background:var(--bg);padding:6px 0 10px;z-index:2}.lsTopo h2{margin:2px 0 0;font-size:20px;line-height:1.2;text-transform:none;letter-spacing:0}
+.lsKick{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#leiseca input[type=search],#leiseca input[type=text]{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;min-height:42px}
+.lsBar{display:flex;gap:8px;margin:0 0 8px}
+.lsLista{display:grid;gap:6px;margin-top:10px}.lsLi{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}.lsLi small{display:block;color:var(--muted);font-size:12px}.lsPg{font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap}
+.lsTexto{font-size:16px;line-height:1.65}.lsH{margin:18px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.lsP{margin:4px 0;padding:2px 6px;border-radius:6px;cursor:pointer}.lsP.grifo{background:color-mix(in srgb,#facc15 32%,transparent)}
+.lsR{color:#dc2626}html[data-tema=escuro] .lsR,html.dark .lsR{color:#f87171}.lsA{color:var(--ink)}
+.lsArt{border-left:3px solid transparent;padding-left:8px;margin:8px 0;scroll-margin-top:120px}.lsArt.lido{border-left-color:#15803d}.lsArt.pisca{background:color-mix(in srgb,var(--gold) 14%,transparent);transition:background .4s}
+.lsLido{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;margin:4px 0}.lsLido input{width:18px;height:18px;accent-color:#15803d}
+.lsBox{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;margin:8px 0 10px 6px;font-size:14px;line-height:1.5;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.lsTag{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#2563eb;margin-bottom:2px}
+.lsPend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.lsChip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.lsChip span{color:var(--gold);font-weight:700;margin-left:4px}.lsChip.ok{border-color:#15803d;color:#15803d}
+.lsAulaBox{margin:10px 0}.lsAulaBox summary{cursor:pointer;font-weight:700}
 .qsEnun{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.qsEnun small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px}.qsEnun p{margin:6px 0 0;font-size:17px;line-height:1.5}
 .qsBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.qsBtns .btn{min-height:52px;font-size:17px}
 .qsC{background:#15803d!important;border-color:#15803d!important;color:#fff!important}.qsE{background:#b91c1c!important;border-color:#b91c1c!important;color:#fff!important}
@@ -625,6 +640,7 @@ img{-webkit-user-drag:none}
   <a href="#" class="sbX soDesk" data-ir="edital" style="order:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Edital verticalizado</a>
   <a href="#" class="sbX soDesk" data-ir="rev" style="order:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Revisões</a>
   <a href="#" class="sbX soDesk" data-ir="fc" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+  <a href="#" class="sbX soDesk" data-ir="ls" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg>Lei seca</a>
   <a href="#" class="sbX soDesk" data-ir="qs" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Questões</a>
   <div class="sbProva soDesk" id="sbProva" hidden></div>
   <button role="tab" data-tab="hoje" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hoje</button>
@@ -2043,13 +2059,143 @@ function qsCardHoje(){
     <div class="muted">${tot ? `${n} respostas · ${Math.round(100 * ac / Math.max(1, n))}% de acerto${dev ? ` · <b>${dev}</b> para refazer hoje` : ""}` : "Questões de certo ou errado por assunto. Errou, recebe na hora o ponto da lei, a pegadinha e um macete."}</div>
     ${fr.length ? `<div class="qsFr"><b>Seus 3 assuntos mais difíceis</b>${fr.map(f => `<button class="qsFrB" data-qstop="${esc(f.k)}"><span>${esc(nomeAtiv(f.m))} · ${esc(f.t)}</span><small>${Math.round(100 * f.tx)}% de erro em ${f.n}</small></button>`).join("")}</div>` : ""}
     ${e ? `<div class="fcAula" style="margin-top:8px"><b>Do assunto que você estudou</b><div class="row" style="justify-content:space-between;gap:8px"><span class="muted">${esc(nomeAtiv(e.x[I_MAT]))} · ${esc(e.x[I_TIT])}</span><button class="btn small" data-qsaula="${e.id}">Treinar</button></div></div>` : ""}
-    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${dev || fr.length ? `<button class="btn small" id="qsRef">Reforço${dev ? ` (${dev})` : ""}</button>` : ""}${bs.map(b => `<button class="btn small ghost" data-qsmat="${qsMat(b)}">${esc(nomeAtiv(qsMat(b)))}</button>`).join("")}</div></section>`;
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn small ghost" id="lsAbre">📖 Lei seca</button>${dev || fr.length ? `<button class="btn small" id="qsRef">Reforço${dev ? ` (${dev})` : ""}</button>` : ""}${bs.map(b => `<button class="btn small ghost" data-qsmat="${qsMat(b)}">${esc(nomeAtiv(qsMat(b)))}</button>`).join("")}</div></section>`;
 }
 function qsBind(v){
   const r = v.querySelector("#qsRef"); if (r) r.onclick = () => qsSessao("reforco", null, "Reforço");
+  const la = v.querySelector("#lsAbre"); if (la) la.onclick = () => abrirLeiSeca();
   v.querySelectorAll("[data-qsmat]").forEach(b => b.onclick = () => qsSessao("mat", b.dataset.qsmat, nomeAtiv(b.dataset.qsmat)));
   v.querySelectorAll("[data-qstop]").forEach(b => b.onclick = () => qsSessao("top", b.dataset.qstop, "Reforço · " + b.dataset.qstop.split("|").slice(1).join("|")));
   v.querySelectorAll("[data-qsaula]").forEach(b => b.onclick = () => { const x = byId(b.dataset.qsaula); qsSessao("aula", b.dataset.qsaula, x ? x[I_TIT] : "Questões"); });
+}
+/* ===================== LEI SECA · VADE MECUM DO PLANO TÁTICO =====================
+   Texto oficial da lei (domínio público), com marcações próprias do Plano Tático aplicadas por regra
+   (prazos, números e palavras-armadilha em vermelho; "Pena" e expressões-chave em negrito) e caixas de
+   destaque com as dicas dos nossos baralhos e questões nos artigos mais cobrados. O aluno marca cada
+   artigo como lido e pode grifar parágrafos. Cada aula mostra a lei seca dela, de leitura obrigatória. */
+const LS_BASE = () => (window.CFO || !/^https?:$/.test(location.protocol) ? "https://planotatico.github.io/" : "") + "leis/";
+let LS_IDX = null; const LS_TXT = {}, LS_NOTAS = {}; let LS_NOTAS_OK = false;
+const LS_SIG = {CF: "cf", CP: "cp", CPP: "cpp", CPM: "cpm", CPPM: "cppm", CTB: "l9503", ECA: "l8069", LODF: "lodf"};
+function lsS(){ const l = (S.ls = S.ls || {}); l.r = l.r || {}; l.g = l.g || {}; return l; }
+async function lsIndice(){ if (LS_IDX) return LS_IDX; try { LS_IDX = (await (await fetch(LS_BASE() + "index.json?v=" + APP_V)).json()).leis || []; } catch(e){ LS_IDX = []; } return LS_IDX; }
+async function lsLei(id){ if (LS_TXT[id]) return LS_TXT[id]; const r = await fetch(LS_BASE() + id + ".json?v=" + APP_V); if (!r.ok) throw new Error("lei"); return LS_TXT[id] = await r.json(); }
+/* "CPP, art. 155" · "CF, art. 5º, XI" · "Lei 11.343/06, arts. 28 e 33" -> [[lei, art], ...] */
+function lsRefs(ref){
+  const out = [], s = String(ref || "");
+  for (const parte of s.split(/;/)){
+    let lei = null; const m = parte.match(/\b(CF|CPPM|CPP|CPM|CP|CTB|ECA|LODF)\b/); if (m) lei = LS_SIG[m[1]];
+    const n = parte.match(/Lei\s*(?:n[º°.]?\s*)?(\d{1,2}\.?\d{3})/i); if (!lei && n) lei = "l" + n[1].replace(".", "");
+    if (!lei) continue;
+    const arts = (parte.match(/arts?\.\s*([\d\s,eº°ª\-A-Z.]+)/i) || [])[1]; if (!arts) continue;
+    for (const a of arts.split(/,|\se\s/)){ const k = (a.match(/(\d+(?:\.\d+)?)(?:º|°)?(-[A-Z])?/) || []); if (k[1]) out.push([lei, k[1].replace(".", "") + (k[2] || "")]); }
+  }
+  return out;
+}
+/* caixas de destaque: dicas dos baralhos "Mais cobrados" e das questões táticas, presas ao artigo citado */
+async function lsCarregaNotas(){
+  if (LS_NOTAS_OK) return; LS_NOTAS_OK = true;
+  const add = (ref, tag, txt) => { for (const [l, a] of lsRefs(ref)){ const o = ((LS_NOTAS[l] = LS_NOTAS[l] || {})[a] = LS_NOTAS[l][a] || []); if (o.length < 3 && !o.some(x => x[1] === txt)) o.push([tag, txt]); } };
+  try { const qs = await qsTodas(); for (const q of qs) if (q.ref) add(q.ref, "Pegadinha de prova", q.d.pg); } catch(e){}
+  try { const lst = await fcIndice(); for (const d of lst.filter(d => /^mc/.test(d.id))){ try { const dk = await fcCarrega(d.id); for (const c of dk.c){ const m = String(c.v || "").match(/\n\n([^\n]*(?:art|Art)[^\n]*)$/); if (m) add(m[1], "Mais cobrado · " + c.t, String(c.v).replace(/\n\n[^\n]*$/, "")); } } catch(e){} } } catch(e){}
+}
+/* marcações automáticas do Plano Tático (o texto da lei nunca é alterado, só realçado) */
+const LS_RED = /(?<![\p{L}\d])(\d+(?:[.,]\d+)?\s*\([^)]{2,40}\)\s*(?:dias?|meses|mês|anos?|horas?|semanas?|vezes)|\d+\s*(?:dias?|meses|anos?|horas?)|\d+\/\d+|um\s+(?:sexto|terço|quinto|quarto)|dois\s+terços|metade|não|nunca|salvo|exceto|vedad[ao]s?|proibid[ao]s?|somente|apenas|exclusivamente|privativ[ao](?:mente)?|inafiançáve(?:l|is)|imprescritíve(?:l|is)|insuscetíve(?:l|is)|indispensáve(?:l|is)|obrigatóri[ao]s?|independentemente|ainda que|em qualquer caso)(?![\p{L}])/giu;
+const LS_NEG = /^(Pena\s*[-–—]|Parágrafo único|§\s*\d+º?)/;
+function lsMarca(t){
+  let h = esc(t).replace(LS_RED, m => `<b class="lsR">${m}</b>`);
+  h = h.replace(/^(Art\.?\s*\d+(?:\.\d+)?(?:º|°|o)?(?:-[A-Z])?)/, '<b class="lsA">$1</b>').replace(LS_NEG, '<b>$1</b>');
+  return h;
+}
+function lsProg(id, lei){ const r = lsS().r[id] || {}, arts = [...new Set((lei ? lei.c : []).filter(p => p[2]).map(p => p[2]))]; return {lidos: arts.filter(a => r[a]).length, total: arts.length}; }
+async function abrirLeiSeca(lei, art, aoLer){
+  let box = $("leiseca"); if (!box){ box = document.createElement("div"); box.id = "leiseca"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Lei seca"); document.body.appendChild(box);
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape" && box.classList.contains("on")) fechaLs(); }); }
+  const fechaLs = () => { box.classList.remove("on"); document.documentElement.classList.remove("lsAberto"); if (aoLer) aoLer(); else render(); };
+  box.classList.add("on"); document.documentElement.classList.add("lsAberto");
+  box.innerHTML = `<div class="lsW"><p class="muted">Carregando…</p></div>`;
+  const idx = await lsIndice();
+  if (!lei){
+    const prog = id => { const r = lsS().r[id] || {}; return Object.keys(r).length; };
+    box.innerHTML = `<div class="lsW"><div class="lsTopo"><div><span class="lsKick">Vade Mecum do Plano Tático</span><h2>Lei seca</h2></div><button class="btn small" id="lsFecha">Fechar</button></div>
+      <p class="muted">Texto oficial da lei. Em <b class="lsR">vermelho</b>: prazos, números e palavras que a banca troca. Nas caixas, as dicas dos artigos mais cobrados. Marque cada artigo como lido e toque num parágrafo para grifar.</p>
+      <input type="search" id="lsBuscaL" placeholder="Buscar lei" aria-label="Buscar lei">
+      <div class="lsLista">${idx.map(l => `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}</b><small>${l.arts ? l.arts + " artigos" : l.n + " trechos"}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + " lidos" : ""}</span></button>`).join("")}</div></div>`;
+    box.scrollTop = 0; box.querySelector("#lsFecha").onclick = fechaLs;
+    box.querySelectorAll("[data-lei]").forEach(b => b.onclick = () => abrirLeiSeca(b.dataset.lei, null, aoLer));
+    const bl = box.querySelector("#lsBuscaL"); bl.oninput = () => { const q = fcNorm(bl.value); box.querySelectorAll("[data-lei]").forEach(b => b.hidden = q && !fcNorm(b.textContent).includes(q)); };
+    return;
+  }
+  let L; try { L = await lsLei(lei); } catch(e){ box.innerHTML = `<div class="lsW"><p>Não consegui abrir esta lei. Verifique a conexão.</p><button class="btn" id="lsFecha">Fechar</button></div>`; box.querySelector("#lsFecha").onclick = fechaLs; return; }
+  await lsCarregaNotas();
+  const notas = LS_NOTAS[lei] || {}, r = (lsS().r[lei] = lsS().r[lei] || {}), g = (lsS().g[lei] = lsS().g[lei] || {});
+  const pinta = filtro => {
+    const q = fcNorm(filtro || ""); let h = "", artAt = null, vistos = new Set();
+    L.c.forEach((p, i) => {
+      const [tp, t, a] = p;
+      if (q && !fcNorm(t).includes(q)) return;
+      if (a && a !== artAt){ if (artAt !== null) h += `</div>`; artAt = a; const primeiro = !vistos.has(a); vistos.add(a);
+        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>` : ""); }
+      else if (!a && artAt !== null && tp === "h"){ h += `</div>`; artAt = null; }
+      h += tp === "h" ? `<h4 class="lsH">${esc(t)}</h4>` : `<p class="lsP${g[i] ? " grifo" : ""}" data-gi="${i}">${lsMarca(t)}</p>`;
+      const prox = L.c[i + 1]; if (a && notas[a] && (!prox || prox[2] !== a)) h += (notas[a].some(n => n[0].startsWith("Pegadinha")) ? notas[a].filter(n => n[0].startsWith("Pegadinha")) : notas[a].slice(0, 1)).map(([tag, txt]) => `<div class="lsBox"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt)}</div>`).join("");
+    });
+    if (artAt !== null) h += `</div>`;
+    return h || `<p class="muted">Nada encontrado.</p>`;
+  };
+  const pg = lsProg(lei, L);
+  box.innerHTML = `<div class="lsW"><div class="lsTopo"><div><span class="lsKick">${esc(L.sig)}</span><h2>${esc(L.nome)}</h2></div><div class="row" style="gap:6px"><button class="btn small ghost" id="lsVolta">Leis</button><button class="btn small" id="lsFecha">Fechar</button></div></div>
+    <div class="lsBar"><input type="search" id="lsBusca" placeholder="Buscar no texto (ex.: flagrante, art. 302)" aria-label="Buscar no texto da lei"><input type="text" inputmode="numeric" id="lsIr" placeholder="Ir ao art." aria-label="Ir ao artigo" style="max-width:110px"></div>
+    <div class="muted" id="lsPg">${pg.lidos} de ${pg.total} artigos lidos</div>
+    <div class="lsTexto" id="lsTexto">${pinta("")}</div></div>`;
+  const tx = box.querySelector("#lsTexto");
+  const liga = () => {
+    tx.querySelectorAll("[data-lido]").forEach(c => c.onchange = () => { if (c.checked) r[c.dataset.lido] = today(); else delete r[c.dataset.lido]; c.closest(".lsArt").classList.toggle("lido", c.checked); save(); const p = lsProg(lei, L); box.querySelector("#lsPg").textContent = `${p.lidos} de ${p.total} artigos lidos`; });
+    tx.querySelectorAll("[data-gi]").forEach(p => p.onclick = ev => { if (window.getSelection && String(window.getSelection()).length) return; const i = p.dataset.gi; if (g[i]) delete g[i]; else g[i] = 1; p.classList.toggle("grifo", !!g[i]); save(); });
+  };
+  liga();
+  box.querySelector("#lsFecha").onclick = fechaLs; box.querySelector("#lsVolta").onclick = () => abrirLeiSeca(null, null, aoLer);
+  let tmo; box.querySelector("#lsBusca").oninput = ev => { clearTimeout(tmo); tmo = setTimeout(() => { tx.innerHTML = pinta(ev.target.value); liga(); }, 250); };
+  const ir = a => { const el = box.querySelector("#lsa-" + CSS.escape(String(a).toUpperCase().replace(/[^\dA-Z-]/g, ""))); if (el){ el.scrollIntoView({block: "start"}); el.classList.add("pisca"); setTimeout(() => el.classList.remove("pisca"), 1600); } else toast("Artigo não encontrado neste compilado"); };
+  box.querySelector("#lsIr").onkeydown = ev => { if (ev.key === "Enter") ir(ev.target.value.trim()); };
+  if (art) setTimeout(() => ir(art), 60); else box.scrollTop = 0;
+}
+/* lei seca de cada aula: artigos citados nos cartões e questões dos assuntos da aula */
+async function lsDaAula(id){
+  const x = byId(id); if (!x) return [];
+  const m = x[I_MAT], out = [], vis = new Set(), add = ref => { for (const la of lsRefs(ref)){ const k = la.join("|"); if (!vis.has(k)){ vis.add(k); out.push(la); } } };
+  try { const qs = (await qsTodas()).filter(q => q.m === m); const nota = fcNotaTopicos([...new Set(qs.map(q => q.t))], x[I_TIT]); for (const q of qs) if (nota[q.t] > 0) add(q.ref); } catch(e){}
+  try { const lst = await fcIndice(); for (const d of lst.filter(d => /^mc/.test(d.id) && (d.mk || []).includes(m))){ const dk = await fcCarrega(d.id), nota = fcNotaTopicos([...new Set(dk.c.map(c => c.t))], x[I_TIT]);
+      for (const c of dk.c) if (nota[c.t] > 0){ const mm = String(c.v || "").match(/\n\n([^\n]*(?:art|Art)[^\n]*)$/); if (mm) add(mm[1]); } } } catch(e){}
+  const idx = await lsIndice(), ok = new Set(idx.map(l => l.id));
+  const num = a => parseFloat(String(a).replace(/-.*/, "")) || 0;
+  return out.filter(([l]) => ok.has(l)).sort((p, q) => p[0] === q[0] ? num(p[1]) - num(q[1]) : 0).slice(0, 12);
+}
+function lsPendentes(lista){ const r = lsS().r; return lista.filter(([l, a]) => !(r[l] || {})[a]); }
+function lsSigla(l){ const i = (LS_IDX || []).find(x => x.id === l); return i ? i.sig : l.toUpperCase(); }
+/* leitura obrigatória: antes de concluir a aula, os artigos da lei seca dela precisam estar lidos */
+async function lsGate(id, seguir){
+  let lista = []; try { lista = await lsDaAula(id); } catch(e){}
+  const pend = lsPendentes(lista); if (!pend.length) return seguir();
+  const sh = $("sheet"), x = byId(id);
+  sh.innerHTML = `<h2 style="margin:0">Lei seca obrigatória</h2>
+    <div class="muted">Antes de concluir <b>${esc(x ? x[I_TIT] : "a aula")}</b>, leia os artigos que a banca mais cobra deste assunto:</div>
+    <div class="lsPend">${pend.map(([l, a]) => `<button class="lsChip" data-lsir="${l}|${esc(a)}">${esc(lsSigla(l))}, art. ${esc(a)} <span>Ler</span></button>`).join("")}</div>
+    <div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn" id="lsJaLi">Li todos, concluir a aula</button><button class="btn ghost" id="lsVoltaA">Voltar</button></div>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0;
+  sh.querySelectorAll("[data-lsir]").forEach(b => b.onclick = () => { const [l, a] = b.dataset.lsir.split("|"); abrirLeiSeca(l, a, () => lsGate(id, seguir)); });
+  sh.querySelector("#lsJaLi").onclick = () => { const r = lsS().r; for (const [l, a] of pend) (r[l] = r[l] || {})[a] = today(); save(); seguir(); };
+  sh.querySelector("#lsVoltaA").onclick = () => openAula(id);
+}
+async function lsPreencheAula(id, sh){
+  const el = sh.querySelector("#lsAula"); if (!el) return;
+  let lista = []; try { lista = await lsDaAula(id); } catch(e){}
+  if (!sh.contains(el)) return;
+  if (!lista.length){ el.innerHTML = ""; return; }
+  const r = lsS().r;
+  el.innerHTML = `<details class="lsAulaBox" open><summary>Lei seca desta aula · ${lista.filter(([l, a]) => (r[l] || {})[a]).length}/${lista.length} lidos</summary>
+    <div class="lsPend">${lista.map(([l, a]) => `<button class="lsChip${(r[l] || {})[a] ? " ok" : ""}" data-lsir="${l}|${esc(a)}">${(r[l] || {})[a] ? "✓ " : ""}${esc(lsSigla(l))}, art. ${esc(a)}</button>`).join("")}</div>
+    <div class="muted" style="font-size:12px">Leitura obrigatória: para concluir a aula, marque os artigos como lidos.</div></details>`;
+  el.querySelectorAll("[data-lsir]").forEach(b => b.onclick = () => { const [l, a] = b.dataset.lsir.split("|"); abrirLeiSeca(l, a, () => openAula(id)); });
 }
 function fcEditar(id, pre, volta){
   const c = id ? fcS().c[id] : null, sh = $("sheet");
@@ -2684,7 +2830,7 @@ function openAula(id){
     : s.ja ? `<div class="kv"><b>Situação</b><span>Já estudada antes do plano (marcada em ${br(s.ja)}/${s.ja.slice(0,4)} no edital verticalizado)</span></div><div class="row"><button class="btn small ghost" id="dJaDes">Desmarcar: quero estudar esta aula</button></div>`
     : s.f ? `<div class="kv"><b>Concluída em</b><span>${br(s.f)}/${s.f.slice(0,4)}</span></div>${s.f === today() ? `<div class="row"><button class="btn small danger" id="dClear">Desfazer (marquei sem querer)</button></div>` : ""}`
     : podeTerminar(x) ? `<div class="alert on bad">${esc(podeTerminar(x))}</div>` : `<div class="row"><button class="btn small" id="dToday">Terminei esta aula hoje</button></div>`}`;
-  h += subHtml(x);
+  h += subHtml(x) + `<div id="lsAula"></div>`;
   if (r && !s.ja){
     h += `<div>`;
     for (const v of r){
@@ -2704,7 +2850,8 @@ function openAula(id){
   const reopen = () => { save(); render(); openAula(id); };
   sh.querySelector("#dNd").onchange = e => { s.nd = e.target.checked; save(); render(); };
   const dF = sh.querySelector("#dF"); if (dF) dF.onchange = e => { s.f = e.target.value || undefined; if (!s.f){ s.d48=s.d7=s.d30=false; } reopen(); };
-  const dT = sh.querySelector("#dToday"); if (dT) dT.onclick = () => { if (regraLivre()){ s.f = today(); s.d48=s.d7=s.d30=false; } else if (!terminar(id)) return; save(); render(); toast("Revisões programadas"); fcPosAula(id, () => openAula(id)); };
+  const dT = sh.querySelector("#dToday"); if (dT) dT.onclick = () => lsGate(id, () => { if (regraLivre()){ s.f = today(); s.d48=s.d7=s.d30=false; } else if (!terminar(id)) return; save(); render(); toast("Revisões programadas"); fcPosAula(id, () => openAula(id)); });
+  lsPreencheAula(id, sh);
   const dJ = sh.querySelector("#dJaDes"); if (dJ) dJ.onclick = () => { const cg = cargoAtual(); for (const m of edEstrutura()) for (const it of m.its) if (it.a.includes(id)){ const e = evS(cg + "|" + m.k + "|" + it.n); e.je = 0; e.pdf = 0; e.vid = 0; e.up = Date.now(); } delete s.f; delete s.ja; s.d48 = s.d7 = s.d30 = false; reopen(); toast("A aula voltou para a sua fila"); };
   const c = sh.querySelector("#dClear"); if (c) c.onclick = () => { delete s.f; s.d48=s.d7=s.d30=false; reopen(); };
   sh.querySelectorAll("[data-rk]").forEach(el => el.onchange = e => { const rv = (revs(id)||[]).find(v => v.k === el.dataset.rk); if (e.target.checked && rv && rv.d > today() && !regraLivre()){ e.target.checked = false; toast("Esta revisão é só em " + br(rv.d)); return; } s[el.dataset.rk] = e.target.checked; reopen(); });
@@ -2809,7 +2956,7 @@ function bind(){
   qsBind(v);
   v.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => { const n = nextRev(b.dataset.rev); if (n){ st(b.dataset.rev)[n.k] = true; save(); render(); toast("Rev "+n.n+" concluída"); } });
   v.querySelectorAll("[data-revfc]").forEach(b => b.onclick = () => revComFlash(b.dataset.revfc));
-  v.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { const id = b.dataset.first; if (!terminar(id)) return; render(); toast("Feito. Rev 48h em "+br(add(today(),2))); fcPosAula(id); });
+  v.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { const id = b.dataset.first; lsGate(id, () => { if (!terminar(id)) return; closeDlgQuiet(); render(); toast("Feito. Rev 48h em "+br(add(today(),2))); fcPosAula(id); }); });
   v.querySelectorAll("[data-plat]").forEach(b => b.onclick = () => { if (!S.perfil) return; S.perfil.plat = b.dataset.plat; contEscolhe(contSrc(cargoAtual())); aplicaConcurso(); save(); render(); toast("Curso: " + PLATS[b.dataset.plat]); });
   const pd = v.querySelector("#plDiag"); if (pd) pd.onclick = abrirDiagnostico;
   const ph = v.querySelector("#plHoje"); if (ph) ph.onclick = () => { tab = "hoje"; render(); try { document.getElementById("main").scrollTop = 0; } catch(e){} };
@@ -2834,11 +2981,13 @@ function bind(){
   const tg = v.querySelector("#tmToggle"); if (tg) tg.onclick = () => { if (S.tm.run){ tmStop(); toast("Pausado: "+hm(tmDay(today()))+" hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast((S.tm.cur||{}).m ? "Cronômetro rodando: " + nomeAtiv(S.tm.cur.m) : "Cronômetro rodando. Escolha a matéria para o gráfico de atividades"); } render(); };
   const tf = v.querySelector("#tmFim"); if (tf) tf.onclick = () => { // conclui a aula do cronômetro sem sair da tela
     const id = (S.tm.cur||{}).a, x = id && byId(id); if (!x) return;
+    lsGate(id, () => {
     if (regraLivre()){ const s = st(id); s.f = today(); s.d48 = s.d7 = s.d30 = false; } else if (!terminar(id)) return;
     const rodava = !!S.tm.run; if (rodava) tmStop();
     const m = x[I_MAT], nx = nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f); if (nx) tmTroca(m, nx[I_ID]);
     save(); render(); toast(`${x[I_AULA] || "Aula"} concluída · revisões programadas` + (rodava ? ". Cronômetro pausado" : ""));
     fcPosAula(id, () => { closeDlgQuiet(); render(); });
+    });
   };
   const tmM = v.querySelector("#tmM"); if (tmM) tmM.onchange = () => { const m = tmM.value, x = MAT[m] ? (nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === m)) : null; tmTroca(m, x ? x[I_ID] : ""); render(); };
   const tmQ = v.querySelector("#tmQ"); if (tmQ) tmQ.onchange = () => { const ia = !!S.tm.run; if (ia) tmStop(); const c = S.tm.cur || {}; c.qm = tmQ.value; c.a = ""; S.tm.cur = c; if (ia) tmStart(); save(); render(); };
@@ -2906,7 +3055,7 @@ function sbAtualiza(){
 }
 document.querySelectorAll("nav.tabs .sbX").forEach(a => a.onclick = ev => { ev.preventDefault(); const ir = a.dataset.ir; const main = document.getElementById("main");
   if (ir === "edital"){ tab = "aulas"; fVis = "edital"; main.scrollTop = 0; render(); return; }
-  if (fVis === "edital") fVis = "aulas"; tab = "hoje"; render(); const alvo = document.getElementById(ir === "rev" ? "secRev" : ir === "qs" ? "secQs" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
+  if (fVis === "edital") fVis = "aulas"; tab = "hoje"; render(); if (ir === "ls"){ abrirLeiSeca(); return; } const alvo = document.getElementById(ir === "rev" ? "secRev" : ir === "qs" ? "secQs" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
 document.querySelectorAll("nav.tabs button[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "aulas" && fVis === "edital" && window.innerWidth >= 1000) fVis = "aulas"; if (tab==="grupo" && GR){ GR = null; } document.getElementById("main").scrollTop = 0; render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} });
 let tt; function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 2200); }
 const h0 = (location.hash||"").slice(1); if (["hoje","aulas","horas","crono","rotina","grupo"].includes(h0)) tab = h0;
@@ -3601,7 +3750,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 83, PAGES = "https://planotatico.github.io/";
+const APP_V = 84, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
