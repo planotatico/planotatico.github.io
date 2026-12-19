@@ -1179,13 +1179,14 @@ function missoes(){
   const novas = T.filter(x => (S.t[x[I_ID]]||{}).f === t).length, h = tmDay(t);
   const it = [ // [feita, texto, recompensa, ação do instrutor]
     [!due, due ? "Zerar as revisões de hoje (" + due + " pendente" + (due>1?"s":"") + ")" : "Revisões de hoje em dia", "+20 a 35 XP cada", "rev"],
-    [novas >= 1, "Estudar 1 aula nova", "+"+XP_AULA+" XP", "aula"],
-    [novas >= 2, "Estudar a 2ª aula nova", "+"+XP_AULA+" XP", "aula"],
-    [h >= 1800, "30 min líquidos (mantém a sequência)", "sequência", "tm"],
-    [h >= META_DIA, "Meta de " + (META_DIA/3600) + "h líquidas (" + hm(h) + ")", "+"+XP_META+" XP bônus", "tm"],
+    [novas >= 1, "Estudar 1 aula nova", "+"+XP_AULA+" XP", "aula", 1],
+    [novas >= 2, "Estudar a 2ª aula nova", "+"+XP_AULA+" XP", "aula", 1],
+    [h >= 1800, "30 min líquidos (mantém a sequência)", "sequência", "tm", 1],
+    [h >= META_DIA, "Meta de " + (META_DIA/3600) + "h líquidas (" + hm(h) + ")", "+"+XP_META+" XP bônus", "tm", 1],
   ];
-  const feitas = it.filter(x => x[0]).length;
-  return `<section class="card missoes" id="secMissoes">${mascoteCard(feitas, it.length)}<h2>Missões do dia ${feitas}/${it.length}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span>${x[0] || !T.length ? `<span class="t">${esc(x[1])}</span>` : `<button class="t mgo" data-ir="${x[3]}">${esc(x[1])}</button>`}<span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
+  const folga = folgaHoje(); if (folga) it.forEach(x => { if (x[4]) x[2] = "opcional · " + x[2]; });
+  const conta = it.filter(x => !(folga && x[4])), feitas = conta.filter(x => x[0]).length;
+  return `<section class="card missoes" id="secMissoes">${mascoteCard(feitas, conta.length)}<h2>Missões do dia ${feitas}/${conta.length}${folga ? ` <span class="pill">dia livre</span>` : ""}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span>${x[0] || !T.length ? `<span class="t">${esc(x[1])}</span>` : `<button class="t mgo" data-ir="${x[3]}">${esc(x[1])}</button>`}<span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
 }
 
 
@@ -1311,10 +1312,11 @@ function montaBlocos(pf){
   gs.forEach((g,i) => bl[g.k] = R[Math.floor(i/n)]);
   return bl;
 }
+/* dia que o aluno não marcou como dia de estudo: aulas ficam opcionais (adiantam o plano, não contam como obrigação) */
+function folgaHoje(){ const wd = new Date().getDay(); return S.perfil ? !(S.perfil.dias || []).includes(wd) : (wd === 0 || wd === 6); }
 function matsAulaNova(){
   const b = currentBlock(), wd = new Date().getDay(); if (!b) return [];
-  if (S.perfil ? !S.perfil.dias.includes(wd) : (wd===0 || wd===6)) return [];
-  let mats = S.perfil ? matsHoje(b) : ((ROT[b]||[])[wd]||[]).filter(m => nextOf(m,b));
+  let mats = folgaHoje() ? [] : (S.perfil ? matsHoje(b) : ((ROT[b]||[])[wd]||[]).filter(m => nextOf(m,b)));
   for (const m of Object.keys(MAT)) if (mats.length < 2 && !mats.includes(m) && nextOf(m,b)) mats.push(m);
   return mats.filter(m => MAT[m]);
 }
@@ -2482,7 +2484,7 @@ function mascSituacao(){
   if (pend) return {k:"pend"+pend, pose:"apontando-para-voce", tit:"Fixação pendente", txt:`Você deixou ${pl(pend, "fixação", "fixações")} de flashcards para depois. Depois é agora: são poucos minutos.`, bt:["Resolver agora", "fc"]};
   if (!b) return {k:"fim", pose:"continencia", tit:"Edital fechado", txt:`Parabéns, aluno! Agora é manutenção: refazer cadernos com meta de 90%, discursiva e simulados até a prova.`};
   if (feito >= meta) return {k:"meta", pose:"joinha", tit:"Missão cumprida", txt:`Meta de ${hm(meta)} batida hoje. Missão dada é missão cumprida. Descanse, que amanhã tem mais.`};
-  if (!diaEstudo) return {k:"folga", pose:"parado", tit:"Dia de descanso", txt:"Hoje é folga no seu plano. Recarregue as baterias. Se quiser adiantar, só revisões."};
+  if (!diaEstudo) return {k:"folga", pose:"parado", tit:"Dia de descanso", txt:"Hoje é folga no seu plano. Recarregue as baterias. As aulas de hoje são opcionais: estudar adianta, descansar não atrasa. Só as revisões continuam valendo."};
   if (!feito && hr >= 19) return {k:"tarde0", pose:"megafone", tit:"Ei, aluno", txt:`Já são ${hr}h e o cronômetro está zerado. Ainda dá para cumprir a meta de ${hm(meta)}: comece agora.`, bt:["Iniciar o cronômetro", "tm"]};
   if (!feito) return {k:"zero", pose:"acenando", tit:saud + ", " + pat, txt:`Sua missão de hoje: ${hm(meta)} líquidas. Revisões em dia, então é aula nova. Inicie o cronômetro e bora.`, bt:["Iniciar o cronômetro", "tm"]};
   if (hr >= 18 && feito < meta / 2) return {k:"metade", pose:"relogio", tit:"Cobre suas metas", txt:`Você fez ${hm(feito)} de ${hm(meta)}. Faltam ${hm(meta - feito)}. Meta não se negocia: termine a missão.`, bt:["Voltar ao cronômetro", "tm"]};
@@ -2491,7 +2493,7 @@ function mascSituacao(){
 }
 function mascoteCard(feitas, total){
   const s = mascSituacao(), t = today();
-  if (T.length && feitas === total && !S.tm.run) { s.k = "todas"; s.pose = "continencia"; s.tit = "Todas as missões cumpridas"; s.txt = "As " + total + " missões de hoje estão feitas. É assim que se passa em concurso: um dia cumprido de cada vez. Descanse."; s.bt = null; }
+  if (T.length && feitas === total && !S.tm.run) { s.k = "todas"; s.pose = "continencia"; s.tit = "Todas as missões cumpridas"; s.txt = (total === 1 ? "A missão obrigatória de hoje está feita." : "As " + total + " missões de hoje estão feitas.") + " É assim que se passa em concurso: um dia cumprido de cada vez. Descanse."; s.bt = null; }
   if (S.mascOk && S.mascOk.d === t && S.mascOk.k === s.k && !MASC_N)
     return `<div class="masc in calado" aria-label="Instrutor"><button class="mimg" id="mascImg" title="Toque para uma dica" aria-label="Dica do instrutor" data-cic="respira8"><img class="mfr" src="${MASC_FR("respira8", 1)}" alt=""></button>
     <div class="bal"><p>Toque em mim para uma dica.</p></div></div>`;
@@ -2530,10 +2532,11 @@ function vHoje(){
   h += `<section class="card" id="secAula"><h2>Aula nova · ${WD[wd]}</h2>`;
   if (b && cheio){ h += `<div class="empty"><b>${fh} de ${MAX_DIA} aulas novas hoje: meta cumprida.</b><br>Agora é consolidar: revisões, caderno de questões e caderno de erros. A próxima aula fica para amanhã.</div>`; }
   else if (!b){ h += `<div class="empty">Edital fechado. Siga a manutenção do cronograma: refazer cadernos (meta 90%), discursiva e simulados.</div>`; }
-  else if (S.perfil ? !S.perfil.dias.includes(wd) : (wd===0 || wd===6)){ h += `<div class="empty">Hoje não é dia de estudo no seu plano: descanso. Se quiser adiantar, só revisões.</div>`; }
   else {
-    let mats = S.perfil ? matsHoje(b) : ROT[b][wd].filter(m => nextOf(m,b));
+    const folga = folgaHoje();
+    let mats = folga ? [] : (S.perfil ? matsHoje(b) : ROT[b][wd].filter(m => nextOf(m,b)));
     for (const m of Object.keys(MAT)) if (mats.length < 2 && !mats.includes(m) && nextOf(m,b)) mats.push(m);
+    if (folga) h = h.replace(`<h2>Aula nova · ${WD[wd]}</h2>`, `<h2>Aula nova · ${WD[wd]} <span class="pill">opcional</span></h2>`) + `<div class="empty" style="text-align:left"><b>Hoje não é dia de estudo no seu plano.</b> As aulas abaixo são <b>opcionais</b>: se estudar, adianta o plano; se descansar, nada fica atrasado. As revisões do dia continuam valendo.</div>`;
     h += `<div class="muted">Bloco ${b} · ${mats.length > 1 ? "metade do tempo de conteúdo para cada matéria" : "todo o tempo de conteúdo nesta matéria"}. Se a aula não acabar hoje, ela continua amanhã.${regraLivre() ? "" : ` Aulas novas hoje: ${fh} de ${MAX_DIA}.`}</div>`;
     for (const m of mats){
       const x = nextOf(m,b);
@@ -3772,7 +3775,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 87, PAGES = "https://planotatico.github.io/";
+const APP_V = 88, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
