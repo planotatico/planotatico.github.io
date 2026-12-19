@@ -6,273 +6,323 @@
 "nome": "Constituição Federal",
 "sig": "CF",
 "arts": 68,
-"n": 897
+"n": 897,
+"mat": "Direito Constitucional"
 },
 {
 "id": "cp",
 "nome": "Código Penal",
 "sig": "CP",
 "arts": 318,
-"n": 1795
+"n": 1795,
+"mat": "Direito Penal"
 },
 {
 "id": "cpp",
 "nome": "Código de Processo Penal",
 "sig": "CPP",
 "arts": 265,
-"n": 797
-},
-{
-"id": "cpm",
-"nome": "Código Penal Militar",
-"sig": "CPM",
-"arts": 355,
-"n": 1930
-},
-{
-"id": "cppm",
-"nome": "Código de Processo Penal Militar",
-"sig": "CPPM",
-"arts": 581,
-"n": 2500
-},
-{
-"id": "dudh",
-"nome": "Declaração Universal dos Direitos Humanos",
-"sig": "DUDH",
-"arts": 30,
-"n": 56
-},
-{
-"id": "pndh",
-"nome": "Programa Nacional de Direitos Humanos",
-"sig": "PNDH",
-"arts": 0,
-"n": 41
-},
-{
-"id": "lodf",
-"nome": "Lei Orgânica do Distrito Federal",
-"sig": "LODF",
-"arts": 108,
-"n": 524
-},
-{
-"id": "port33",
-"nome": "Portaria Conjunta MGI/MF/CGU nº 33/2023",
-"sig": "Portaria 33/2023",
-"arts": 122,
-"n": 1182
-},
-{
-"id": "lc94",
-"nome": "Lei Complementar nº 94/1998 (RIDE-DF)",
-"sig": "LC 94/98",
-"arts": 8,
-"n": 26
-},
-{
-"id": "d7037",
-"nome": "Decreto nº 7.037/2009 (PNDH-3)",
-"sig": "Dec. 7.037/09",
-"arts": 7,
-"n": 1023
-},
-{
-"id": "d7469",
-"nome": "Decreto nº 7.469/2011",
-"sig": "Dec. 7.469/11",
-"arts": 16,
-"n": 96
-},
-{
-"id": "d10443",
-"nome": "Decreto nº 10.443/2020",
-"sig": "Dec. 10.443/20",
-"arts": 55,
-"n": 332
-},
-{
-"id": "d11531",
-"nome": "Decreto nº 11.531/2023",
-"sig": "Dec. 11.531/23",
-"arts": 31,
-"n": 264
-},
-{
-"id": "d88777",
-"nome": "Decreto nº 88.777/1983 (R-200)",
-"sig": "R-200",
-"arts": 48,
-"n": 233
-},
-{
-"id": "l2889",
-"nome": "Lei nº 2.889/1956 (Genocídio)",
-"sig": "Lei 2.889/56",
-"arts": 7,
-"n": 25
-},
-{
-"id": "l7289",
-"nome": "Lei nº 7.289/1984 (Estatuto dos Policiais Militares do DF)",
-"sig": "Lei 7.289/84",
-"arts": 145,
-"n": 755
-},
-{
-"id": "l7716",
-"nome": "Lei nº 7.716/1989 (Racismo)",
-"sig": "Lei 7.716/89",
-"arts": 27,
-"n": 64
+"n": 797,
+"mat": "Processo Penal"
 },
 {
 "id": "l7960",
 "nome": "Lei nº 7.960/1989 (Prisão Temporária)",
 "sig": "Lei 7.960/89",
 "arts": 5,
-"n": 37
-},
-{
-"id": "l8069",
-"nome": "Lei nº 8.069/1990 (ECA)",
-"sig": "ECA",
-"arts": 113,
-"n": 432
-},
-{
-"id": "l8072",
-"nome": "Lei nº 8.072/1990 (Crimes Hediondos)",
-"sig": "Lei 8.072/90",
-"arts": 13,
-"n": 53
-},
-{
-"id": "l8429",
-"nome": "Lei nº 8.429/1992 (Improbidade Administrativa)",
-"sig": "Lei 8.429/92",
-"arts": 35,
-"n": 305
-},
-{
-"id": "l8457",
-"nome": "Lei nº 8.457/1992 (Organização da Justiça Militar)",
-"sig": "Lei 8.457/92",
-"arts": 106,
-"n": 567
+"n": 37,
+"mat": "Processo Penal"
 },
 {
 "id": "l9099",
 "nome": "Lei nº 9.099/1995 (Juizados Especiais)",
 "sig": "Lei 9.099/95",
 "arts": 99,
-"n": 302
+"n": 302,
+"mat": "Processo Penal"
 },
 {
 "id": "l9296",
 "nome": "Lei nº 9.296/1996 (Interceptação Telefônica)",
 "sig": "Lei 9.296/96",
 "arts": 14,
-"n": 50
-},
-{
-"id": "l9455",
-"nome": "Lei nº 9.455/1997 (Tortura)",
-"sig": "Lei 9.455/97",
-"arts": 4,
-"n": 28
-},
-{
-"id": "l9503",
-"nome": "Lei nº 9.503/1997 (Código de Trânsito)",
-"sig": "CTB",
-"arts": 71,
-"n": 435
-},
-{
-"id": "l9605",
-"nome": "Lei nº 9.605/1998 (Crimes Ambientais)",
-"sig": "Lei 9.605/98",
-"arts": 85,
-"n": 357
-},
-{
-"id": "l9613",
-"nome": "Lei nº 9.613/1998 (Lavagem de Dinheiro)",
-"sig": "Lei 9.613/98",
-"arts": 25,
-"n": 183
-},
-{
-"id": "l9784",
-"nome": "Lei nº 9.784/1999 (Processo Administrativo)",
-"sig": "Lei 9.784/99",
-"arts": 80,
-"n": 264
+"n": 50,
+"mat": "Processo Penal"
 },
 {
 "id": "l10259",
 "nome": "Lei nº 10.259/2001 (Juizados Especiais Federais)",
 "sig": "Lei 10.259/01",
 "arts": 26,
-"n": 68
+"n": 68,
+"mat": "Processo Penal"
+},
+{
+"id": "cpm",
+"nome": "Código Penal Militar",
+"sig": "CPM",
+"arts": 355,
+"n": 1930,
+"mat": "Direito Penal Militar"
+},
+{
+"id": "cppm",
+"nome": "Código de Processo Penal Militar",
+"sig": "CPPM",
+"arts": 581,
+"n": 2500,
+"mat": "Processo Penal Militar"
+},
+{
+"id": "l8457",
+"nome": "Lei nº 8.457/1992 (Organização da Justiça Militar)",
+"sig": "Lei 8.457/92",
+"arts": 106,
+"n": 567,
+"mat": "Processo Penal Militar"
+},
+{
+"id": "l2889",
+"nome": "Lei nº 2.889/1956 (Genocídio)",
+"sig": "Lei 2.889/56",
+"arts": 7,
+"n": 25,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l7716",
+"nome": "Lei nº 7.716/1989 (Racismo)",
+"sig": "Lei 7.716/89",
+"arts": 27,
+"n": 64,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l8069",
+"nome": "Lei nº 8.069/1990 (ECA)",
+"sig": "ECA",
+"arts": 113,
+"n": 432,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l8072",
+"nome": "Lei nº 8.072/1990 (Crimes Hediondos)",
+"sig": "Lei 8.072/90",
+"arts": 13,
+"n": 53,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l9455",
+"nome": "Lei nº 9.455/1997 (Tortura)",
+"sig": "Lei 9.455/97",
+"arts": 4,
+"n": 28,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l9503",
+"nome": "Lei nº 9.503/1997 (Código de Trânsito)",
+"sig": "CTB",
+"arts": 71,
+"n": 435,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l9605",
+"nome": "Lei nº 9.605/1998 (Crimes Ambientais)",
+"sig": "Lei 9.605/98",
+"arts": 85,
+"n": 357,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "l9613",
+"nome": "Lei nº 9.613/1998 (Lavagem de Dinheiro)",
+"sig": "Lei 9.613/98",
+"arts": 25,
+"n": 183,
+"mat": "Legislação Penal Especial"
 },
 {
 "id": "l10826",
 "nome": "Lei nº 10.826/2003 (Estatuto do Desarmamento)",
 "sig": "Lei 10.826/03",
 "arts": 40,
-"n": 193
+"n": 193,
+"mat": "Legislação Penal Especial"
 },
 {
 "id": "l11340",
 "nome": "Lei nº 11.340/2006 (Maria da Penha)",
 "sig": "Lei 11.340/06",
 "arts": 59,
-"n": 249
+"n": 249,
+"mat": "Legislação Penal Especial"
 },
 {
 "id": "l11343",
 "nome": "Lei nº 11.343/2006 (Drogas)",
 "sig": "Lei 11.343/06",
 "arts": 99,
-"n": 478
-},
-{
-"id": "l12086",
-"nome": "Lei nº 12.086/2009 (Militares do DF)",
-"sig": "Lei 12.086/09",
-"arts": 130,
-"n": 868
+"n": 478,
+"mat": "Legislação Penal Especial"
 },
 {
 "id": "l12850",
 "nome": "Lei nº 12.850/2013 (Organizações Criminosas)",
 "sig": "Lei 12.850/13",
 "arts": 36,
-"n": 186
+"n": 186,
+"mat": "Legislação Penal Especial"
 },
 {
 "id": "l13869",
 "nome": "Lei nº 13.869/2019 (Abuso de Autoridade)",
 "sig": "Lei 13.869/19",
 "arts": 47,
-"n": 162
+"n": 162,
+"mat": "Legislação Penal Especial"
+},
+{
+"id": "dudh",
+"nome": "Declaração Universal dos Direitos Humanos",
+"sig": "DUDH",
+"arts": 30,
+"n": 56,
+"mat": "Direitos Humanos"
+},
+{
+"id": "pndh",
+"nome": "Programa Nacional de Direitos Humanos",
+"sig": "PNDH",
+"arts": 0,
+"n": 41,
+"mat": "Direitos Humanos"
+},
+{
+"id": "d7037",
+"nome": "Decreto nº 7.037/2009 (PNDH-3)",
+"sig": "Dec. 7.037/09",
+"arts": 7,
+"n": 1023,
+"mat": "Direitos Humanos"
+},
+{
+"id": "port33",
+"nome": "Portaria Conjunta MGI/MF/CGU nº 33/2023",
+"sig": "Portaria 33/2023",
+"arts": 122,
+"n": 1182,
+"mat": "Direito Administrativo"
+},
+{
+"id": "d11531",
+"nome": "Decreto nº 11.531/2023",
+"sig": "Dec. 11.531/23",
+"arts": 31,
+"n": 264,
+"mat": "Direito Administrativo"
+},
+{
+"id": "l8429",
+"nome": "Lei nº 8.429/1992 (Improbidade Administrativa)",
+"sig": "Lei 8.429/92",
+"arts": 35,
+"n": 305,
+"mat": "Direito Administrativo"
+},
+{
+"id": "l9784",
+"nome": "Lei nº 9.784/1999 (Processo Administrativo)",
+"sig": "Lei 9.784/99",
+"arts": 80,
+"n": 264,
+"mat": "Direito Administrativo"
 },
 {
 "id": "l14133",
 "nome": "Lei nº 14.133/2021 (Licitações e Contratos)",
 "sig": "Lei 14.133/21",
 "arts": 208,
-"n": 1652
+"n": 1652,
+"mat": "Direito Administrativo"
+},
+{
+"id": "lodf",
+"nome": "Lei Orgânica do Distrito Federal",
+"sig": "LODF",
+"arts": 108,
+"n": 524,
+"mat": "Legislação Institucional (PMDF e DF)"
+},
+{
+"id": "lc94",
+"nome": "Lei Complementar nº 94/1998 (RIDE-DF)",
+"sig": "LC 94/98",
+"arts": 8,
+"n": 26,
+"mat": "Legislação Institucional (PMDF e DF)"
+},
+{
+"id": "d7469",
+"nome": "Decreto nº 7.469/2011",
+"sig": "Dec. 7.469/11",
+"arts": 16,
+"n": 96,
+"mat": "Legislação Institucional (PMDF e DF)"
+},
+{
+"id": "d10443",
+"nome": "Decreto nº 10.443/2020",
+"sig": "Dec. 10.443/20",
+"arts": 55,
+"n": 332,
+"mat": "Legislação Institucional (PMDF e DF)"
+},
+{
+"id": "d88777",
+"nome": "Decreto nº 88.777/1983 (R-200)",
+"sig": "R-200",
+"arts": 48,
+"n": 233,
+"mat": "Legislação Institucional (PMDF e DF)"
+},
+{
+"id": "l7289",
+"nome": "Lei nº 7.289/1984 (Estatuto dos Policiais Militares do DF)",
+"sig": "Lei 7.289/84",
+"arts": 145,
+"n": 755,
+"mat": "Legislação Institucional (PMDF e DF)"
+},
+{
+"id": "l12086",
+"nome": "Lei nº 12.086/2009 (Militares do DF)",
+"sig": "Lei 12.086/09",
+"arts": 130,
+"n": 868,
+"mat": "Legislação Institucional (PMDF e DF)"
 },
 {
 "id": "l14751",
 "nome": "Lei nº 14.751/2023 (Lei Orgânica das PMs e CBMs)",
 "sig": "Lei 14.751/23",
 "arts": 45,
-"n": 387
+"n": 387,
+"mat": "Legislação Institucional (PMDF e DF)"
 }
+],
+"materias": [
+"Direito Constitucional",
+"Direito Penal",
+"Processo Penal",
+"Direito Penal Militar",
+"Processo Penal Militar",
+"Legislação Penal Especial",
+"Direitos Humanos",
+"Direito Administrativo",
+"Legislação Institucional (PMDF e DF)"
 ]
 }

@@ -391,6 +391,8 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .lsEt{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#2563eb;background:color-mix(in srgb,#2563eb 12%,transparent);border-radius:99px;padding:1px 9px}
 .lsU{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--gold)}
 .lsBox.t-macete{border-color:#16a34a}.lsBox.t-macete .lsTag{color:#16a34a}.lsBox.t-stf .lsTag,.lsBox.t-stj .lsTag{color:#7c3aed}.lsBox.t-stf,.lsBox.t-stj{border-color:#7c3aed}.lsBox.t-atencao{border-color:#dc2626}.lsBox.t-atencao .lsTag{color:#dc2626}.lsBox.t-doutrina{border-style:dashed}
+.lsMats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}.lsMat{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.lsMat.on{background:var(--gold);border-color:var(--gold);color:#111}
+.lsGrp{margin:14px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--gold)}
 .lsPend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.lsChip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.lsChip span{color:var(--gold);font-weight:700;margin-left:4px}.lsChip.ok{border-color:#15803d;color:#15803d}
 .lsAulaBox{margin:10px 0}.lsAulaBox summary{cursor:pointer;font-weight:700}
 .qsEnun{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.qsEnun small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px}.qsEnun p{margin:6px 0 0;font-size:17px;line-height:1.5}
@@ -1885,6 +1887,7 @@ async function fcDaRevisao(id){ // cartões guardados na fixação da aula; sem 
 }
 async function revComFlash(id){ // revisão de 48h, 7 ou 30 dias: responde os flashcards da aula e a revisão é marcada como feita
   const n = nextRev(id), x = byId(id); if (!n || !x) return;
+  if (!S.tm.run || (S.tm.cur || {}).a !== id){ tmTroca(x[I_MAT], id); tmStart(); toast("Cronômetro ligado: Rev " + n.n + " · " + nomeAtiv(x[I_MAT])); }
   const conclui = () => { st(id)[n.k] = true; save(); toast("Rev " + n.n + " concluída"); };
   const cs = await fcDaRevisao(id);
   if (!cs.length){ conclui(); render(); return; }
@@ -2077,10 +2080,10 @@ function qsBind(v){
    destaque com as dicas dos nossos baralhos e questões nos artigos mais cobrados. O aluno marca cada
    artigo como lido e pode grifar parágrafos. Cada aula mostra a lei seca dela, de leitura obrigatória. */
 const LS_BASE = () => (window.CFO || !/^https?:$/.test(location.protocol) ? "https://planotatico.github.io/" : "") + "leis/";
-let LS_IDX = null; const LS_TXT = {}, LS_NOTAS = {}, LS_ANOT = {}; let LS_NOTAS_OK = false;
+let LS_IDX = null, LS_MATS = [], LS_FMAT = ""; const LS_TXT = {}, LS_NOTAS = {}, LS_ANOT = {}; let LS_NOTAS_OK = false;
 const LS_SIG = {CF: "cf", CP: "cp", CPP: "cpp", CPM: "cpm", CPPM: "cppm", CTB: "l9503", ECA: "l8069", LODF: "lodf"};
 function lsS(){ const l = (S.ls = S.ls || {}); l.r = l.r || {}; l.g = l.g || {}; return l; }
-async function lsIndice(){ if (LS_IDX) return LS_IDX; try { LS_IDX = (await (await fetch(LS_BASE() + "index.json?v=" + APP_V)).json()).leis || []; } catch(e){ LS_IDX = []; } return LS_IDX; }
+async function lsIndice(){ if (LS_IDX) return LS_IDX; try { const j = await (await fetch(LS_BASE() + "index.json?v=" + APP_V)).json(); LS_IDX = j.leis || []; LS_MATS = j.materias || []; } catch(e){ LS_IDX = []; } return LS_IDX; }
 async function lsLei(id){ if (LS_TXT[id]) return LS_TXT[id]; const r = await fetch(LS_BASE() + id + ".json?v=" + APP_V); if (!r.ok) throw new Error("lei"); return LS_TXT[id] = await r.json(); }
 /* "CPP, art. 155" · "CF, art. 5º, XI" · "Lei 11.343/06, arts. 28 e 33" -> [[lei, art], ...] */
 function lsRefs(ref){
@@ -2124,11 +2127,14 @@ async function abrirLeiSeca(lei, art, aoLer){
     const prog = id => { const r = lsS().r[id] || {}; return Object.keys(r).length; };
     box.innerHTML = `<div class="lsW"><div class="lsTopo"><div><span class="lsKick">Vade Mecum do Plano Tático</span><h2>Lei seca</h2></div><button class="btn small" id="lsFecha">Fechar</button></div>
       <p class="muted">Texto oficial da lei. Em <b class="lsR">vermelho</b>: prazos, números e palavras que a banca troca. Nas caixas, as dicas dos artigos mais cobrados. Marque cada artigo como lido e toque num parágrafo para grifar.</p>
+      <div class="lsMats" role="group" aria-label="Filtrar por matéria"><button class="lsMat${LS_FMAT ? "" : " on"}" data-lsmat="">Todas</button>${LS_MATS.filter(m => idx.some(l => l.mat === m)).map(m => `<button class="lsMat${LS_FMAT === m ? " on" : ""}" data-lsmat="${esc(m)}">${esc(m)}</button>`).join("")}</div>
       <input type="search" id="lsBuscaL" placeholder="Buscar lei" aria-label="Buscar lei">
-      <div class="lsLista">${idx.map(l => `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}</b><small>${l.arts ? l.arts + " artigos" : l.n + " trechos"}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + " lidos" : ""}</span></button>`).join("")}</div></div>`;
+      <div class="lsLista">${(() => { let h = "", ult = null; for (const l of idx.filter(l => !LS_FMAT || l.mat === LS_FMAT)){ if (l.mat !== ult){ ult = l.mat; h += `<h3 class="lsGrp">${esc(l.mat || "Outras leis")}</h3>`; } h += `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}</b><small>${l.arts ? l.arts + " artigos" : l.n + " trechos"}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + " lidos" : ""}</span></button>`; } return h; })()}</div></div>`;
     box.scrollTop = 0; box.querySelector("#lsFecha").onclick = fechaLs;
     box.querySelectorAll("[data-lei]").forEach(b => b.onclick = () => abrirLeiSeca(b.dataset.lei, null, aoLer));
-    const bl = box.querySelector("#lsBuscaL"); bl.oninput = () => { const q = fcNorm(bl.value); box.querySelectorAll("[data-lei]").forEach(b => b.hidden = q && !fcNorm(b.textContent).includes(q)); };
+    box.querySelectorAll("[data-lsmat]").forEach(b => b.onclick = () => { LS_FMAT = b.dataset.lsmat; abrirLeiSeca(null, null, aoLer); });
+    const mOn = box.querySelector(".lsMat.on"); if (mOn && LS_FMAT) mOn.scrollIntoView({inline: "center", block: "nearest"});
+    const bl = box.querySelector("#lsBuscaL"); bl.oninput = () => { const q = fcNorm(bl.value); box.querySelectorAll("[data-lei]").forEach(b => b.hidden = q && !fcNorm(b.textContent).includes(q)); box.querySelectorAll(".lsGrp").forEach(g => { let e = g.nextElementSibling, vis = false; while (e && !e.classList.contains("lsGrp")){ if (!e.hidden) vis = true; e = e.nextElementSibling; } g.hidden = !vis; }); };
     return;
   }
   let L; try { L = await lsLei(lei); } catch(e){ box.innerHTML = `<div class="lsW"><p>Não consegui abrir esta lei. Verifique a conexão.</p><button class="btn" id="lsFecha">Fechar</button></div>`; box.querySelector("#lsFecha").onclick = fechaLs; return; }
@@ -3766,7 +3772,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 86, PAGES = "https://planotatico.github.io/";
+const APP_V = 87, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
