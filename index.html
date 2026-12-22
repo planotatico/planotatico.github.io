@@ -792,7 +792,7 @@ function mergeFirst(local, remote){
   if (local.fc){ m.fc = m.fc || {c:{}, l:{}}; m.fc.c = m.fc.c || {}; m.fc.l = m.fc.l || {}; for (const id in (local.fc.c||{})){ const a = local.fc.c[id], b = m.fc.c[id]; if (!b || (a.up||0) > (b.up||0)) m.fc.c[id] = a; } for (const d in (local.fc.l||{})) if (!m.fc.l[d]) m.fc.l[d] = local.fc.l[d];
     m.fc.p = m.fc.p || {}; for (const id in (local.fc.p||{})){ const a = local.fc.p[id], b = m.fc.p[id]; if (!b || (a.up||0) > (b.up||0)) m.fc.p[id] = a; } m.fc.dk = Object.assign({}, local.fc.dk || {}, m.fc.dk || {}); }
   if (local.ev){ m.ev = m.ev || {}; for (const k in local.ev){ const a = local.ev[k], b = m.ev[k]; if (!b || (a.up||0) > (b.up||0)) m.ev[k] = a; } }
-  if (!m.tm.run && local.tm.run) m.tm.run = local.tm.run;
+  if (!m.tm.run && local.tm.run){ m.tm.run = local.tm.run; if (local.tm.cur) m.tm.cur = local.tm.cur; }
   return m;
 }
 function adopt(r){
@@ -1501,12 +1501,15 @@ function tmCredita(d, sec, cur){
 function tmStart(){ if (!S.tm.run){ S.tm.run = Date.now(); save(); } }
 function tmStop(){ if (S.tm.run){ const d = today(), sec = Math.max(0,(Date.now()-S.tm.run)/1000); S.tm.days[d] = (S.tm.days[d]||0) + sec; tmCredita(d, sec); S.tm.run = null; save(); } }
 function tmAdd(d, sec, cur){ const antes = S.tm.days[d]||0; S.tm.days[d] = Math.max(0, antes + sec); tmCredita(d, S.tm.days[d] - antes, cur); save(); }
-function tmTroca(m, a){ const ia = !!S.tm.run; if (ia) tmStop(); const qm = (S.tm.cur||{}).qm; S.tm.cur = {m: m || "", a: a || "", qm: qm || ""}; if (ia) tmStart(); save(); }
+function tmTroca(m, a){ const ia = !!S.tm.run; if (ia) tmStop(); const qm = (S.tm.cur||{}).qm; S.tm.cur = {m: m || "", a: a || "", qm: qm || ""}; if (a && (S.t[a]||{}).f) S.tm.cur.fx = today(); if (ia) tmStart(); save(); } // fx: dia em que uma aula já concluída foi escolhida de propósito (revisão); nesse dia o cronômetro não troca sozinho
+let TM_VOLTA = null; function tmVolta(){ const f = TM_VOLTA; TM_VOLTA = null; if (f) f(); } // fixação: devolve o cronômetro ao que estava, mesmo se a janela for fechada por fora
+function tmRevisa(id, rot){ const x = byId(id); if (!x) return; const c = S.tm.cur || {}; // revisão: o cronômetro passa a contar nesta matéria e neste assunto
+  if (c.a !== id || c.m !== x[I_MAT] || c.fx !== today()) tmTroca(x[I_MAT], id); const novo = !S.tm.run || c.a !== id; tmStart(); if (novo) toast("Cronômetro contando: " + rot + " · " + nomeAtiv(x[I_MAT])); }
 function nomeAssunto(a, comMat){ const x = byId(a); if (!x) return a; const t = x[I_TIT].length > 48 ? x[I_TIT].slice(0,46) + "…" : x[I_TIT]; return (comMat ? nomeAtiv(x[I_MAT]) + " · " : "") + x[I_AULA] + " · " + t; }
 function opcoesAssunto(m){ const xs = MAT[m] ? T.filter(x => x[I_MAT] === m) : []; if (!xs.length) return `<option value="">Sem assunto</option>`; const p = nextOf(m, currentBlock()); return xs.map(x => `<option value="${x[I_ID]}"${p && p[I_ID]===x[I_ID]?" selected":""}>${esc(nomeAssunto(x[I_ID], false))}</option>`).join(""); }
 function nomeAtiv(k){ if (ATIV[k]) return ATIV[k]; if (k === "_sem") return "Sem matéria definida"; if (MAT[k]) return MAT[k].replace(/ \(.*\)/,""); for (const c in CONC) if (CONC[c].MAT && CONC[c].MAT[k]) return CONC[c].MAT[k]; return k; }
 function curPadrao(){ // sem escolha ainda: a 1ª matéria da aula nova, já na próxima aula dela
-  const cur = S.tm.cur || {}; if (cur.m){ if (MAT[cur.m] && !cur.a){ const x = nextOf(cur.m, currentBlock()) || T.find(y => y[I_MAT] === cur.m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === cur.m); if (x){ cur.a = x[I_ID]; S.tm.cur = cur; } } return cur; }
+  const cur = S.tm.cur || {}; if (cur.m){ if (MAT[cur.m] && !cur.a && !cur.sa){ const x = nextOf(cur.m, currentBlock()) || T.find(y => y[I_MAT] === cur.m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === cur.m); if (x){ cur.a = x[I_ID]; S.tm.cur = cur; } } return cur; }
   const an = matsAulaNova(), m = an[0] || ""; const x = m ? nextOf(m, currentBlock()) : null;
   return {m, a: x ? x[I_ID] : ""};
 }
@@ -1518,12 +1521,13 @@ function seletorAtiv(id){
   const prox = mAulas && MAT[mAulas] ? nextOf(mAulas, currentBlock()) : null;
   return `<div class="row" style="gap:8px;flex-wrap:wrap"><label class="f" for="${id}M" style="flex:1;min-width:150px">Estudando agora<select id="${id}M" class="tmSel">
       ${cur.m ? "" : `<option value="">Escolha…</option>`}
-      ${an.length ? `<optgroup label="Aula nova de hoje (${wd})">${an.map(m => opt(m, nomeAtiv(m) + (nextOf(m, currentBlock()) ? " · " + nextOf(m, currentBlock())[I_AULA] : ""))).join("")}</optgroup>` : ""}
+      ${an.length ? `<optgroup label="Aula nova de hoje (${wd})">${an.map(m => opt(m, nomeAtiv(m) + (!(cur.fx === today() && cur.m === m) && nextOf(m, currentBlock()) ? " · " + nextOf(m, currentBlock())[I_AULA] : ""))).join("")}</optgroup>` : ""}
+      ${(() => { const h = today(), rv = T.map(x => ({x, n: nextRev(x[I_ID])})).filter(o => o.n && o.n.d <= h).sort((a,b) => a.n.d < b.n.d ? -1 : 1).slice(0, 30); return rv.length ? `<optgroup label="Revisões de hoje">${rv.map(o => `<option value="rv:${o.x[I_ID]}">${esc(("Rev " + o.n.n + " · " + nomeAtiv(o.x[I_MAT]) + " · " + o.x[I_AULA].replace("Aula ","") + " · " + o.x[I_TIT]).slice(0,80))}</option>`).join("")}</optgroup>` : ""; })()}
       <optgroup label="Questões">${opt("_q", "Questões (TEC Concursos)")}</optgroup>
       <optgroup label="Outras matérias">${outras.map(m => opt(m, nomeAtiv(m))).join("")}</optgroup>
       <optgroup label="Outras atividades">${["_sim","_rev","_out"].map(k => opt(k, ATIV[k])).join("")}</optgroup></select></label>
     ${ehQ ? `<label class="f" for="${id}Q" style="flex:1;min-width:150px">Matéria das questões<select id="${id}Q" class="tmSel"><option value="">Várias matérias</option>${[...an, ...outras].map(m => `<option value="${m}"${cur.qm===m?" selected":""}>${esc(nomeAtiv(m))}</option>`).join("")}</select></label>` : ""}
-    ${aulas.length ? `<label class="f" for="${id}A" style="flex:1;min-width:150px">Assunto<select id="${id}A" class="tmSel">${ehQ ? `<option value="">Vários assuntos</option>` : ""}${aulas.map(x => `<option value="${x[I_ID]}"${cur.a===x[I_ID]?" selected":""}>${esc((prox && prox[I_ID]===x[I_ID] ? "▶ " : "") + x[I_AULA].replace("Aula ","")+" · "+x[I_TIT]).slice(0,72)}</option>`).join("")}</select></label>` : ""}</div>
+    ${aulas.length ? `<label class="f" for="${id}A" style="flex:1;min-width:150px">Assunto<select id="${id}A" class="tmSel">${ehQ || !cur.a ? `<option value="">Vários assuntos</option>` : ""}${aulas.map(x => `<option value="${x[I_ID]}"${cur.a===x[I_ID]?" selected":""}>${esc((prox && prox[I_ID]===x[I_ID] ? "▶ " : (S.t[x[I_ID]]||{}).f ? "✓ Revisar: " : "") + x[I_AULA].replace("Aula ","")+" · "+x[I_TIT]).slice(0,72)}</option>`).join("")}</select></label>` : ""}</div>
     ${ehQ ? formQuestoes(id, cur.qm || "") : ""}`;
 }
 /* ---------- questões: acertos e erros ---------- */
@@ -1657,7 +1661,7 @@ const hm = s => { s = Math.round(s/60); return Math.floor(s/60)+"h"+String(s%60)
 function timerCard(full){
   const t = today(), d = tmDay(t), w = tmWeek(), run = !!S.tm.run;
   { const c = S.tm.cur || {}, x = c.a && byId(c.a); // assunto já concluído e cronômetro parado: passa para a próxima aula da matéria
-    if (!run && x && (S.t[c.a] || {}).f){ const nx = nextOf(x[I_MAT], currentBlock()) || T.find(y => y[I_MAT] === x[I_MAT] && !(S.t[y[I_ID]] || {}).f); if (nx && nx[I_ID] !== c.a){ S.tm.cur = Object.assign({}, c, {a: nx[I_ID]}); save(); } } }
+    if (!run && x && c.fx !== today() && (S.t[c.a] || {}).f){ const nx = nextOf(x[I_MAT], currentBlock()) || T.find(y => y[I_MAT] === x[I_MAT] && !(S.t[y[I_ID]] || {}).f); if (nx && nx[I_ID] !== c.a){ S.tm.cur = Object.assign({}, c, {a: nx[I_ID]}); save(); } } }
   let h = `<section class="card timer"><div class="row" style="justify-content:space-between;align-items:center"><h2>Horas líquidas</h2><span class="pill ${run?"due":""}">${run?"contando":"pausado"}</span></div>
     <div class="clock" id="tmClock">${hms(d)}</div>
     <div class="bar2" aria-hidden="true"><i id="tmBar" style="width:${Math.min(100,d/META_DIA*100).toFixed(1)}%"></i></div>
@@ -1911,10 +1915,16 @@ async function fcDaRevisao(id){ // cartões guardados na fixação da aula; sem 
 }
 async function revComFlash(id){ // revisão de 48h, 7 ou 30 dias: responde os flashcards da aula e a revisão é marcada como feita
   const n = nextRev(id), x = byId(id); if (!n || !x) return;
-  if (!S.tm.run || (S.tm.cur || {}).a !== id){ tmTroca(x[I_MAT], id); tmStart(); toast("Cronômetro ligado: Rev " + n.n + " · " + nomeAtiv(x[I_MAT])); }
+  tmRevisa(id, "Rev " + n.n);
   const conclui = () => { st(id)[n.k] = true; save(); toast("Rev " + n.n + " concluída"); };
   const cs = await fcDaRevisao(id);
-  if (!cs.length){ conclui(); render(); return; }
+  if (!cs.length){ // aula sem cartões: o aluno revisa pelo resumo e só conclui quando terminar
+    const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">Rev ${esc(n.n)} · ${esc(nomeAtiv(x[I_MAT]))}</h2><div class="muted">${esc(x[I_TIT])}</div>
+      <div class="fcAula"><b>O cronômetro está contando nesta revisão</b><span class="muted">Esta aula não tem flashcards. Releia o seu resumo e refaça as questões que errou. Ao terminar, conclua aqui ou marque a revisão como feita no Hoje.</span></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rvOk">Concluir revisão</button><button class="btn ghost" id="rvDep">Continuar estudando</button></div>`;
+    sh.querySelector("#rvOk").onclick = () => { conclui(); closeDlgQuiet(); render(); };
+    sh.querySelector("#rvDep").onclick = () => { closeDlgQuiet(); render(); };
+    $("dlg").classList.add("open"); return; }
   if (st(id).fcV !== FC_ALG || !(st(id).fcIds || []).length){ st(id).fcIds = cs.map(c => c.id); st(id).fcV = FC_ALG; save(); }
   FC_SESS_AULA = id;
   fcRevisar(null, "Rev " + n.n + " · " + nomeAtiv(x[I_MAT]), cs, (feitos) => {
@@ -1932,7 +1942,9 @@ async function fcPosAula(id, volta){
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="paSim">Resolver agora</button><button class="btn ghost" id="paDepois">Depois</button></div>`;
   $("dlg").classList.add("open"); mascAnim($("mascDlgA"), "joinha8", 118);
   sh.querySelector("#paSim").onclick = () => { FC_SESS_AULA = id; delete (fcS().pend || {})[id]; save();
-    fcRevisar(null, "Fixação · " + nomeAtiv(x[I_MAT]), cs, (n, ok) => { toast(n ? `Fixação: ${Math.round(100*ok/n)}% de acerto` : "Fixação encerrada"); if (volta) volta(); else { closeDlgQuiet(); render(); } }); };
+    const ia = !!S.tm.run, ant = Object.assign({}, S.tm.cur); tmRevisa(id, "Fixação");
+    TM_VOLTA = () => { const rodando = !!S.tm.run; if ((S.tm.cur || {}).a === id){ tmStop(); S.tm.cur = ant; if (ia && rodando) tmStart(); save(); } }; // conta na aula fixada e, no fim, volta ao que estava
+    fcRevisar(null, "Fixação · " + nomeAtiv(x[I_MAT]), cs, (n, ok) => { tmVolta(); toast(n ? `Fixação: ${Math.round(100*ok/n)}% de acerto` : "Fixação encerrada"); if (volta) volta(); else { closeDlgQuiet(); render(); } }); };
   sh.querySelector("#paDepois").onclick = () => { (fcS().pend = fcS().pend || {})[id] = today(); save(); toast("Fica pendente no Hoje"); if (volta) volta(); else { closeDlgQuiet(); render(); } };
 }
 function fcEstudadas(n){ // aulas estudadas por último: concluídas ou com subtítulos marcados nos últimos 21 dias
@@ -1949,7 +1961,7 @@ async function fcAssunto(id, volta){ // revisa os cartões ligados a um assunto 
   const sai = () => volta ? volta() : (closeDlgQuiet(), render());
   if (!cs.length){ toast("Ainda não há cartões ligados a este assunto. Crie o primeiro"); fcEditar(null, {m: x[I_MAT], a: id}, volta); return; }
   if (st(id).fcV !== FC_ALG || !(st(id).fcIds || []).length){ st(id).fcIds = cs.map(c => c.id); st(id).fcV = FC_ALG; save(); }
-  FC_SESS_AULA = id;
+  FC_SESS_AULA = id; tmRevisa(id, "Revisão");
   fcRevisar(null, "Assunto · " + nomeAtiv(x[I_MAT]), cs, (n, ok) => { if (n) toast(`${esc(x[I_TIT]).slice(0,40)}: ${Math.round(100*ok/n)}% de acerto`); sai(); });
 }
 function fcAssuntosHtml(lst){ return lst.map(e => `<div class="item"><div class="txt"><div class="tt">${esc(e.x[I_TIT])}</div><div class="muted">${esc(nomeAtiv(e.x[I_MAT]))} · ${(S.t[e.id] || {}).f ? "concluída em " + br((S.t[e.id]).f) : "em andamento"}</div></div><button class="btn small" data-fcass="${e.id}">Revisar</button></div>`).join(""); }
@@ -2326,7 +2338,9 @@ function fcBaralhos(){
   sh.querySelector("#fbNovo").onclick = () => fcEditar(null, {}, fcBaralhos);
   sh.querySelector("#fbImp").onclick = fcImportar;
   sh.querySelector("#fbFecha").onclick = () => { closeDlgQuiet(); render(); };
-  sh.querySelectorAll("[data-fbrev]").forEach(b => b.onclick = () => fcRevisar(filtroG(b.dataset.fbrev), nomeG(b.dataset.fbrev)));
+  sh.querySelectorAll("[data-fbrev]").forEach(b => b.onclick = () => { const k = b.dataset.fbrev; // baralho de uma matéria: o cronômetro conta nela
+    if (MAT[k]){ const a = (fcFila(filtroG(k)).find(c => c.a && byId(c.a)) || {}).a; if (a) tmRevisa(a, "Flashcards"); else { if ((S.tm.cur || {}).m !== k){ tmTroca(k, ""); S.tm.cur.sa = 1; } tmStart(); } }
+    fcRevisar(filtroG(k), nomeG(k)); });
   sh.querySelectorAll("[data-fbver]").forEach(b => b.onclick = () => fcLista(b.dataset.fbver));
   sh.querySelectorAll("[data-fcass]").forEach(b => b.onclick = () => fcAssunto(b.dataset.fcass, fcBaralhos));
 }
@@ -2913,9 +2927,9 @@ function openAula(id){
   sh.querySelector("#dClose").onclick = closeDlg;
   sh.querySelector("#dFcNovo").onclick = () => fcEditar(null, {m, a: id}, () => openAula(id));
   const fx = sh.querySelector("#dFcFix"); if (fx) fx.onclick = () => fcPosAula(id, () => openAula(id));
-  const fr = sh.querySelector("#dFcRev"); if (fr) fr.onclick = () => fcRevisar(c => c.a === id, x[I_TIT]);
+  const fr = sh.querySelector("#dFcRev"); if (fr) fr.onclick = () => { tmRevisa(id, "Revisão"); fcRevisar(c => c.a === id, x[I_TIT]); };
 }
-function closeDlg(){ document.getElementById("dlg").classList.remove("open"); render(); }
+function closeDlg(){ tmVolta(); document.getElementById("dlg").classList.remove("open"); render(); }
 document.getElementById("dlg").addEventListener("click", e => { if (e.target.id==="dlg") closeDlg(); });
 window.appBack = function(){ const d = document.getElementById("dlg"); if (d.classList.contains("open")){ closeDlg(); return true; } if (tab!=="hoje"){ tab="hoje"; render(); return true; } return false; };
 
@@ -3068,7 +3082,7 @@ function bind(){
     fcPosAula(id, () => { closeDlgQuiet(); render(); });
     });
   };
-  const tmM = v.querySelector("#tmM"); if (tmM) tmM.onchange = () => { const m = tmM.value, x = MAT[m] ? (nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === m)) : null; tmTroca(m, x ? x[I_ID] : ""); render(); };
+  const tmM = v.querySelector("#tmM"); if (tmM) tmM.onchange = () => { if (tmM.value.startsWith("rv:")){ const rx = byId(tmM.value.slice(3)); if (rx) tmTroca(rx[I_MAT], rx[I_ID]); render(); return; } const m = tmM.value, x = MAT[m] ? (nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === m)) : null; tmTroca(m, x ? x[I_ID] : ""); render(); };
   const tmQ = v.querySelector("#tmQ"); if (tmQ) tmQ.onchange = () => { const ia = !!S.tm.run; if (ia) tmStop(); const c = S.tm.cur || {}; c.qm = tmQ.value; c.a = ""; S.tm.cur = c; if (ia) tmStart(); save(); render(); };
   const tz = v.querySelector("#tmZero"); if (tz){ let arm = 0; tz.onclick = () => {
     if (Date.now() - arm > 6000){ arm = Date.now(); tz.textContent = "Confirmar"; setTimeout(() => { if (tz.isConnected) tz.textContent = "Zerar hoje"; }, 6000); return; }
@@ -3574,7 +3588,7 @@ async function abrirAdminVendas(){
     try { const x = await api({acao:"admin_liberar", t:c.t, email:em, curso:$("vCurso").value, dias:d}); toast(x.ok ? (d > 0 ? "Acesso liberado por " + d + " dias" : "Acesso retirado") : x.erro); } catch(e){ toast("Sem conexão"); }
   };
 }
-function closeDlgQuiet(){ $("dlg").classList.remove("open"); }
+function closeDlgQuiet(){ tmVolta(); $("dlg").classList.remove("open"); }
 function openConta(){
   const c = syncCfg(); if (!c) return;
   const sh = $("sheet");
@@ -3829,7 +3843,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 90, PAGES = "https://planotatico.github.io/";
+const APP_V = 91, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
