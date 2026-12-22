@@ -596,6 +596,10 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .masc .bal p{margin:0;font-size:15px;line-height:1.4}
 .masc .mbt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .masc .mbt .lk{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 2px}
+.instTx{margin:0;text-align:center;font-size:15px;line-height:1.45}
+.instLs{display:grid;gap:8px}.instBl{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:2px;font-size:14px;min-width:0}.instBl.late{border-color:#c0392b}.instBl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.instBt .btn{flex:1}.instConv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.instPrev{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.instPrev img{width:36px;height:36px;border-radius:8px}.instPrev div{display:grid;gap:1px;min-width:0}.instPrev small{opacity:.7}
 .mascDlg{display:block;position:relative;width:120px;height:124px;margin:0 auto -4px}
 .mimg[data-cic],.mascDlg,.mascPromo{position:relative;overflow:visible}
 img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!important;image-rendering:auto}
@@ -1728,6 +1732,10 @@ function porDiaPlano(){ const pf = S.perfil||{}, n = +pf.mpd; if (n >= 1 && n <=
 function mpdCtl(){ const n = +((S.perfil||{}).mpd || 0); return `<div class="mpdCtl"><span>Matérias novas por dia:</span>${[1,2,3].map(k => `<button class="evc${n === k ? " on" : ""}" data-mpd="${k}" aria-pressed="${n === k}">${k}</button>`).join("")}<button class="btn small ghost${n ? "" : " on"}" data-mpd="0">Automático</button></div>`; }
 function filaPlano(){
   const out = [];
+  if (matLivre()){ // matérias livres: primeiro as que o aluno escolheu, em rodízio, depois as outras
+    const es = (S.perfil.esc || []).filter(m => MAT[m]), rod = ms => { const f = ms.map(m => T.filter(x => x[I_MAT] === m && !(S.t[x[I_ID]]||{}).f)); while (f.some(l => l.length)) for (const l of f) if (l.length) out.push(l.shift()); };
+    rod(es); rod(Object.keys(MAT).filter(m => !es.includes(m))); return out;
+  }
   for (const b of blocosOrd()){
     const fil = {}; for (const x of T) if (blocoDe(x) === b && !(S.t[x[I_ID]]||{}).f){ const k = x[I_MAT]+"|"+x[I_BL]; (fil[k] = fil[k] || []).push(x); }
     const ks = Object.keys(fil); let tem = true;
@@ -2950,7 +2958,9 @@ const TOUR = [
   {t:"Tudo pronto!", x:"Agora é com você. Comece pela aba Hoje e siga o plano um dia de cada vez. Bons estudos!", fim:true}
 ];
 /* novidades da versão: mesmo balão do tutorial, aparece uma vez para quem já fez o tutorial e fica em Minha conta */
-const NOV_V = "v89";
+const NOV_V = "v92";
+const NOV_INST = {t:"O instrutor agora te cobra", x:"Uma vez por dia ele abre o app com as suas aulas, as revisões e o que está atrasado. No celular, pode mandar um bom dia com a missão e uma cobrança à noite, só se faltar algo. Ligue em Minha conta, no botão \"Instrutor no celular\"."};
+const TOUR_V92 = [Object.assign({fim:true}, NOV_INST)]; // quem já viu as novidades anteriores vê só este passo
 const TOUR_NOVO = [
   {t:"Novidades no seu Plano Tático", x:"Seu plano ganhou funções novas. Em poucos passos eu te mostro onde estão. Se preferir, pode fechar: as novidades ficam em Minha conta."},
   {sel:"#evRm", tab:"aulas", fv:"edital", t:"Escolha os assuntos que vai estudar", x:"No edital verticalizado, toque em \"Escolher assuntos\" e desmarque os itens que você não vai estudar. As aulas ligadas só a esses itens saem do seu plano, sem atrasar nada. Mudou de ideia? É só marcar de novo."},
@@ -2958,13 +2968,15 @@ const TOUR_NOVO = [
   {sel:"#secAula", tab:"hoje", t:"Dia livre, aula opcional", x:"Nos dias que não são de estudo no seu plano, as aulas aparecem como opcionais: estudar adianta, descansar não atrasa. Só as revisões continuam valendo."},
   {sel:"#secRev", tab:"hoje", t:"Revisar já liga o cronômetro", x:"Ao tocar em Revisar, o cronômetro começa sozinho na matéria e no assunto da revisão. Você só estuda; o tempo já vai para as suas horas."},
   {sel:"#lsAbre", tab:"hoje", t:"Lei seca com filtro de matérias", x:"No Vade Mecum, filtre as leis pela matéria que está estudando e leia os artigos com as marcações do Plano Tático."},
+  NOV_INST,
   {t:"É isso!", x:"Bons estudos. Para rever estas novidades, abra Minha conta e toque em \"Ver novidades\".", fim:true}
 ];
 let TOUR_I = -1, TOURL = TOUR, TOUR_NOV = false, TOUR_FV = null;
 function tourVai(p){ let mud = false; if (p.tab && tab !== p.tab){ tab = p.tab; mud = true; } if (p.fv && fVis !== p.fv){ if (TOUR_FV === null) TOUR_FV = fVis; fVis = p.fv; mud = true; } if (mud) render(); }
 function tourAlvo(p){ if (!p.sel) return null; const e = document.querySelector(p.sel); if (!e || e.hidden || !e.getClientRects().length) return null; return e; }
 function tourFim(){ TOUR_I = -1; const w = $("tour"); if (w) w.remove(); window.removeEventListener("resize", tourPos); document.removeEventListener("keydown", tourTecla);
-  S.nov = S.nov || {}; S.nov[NOV_V] = 1; if (!TOUR_NOV) S.tour = 1; // quem acabou de fazer o tutorial já vê o app atual
+  S.nov = S.nov || {}; S.nov[NOV_V] = S.nov.v89 = 1; INST_SES = true; // não abre o pop-up do dia logo em seguida
+  if (!TOUR_NOV) S.tour = 1; // quem acabou de fazer o tutorial já vê o app atual
   if (TOUR_FV !== null){ fVis = TOUR_FV; TOUR_FV = null; }
   TOURL = TOUR; TOUR_NOV = false; save(); }
 function tourTecla(e){ if (TOUR_I < 0) return; if (e.key === "Escape") tourFim(); else if (e.key === "ArrowRight") tourIr(TOUR_I + 1, 1); else if (e.key === "ArrowLeft" && TOUR_I > 0) tourIr(TOUR_I - 1, -1); }
@@ -2996,7 +3008,7 @@ function tourIr(i, dir){
     w.addEventListener("click", e => { if (e.target === w || e.target.classList.contains("trLuz")) tourIr(TOUR_I + 1, 1); }); }
   const nPassos = TOURL.length - 2, num = Math.min(nPassos, Math.max(1, i));
   w.querySelector(".trBal").innerHTML = `${i > 0 && !p.fim ? `<small>${num} de ${nPassos}</small>` : ""}<b>${esc(p.t)}</b><p>${esc(p.x)}</p>
-    <div class="trBt">${p.fim ? "" : `<button type="button" class="trPula">${TOUR_NOV ? "Fechar" : "Pular tutorial"}</button>`}<span>${i > 0 && !p.fim ? `<button type="button" class="trVolta">Voltar</button>` : ""}<button type="button" class="trProx">${i === 0 ? (TOUR_NOV ? "Ver novidades" : "Começar o tour") : p.fim ? (TOUR_NOV ? "Entendi" : "Começar a estudar") : "Próximo"}</button></span></div>`;
+    <div class="trBt">${p.fim ? "" : `<button type="button" class="trPula">${TOUR_NOV ? "Fechar" : "Pular tutorial"}</button>`}<span>${i > 0 && !p.fim ? `<button type="button" class="trVolta">Voltar</button>` : ""}<button type="button" class="trProx">${i === 0 && !p.fim ? (TOUR_NOV ? "Ver novidades" : "Começar o tour") : p.fim ? (TOUR_NOV ? "Entendi" : "Começar a estudar") : "Próximo"}</button></span></div>`;
   const b = w.querySelector(".trBal");
   b.querySelector(".trProx").onclick = () => { if (p.fim){ tourFim(); tab = "hoje"; render(); } else tourIr(i + 1, 1); };
   const vb = b.querySelector(".trVolta"); if (vb) vb.onclick = () => tourIr(i - 1, -1);
@@ -3005,11 +3017,86 @@ function tourIr(i, dir){
   b.querySelector(".trProx").focus({preventScroll:true});
 }
 function abrirTour(){ closeDlgQuiet(); TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = TOUR; TOUR_NOV = false; tourIr(0); }
-function abrirNovidades(){ try { closeDlgQuiet(); } catch(e){} TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = TOUR_NOVO; TOUR_NOV = true; tourIr(0); }
+function abrirNovidades(auto){ try { closeDlgQuiet(); } catch(e){} TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = auto === true && (S.nov || {}).v89 ? TOUR_V92 : TOUR_NOVO; TOUR_NOV = true; tourIr(0); }
 function talvezNov(){
-  const ocup = () => !S.tour || (S.nov||{})[NOV_V] || TOUR_I >= 0 || !S.perfil || QZ || document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open, #leiseca.on, .celebra");
+  if ((S.nov||{})[NOV_V]){ talvezInst(); return; }
+  const ocup = () => !S.tour || (S.nov||{})[NOV_V] || INST_SES || telaOcupada();
   if (ocup()) return;
-  setTimeout(() => { if (!ocup()) abrirNovidades(); }, 1200);
+  setTimeout(() => { if (!ocup()) abrirNovidades(true); }, 1200);
+}
+function telaOcupada(){ return TOUR_I >= 0 || !S.perfil || QZ || !!document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open, #leiseca.on, #central.on, .celebra"); }
+/* ---------- instrutor do dia: 1 vez por dia, na primeira abertura, com aulas, revisões e atrasos ---------- */
+let INST_SES = false, INST_T = null; // INST_SES: nesta abertura já houve pop-up (instrutor, convite, novidades ou tutorial)
+function lsLe(k){ try { return localStorage.getItem(KEY + k) || ""; } catch(e){ return ""; } }
+function lsPoe(k, v){ try { if (v) localStorage.setItem(KEY + k, v); else localStorage.removeItem(KEY + k); } catch(e){} }
+function instVisto(){ const c = syncCfg(); return S.instd === today() || lsLe(".instd") === today() + "|" + ((c && c.u) || ""); }
+function instPode(){ return !INST_SES && S.tour && syncCfg() && T.length && !syncSt.busy && !S.tm.run && document.visibilityState === "visible" && !telaOcupada(); }
+function talvezInst(){
+  if (INST_SES || INST_T || !S.tour || !(S.nov||{})[NOV_V] || !S.perfil) return;
+  let n = 0; const tenta = async () => { INST_T = null;
+    if (INST_SES) return;
+    if (!instPode()){ if (++n < 8) INST_T = setTimeout(tenta, 1500); return; }
+    const conv = await convDevido(); if (!instPode()) return;
+    if (!S.instOff && !instVisto()) abrirInstrutor(conv); else if (conv) abrirConvite(); };
+  INST_T = setTimeout(tenta, 1500);
+}
+function instDados(){
+  const t = today(), rv = T.map(x => ({x, n: nextRev(x[I_ID])})).filter(o => o.n && o.n.d <= t).sort((a,b) => a.n.d < b.n.d ? -1 : 1), b = currentBlock();
+  const aulas = b ? matsAulaNova().map(m => nextOf(m, b)).filter(Boolean).slice(0, Math.max(0, mpd() - feitasHoje())) : [];
+  return {rv, late: rv.filter(o => o.n.d < t).length, aulas, folga: folgaHoje()};
+}
+function instNome(){ const c = syncCfg() || {}, n = String(c.nome || (S.perfil || {}).nome || "").trim(); return !n || n.includes("@") || n === c.u ? "" : n.split(/\s+/)[0]; }
+function instSaud(){ const h = new Date().getHours(); return (h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite") + ", " + (instNome() || "aluno"); }
+const plr = (n, a, b) => n + " " + (n === 1 ? a : b);
+function instFrase(d){
+  if (d.late) return `Você tem ${plr(d.late, "revisão atrasada", "revisões atrasadas")}. Comece por ${d.late === 1 ? "ela" : "elas"}: sem revisão, o que você estudou se perde.` + (d.folga ? " Hoje é dia livre, mas isso não espera." : "");
+  if (d.folga) return d.rv.length ? `Hoje é dia livre. ${d.rv.length === 1 ? "Só a revisão do dia conta" : "Só as revisões do dia contam"}; as aulas são opcionais.` : "Hoje é dia livre e suas revisões estão em dia. Descanse. Se quiser adiantar, as aulas são opcionais.";
+  if (d.rv.length) return `Suas revisões estão em dia e vão continuar assim. Primeiro ${d.rv.length === 1 ? "a revisão" : "as revisões"} de hoje, depois aula nova.`;
+  if (d.aulas.length) return `Nenhuma revisão pendente. Hoje o foco é ${d.aulas.length === 1 ? "a aula nova" : "aula nova"}.`;
+  return "Missão de hoje cumprida: nada pendente. Aproveite para resolver questões.";
+}
+function instLista(d){
+  const li = (cls, tit, l, tx) => l.length ? `<div class="instBl${cls}"><b>${tit}</b>${l.slice(0, 3).map(o => `<span>${esc(tx(o))}</span>`).join("")}${l.length > 3 ? `<span class="muted">e mais ${l.length - 3}</span>` : ""}</div>` : "";
+  const t = today(), at = d.rv.filter(o => o.n.d < t), hj = d.rv.filter(o => o.n.d === t), nm = x => nomeAtiv(x[I_MAT]) + " · " + x[I_TIT];
+  return li(" late", plr(at.length, "revisão atrasada", "revisões atrasadas"), at, o => nm(o.x)) + li("", plr(hj.length, "revisão para hoje", "revisões para hoje"), hj, o => nm(o.x)) + li("", plr(d.aulas.length, "aula nova", "aulas novas") + (d.folga ? (d.aulas.length === 1 ? " · opcional" : " · opcionais") : ""), d.aulas, nm);
+}
+function abrirInstrutor(conv){
+  INST_SES = true; const c = syncCfg(); S.instd = today(); lsPoe(".instd", today() + "|" + ((c && c.u) || ""));
+  if (conv) convConta(); save();
+  const d = instDados(), sh = $("sheet"), pose = d.late ? "pare" : d.folga ? "respira8" : d.rv.length ? "prancheta8" : d.aulas.length ? "aceno" : "joinha8";
+  sh.innerHTML = `<div class="mascDlg" id="instMasc"></div><h2 style="margin:0;text-align:center">${esc(instSaud())}</h2><p class="instTx">${esc(instFrase(d))}</p>
+    <div class="instLs">${instLista(d)}</div>
+    <div class="row instBt">${d.rv.length || d.aulas.length ? `<button class="btn" id="instVai">Começar</button>` : ""}<button class="btn ghost" id="instVer">Ver o dia</button></div>
+    ${conv ? `<div class="instConv"><span>Quer essa cobrança também com o app fechado?</span><button class="btn small ghost" id="instLiga">Ligar no celular</button></div>` : ""}`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0; mascAnim($("instMasc"), pose, 118);
+  const hoje = alvo => { closeDlgQuiet(); tab = "hoje"; render(); const el = alvo && $(alvo); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); };
+  $("instVer").onclick = () => hoje();
+  if ($("instVai")) $("instVai").onclick = () => { if (d.rv.length){ hoje(); revComFlash(d.rv[0].x[I_ID]); } else hoje("secAula"); };
+  if ($("instLiga")) $("instLiga").onclick = e => convLiga(e.target);
+}
+/* convite para ligar as notificações neste celular: volta em 7 dias, no máximo 3 vezes */
+function convConta(){ const v = S.conv || {n:0}; S.conv = {n: (v.n || 0) + 1, d: today()}; }
+async function convDevido(){
+  const v = S.conv || {}; if (window.CFO || !ehCelular() || (v.n || 0) >= 3 || (v.d && add(v.d, 7) > today())) return false;
+  if (ehIOS() && !instalado()) return !(S.push && S.push.on);
+  if (!pushSuportado() || Notification.permission === "denied") return false;
+  return !(S.push && S.push.on && await pushInscrito());
+}
+async function convLiga(bt){
+  if (!pushSuportado()){ abrirLembrete(); return; }
+  bt.disabled = true; bt.textContent = "Ligando…"; const p = S.push || {}; let e = "";
+  try { e = await ligarPush(p.h || INST_H, p.hn === undefined ? INST_HN : p.hn); } catch(x){ e = "Não foi possível ligar: " + (x && x.message || x); }
+  toast(e || "Instrutor ligado. Veja o aviso de teste"); abrirLembrete();
+}
+function abrirConvite(){
+  INST_SES = true; convConta(); save();
+  const sh = $("sheet"), ios = ehIOS() && !instalado();
+  sh.innerHTML = `<div class="mascDlg" id="instMasc"></div><h2 style="margin:0;text-align:center">Quer que o instrutor te cobre no celular?</h2>
+    <p class="instTx">De manhã, as aulas e revisões do dia. À noite, só se faltar algo. Você escolhe os horários e desliga quando quiser.</p>
+    ${ios ? IOS_AVISO : ""}
+    <div class="row instBt">${ios ? "" : `<button class="btn" id="convSim">Ligar</button>`}<button class="btn ghost" id="convNao">${ios ? "Entendi" : "Agora não"}</button></div>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0; mascAnim($("instMasc"), "megafone8", 118);
+  $("convNao").onclick = closeDlg; if ($("convSim")) $("convSim").onclick = e => convLiga(e.target);
 }
 function talvezTour(){
   if (S.tour || TOUR_I >= 0 || !S.perfil || QZ) return;
@@ -3609,7 +3696,7 @@ function openConta(){
     <p class="copyr" style="text-align:left;margin:14px 0 0">© 2026 Plano Tático. Conteúdo protegido pela Lei 9.610/98: proibida a cópia, a reprodução, o compartilhamento e o uso por inteligência artificial. Cada conta é pessoal e abre em até 3 aparelhos ao mesmo tempo.</p>
     <label class="f">Aparência<select id="pApar" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px">${[["escuro","Modo escuro"],["claro","Modo claro"],["auto","Automático (igual ao aparelho)"]].map(([v,l]) => `<option value="${v}"${aparencia()===v?" selected":""}>${l}</option>`).join("")}</select></label>
     <div class="row"><button class="btn small" id="pAgenda">${S.ag && S.ag.on ? "Plano no Google Agenda: ligado" : "Ligar ao Google Agenda"}</button></div>
-    <div class="row"><button class="btn small" id="pLembrete">${S.push && S.push.on ? "Lembrete no celular: ligado" : "Ligar lembrete no celular"}</button></div>
+    <div class="row"><button class="btn small" id="pLembrete">${pushSuportado() && Notification.permission === "denied" ? "Instrutor no celular: bloqueado, veja como liberar" : S.push && S.push.on ? "Instrutor no celular: ligado" : "Instrutor no celular"}</button></div>
     <div class="row"><button class="btn small" id="pIndica">Indique um amigo e ganhe 30 dias</button></div>
     <div class="row"><button class="btn small ghost" id="pDiag">${S.perfil ? "Refazer diagnóstico" : "Fazer diagnóstico"}</button><button class="btn small ghost" id="pTour">Ver tutorial do app</button><button class="btn small ghost" id="pNov">Ver novidades</button></div>
     <div class="row"><button class="btn small danger" id="pSair">Sair da conta</button><button class="btn small ghost" id="pFechar">Fechar</button></div>
@@ -3652,16 +3739,18 @@ function agendaEventos(){
   const pf = S.perfil; if (!pf || !((S.ag && S.ag.on) || (S.push && S.push.on))) return null;
   const t = today(), pd = porDiaPlano(), fila = filaPlano(), dias = {}, dia = d => dias[d] = dias[d] || {a:[], r:[]};
   // aulas novas: a fila do plano, pd por dia de estudo (hoje só se ainda não bateu a meta)
+  // as de hoje são as mesmas que o Hoje mostra (matérias do dia, matérias por dia e escolhas do aluno)
+  const deHoje = pf.dias.includes(parse(t).getDay()) ? instDados().aulas : []; for (const x of deHoje.slice().reverse()){ const k = fila.indexOf(x); if (k >= 0){ fila.splice(k, 1); fila.unshift(x); } }
   let i = 0;
   for (let n = 0; n < AG_DIAS && i < fila.length; n++){
     const d = add(t, n); if (pf.prova && d >= pf.prova) break;
     if (!pf.dias.includes(parse(d).getDay())) continue;
-    const q = n === 0 ? Math.max(0, pd - feitasHoje()) : pd;
+    const q = n === 0 ? deHoje.length : pd;
     for (let j = 0; j < q && i < fila.length; j++){ const x = fila[i++]; dia(d).a.push(agNome(x)); for (const [r, k] of [[2,"48h"],[9,"7 dias"],[39,"30 dias"]]) if (add(d, r) < add(t, AG_DIAS)) dia(add(d, r)).r.push("Rev " + k + " · " + agNome(x)); }
   }
   // revisões já marcadas das aulas estudadas (as atrasadas entram hoje)
   for (const x of T){ const rv = revs(x[I_ID]); if (!rv) continue; for (const r of rv) if (!r.ok && r.d < add(t, AG_DIAS)) dia(r.d < t ? t : r.d).r.push("Rev " + r.n + (r.d < t ? " (atrasada)" : "") + " · " + agNome(x)); }
-  const hm = S.ag.h || "19:00", min = Math.round((pf.horas || 4) * 60), ev = [];
+  const hm = (S.ag && S.ag.h) || "19:00", min = Math.round((pf.horas || 4) * 60), ev = [];
   for (const d of Object.keys(dias).sort()){
     const o = dias[d]; if (!o.a.length && !o.r.length) continue;
     const tit = "Plano Tático: " + [o.a.length ? o.a.length + (o.a.length > 1 ? " aulas" : " aula") : "", o.r.length ? o.r.length + (o.r.length > 1 ? " revisões" : " revisão") : ""].filter(Boolean).join(" + ");
@@ -3705,42 +3794,74 @@ function pushSuportado(){ return "serviceWorker" in navigator && "PushManager" i
 function ehIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
 function instalado(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
 function b64uBytes(s){ const b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
-async function ligarPush(h){
-  const c = syncCfg(); if (!c) return "Entre na sua conta primeiro";
-  if (!pushSuportado()) return "Este navegador não aceita lembretes";
-  const perm = await Notification.requestPermission(); if (perm !== "granted") return "Você não permitiu as notificações. Libere nas configurações do navegador";
+const INST_H = "07:00", INST_HN = "20:00"; // bom dia e cobrança da noite ("" = desligada)
+const IOS_AVISO = `<div class="alert on">No iPhone, primeiro instale o app: no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Abra o Plano Tático pelo ícone novo e ligue por lá, em Minha conta. (Precisa do iOS 16.4 ou mais novo.)</div>`;
+function ehCelular(){ return ehIOS() || /Android|Mobile/i.test(navigator.userAgent); }
+function horaUTC(h){ return h ? new Date(today() + "T" + h + ":00").getUTCHours() : -1; }
+function pushChave(ep, h, hn){ const c = syncCfg(); return [(c && c.u) || "", ep, horaUTC(h), horaUTC(hn)].join("|"); } // o que o servidor tem deste aparelho
+async function pushInscrito(){ // este aparelho já está ligado?
+  try { if (!pushSuportado() || Notification.permission !== "granted") return false; const k = lsLe(".pushk"), c = syncCfg(); if (k && !k.startsWith(((c && c.u) || "") + "|")) return false; const reg = await navigator.serviceWorker.getRegistration(); return !!(reg && await reg.pushManager.getSubscription()) || !!lsLe(".pushk"); } catch(e){ return false; }
+}
+async function pushAssina(){
   const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
-  const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uBytes(VAPID_PUB)}));
-  S.push = {on: true, h}; agendaAtualiza(); save(); await syncNow(true);
-  const hu = new Date(today() + "T" + h + ":00").getUTCHours();
-  const r = await api({acao: "push", t: c.t, sub: sub.toJSON(), hu, testar: true});
-  if (!r.ok) return r.erro || "Não foi possível ligar";
+  return (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uBytes(VAPID_PUB)}));
+}
+async function ligarPush(h, hn){
+  const c = syncCfg(); if (!c) return "Entre na sua conta primeiro";
+  if (!pushSuportado()) return "Este navegador não aceita notificações";
+  const perm = await Notification.requestPermission(); if (perm !== "granted") return "Você não permitiu as notificações. Libere nas configurações do navegador";
+  const sub = await pushAssina(), antes = S.push;
+  if (!lsLe(".apid")) lsPoe(".apid", Math.random().toString(36).slice(2, 10) + Date.now().toString(36)); // aparelho que recebe
+  S.push = {on: true, h, hn, ap: lsLe(".apid")}; agendaAtualiza(); save(); await syncNow(true);
+  let r; try { r = await api({acao: "push", t: c.t, sub: sub.toJSON(), hu: horaUTC(h), hn: horaUTC(hn), testar: true}); } catch(e){ r = {erro: "Sem conexão. Tente de novo"}; }
+  if (!r.ok){ if (antes) S.push = antes; else delete S.push; save(); return r.erro || "Não foi possível ligar"; }
+  lsPoe(".pushk", pushChave(sub.endpoint, h, hn));
   const e = (r.enviados || [])[0]; return e && e.st >= 200 && e.st < 300 ? "" : "Ligado, mas o aviso de teste não chegou ao serviço de notificações (código " + (e ? e.st : "?") + ")";
 }
+async function pushConfere(){ // a inscrição do aparelho muda ou some sozinha: regrava em silêncio, no máximo 1 vez por dia
+  const c = syncCfg(), p = S.push; if (!c || !p || !p.on || !navigator.onLine || !pushSuportado() || Notification.permission !== "granted" || lsLe(".pushd") === today()) return;
+  try {
+    if (p.ap ? p.ap !== lsLe(".apid") : !ehCelular() || !(await pushInscrito())) return; // ligado em outro aparelho: não toma o lugar dele
+    const sub = await pushAssina(), hn = p.hn === undefined ? INST_HN : p.hn, k = pushChave(sub.endpoint, p.h, hn); if (lsLe(".pushk") === k){ lsPoe(".pushd", today()); return; }
+    const r = await api({acao: "push", t: c.t, sub: sub.toJSON(), hu: horaUTC(p.h || INST_H), hn: horaUTC(hn)}); if (r && r.ok){ lsPoe(".pushk", k); lsPoe(".pushd", today()); }
+  } catch(e){ console.warn("push", e); }
+}
 async function desligarPush(){
-  const c = syncCfg(); S.push = Object.assign(S.push || {}, {on: false}); agendaAtualiza(); save();
+  const c = syncCfg(); S.push = Object.assign(S.push || {}, {on: false}); agendaAtualiza(); save(); lsPoe(".pushk", "");
   try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch(e){}
   try { if (c) await api({acao: "push", t: c.t}); } catch(e){}
 }
+function instPrevia(){ // exemplo do que chega; o texto final é escrito no servidor
+  const d = instDados(), n = instNome(), p = [d.late ? plr(d.late, "revisão atrasada", "revisões atrasadas") : "", d.rv.length - d.late ? plr(d.rv.length - d.late, "revisão para hoje", "revisões para hoje") : "", d.aulas.length ? plr(d.aulas.length, "aula nova", "aulas novas") + (d.folga ? (d.aulas.length === 1 ? " opcional" : " opcionais") : "") : ""].filter(Boolean);
+  return `<div class="instPrev" aria-label="Exemplo de notificação"><img src="icon-192.png" alt=""><div><small>Exemplo</small><b>Bom dia${n ? ", " + esc(n) : ""}</b><span>${esc(p.length ? "Hoje: " + p.join(", ") + "." : "Tudo em dia. Aproveite para resolver questões.")}</span></div></div>`;
+}
 function abrirLembrete(){
-  const sh = $("sheet"), h0 = (S.push && S.push.h) || "19:00", on = !!(S.push && S.push.on);
-  const horas = []; for (let i = 5; i <= 23; i++) horas.push(String(i).padStart(2, "0") + ":00");
+  const sh = $("sheet"), p = S.push || {}, on = !!p.on, h0 = p.h || INST_H, hn0 = p.hn === undefined ? INST_HN : p.hn, bloq = pushSuportado() && Notification.permission === "denied";
+  const op = (a, b, v) => { let o = ""; for (let i = a; i <= b; i++){ const x = String(i).padStart(2, "0") + ":00"; o += `<option${x === v ? " selected" : ""}>${x}</option>`; } return o; };
+  const est = 'style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px"';
   let aviso = "";
-  if (ehIOS() && !instalado()) aviso = `<div class="alert on">No iPhone, primeiro instale o app: no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Abra o Plano Tático pelo ícone novo e volte aqui. (Precisa do iOS 16.4 ou mais novo.)</div>`;
-  else if (!pushSuportado()) aviso = `<div class="alert on">Este navegador não aceita lembretes. No Android, abra o site no Chrome; no iPhone, adicione à Tela de Início pelo Safari.</div>`;
-  sh.innerHTML = `<h2 style="margin:0">Lembrete no celular</h2>
-    <div class="muted">Todo dia de estudo, no horário que você escolher, chega uma notificação com as aulas e revisões do dia. Funciona com o app fechado.</div>
-    ${aviso}
-    <label class="f">Horário do lembrete<select id="lmH" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px">${horas.map(x => `<option${x === h0 ? " selected" : ""}>${x}</option>`).join("")}</select></label>
-    <div class="row">${on ? `<button class="btn small" id="lmSalva">Salvar horário</button><button class="btn small ghost" id="lmDesl">Desligar lembretes</button>` : `<button class="btn small" id="lmLiga"${aviso && !pushSuportado() ? " disabled" : ""}>Ligar lembretes</button>`}<button class="btn small ghost" id="lmFechar">Fechar</button></div>
-    <div class="muted" style="font-size:13px">Ao ligar, você recebe um aviso de teste na hora. Se não chegar, confira se as notificações do navegador estão permitidas.</div>`;
-  $("dlg").classList.add("open");
+  if (ehIOS() && !instalado()) aviso = IOS_AVISO;
+  else if (!pushSuportado()) aviso = `<div class="alert on">Este navegador não aceita notificações. No Android, abra o site no Chrome; no iPhone, adicione à Tela de Início pelo Safari.</div>`;
+  else if (bloq) aviso = `<div class="alert on"><b>As notificações estão bloqueadas neste aparelho.</b> ${ehIOS() ? "Abra os Ajustes do iPhone, toque em Notificações, depois em Plano Tático e permita." : "No navegador, toque no ícone ao lado do endereço do site, abra Permissões e deixe Notificações em Permitir."} Depois volte aqui.</div>`;
+  const pode = pushSuportado() && !bloq;
+  sh.innerHTML = `<h2 style="margin:0">Instrutor no celular</h2>
+    <div class="muted">O instrutor te cobra por notificação, mesmo com o app fechado.</div>
+    ${aviso}${instPrevia()}
+    <label class="f">Bom dia com as aulas e revisões<select id="lmH" ${est}>${op(5, 23, h0)}</select></label>
+    <label class="f">Cobrança da noite, só se faltar algo<select id="lmN" ${est}><option value=""${hn0 ? "" : " selected"}>Desligada</option>${op(17, 23, hn0)}</select></label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="lmPop"${S.instOff ? "" : " checked"}> Mostrar o instrutor ao abrir o app, 1 vez por dia</label>
+    <div class="row" style="flex-wrap:wrap">${on ? `<button class="btn small" id="lmSalva"${pode ? "" : " disabled"}>Salvar horários</button><button class="btn small ghost" id="lmDesl">Desligar notificações</button>` : `<button class="btn small" id="lmLiga"${pode ? "" : " disabled"}>Ligar notificações</button>`}<button class="btn small ghost" id="lmFechar">Fechar</button></div>
+    <div class="muted" style="font-size:13px">Ao ligar, chega um aviso de teste na hora. As notificações vão para um aparelho por vez: o último em que você ligou.</div>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0;
   $("lmFechar").onclick = closeDlg;
-  const liga = async bt => { bt.disabled = true; bt.textContent = "Ligando…"; let e = ""; try { e = await ligarPush($("lmH").value); } catch(x){ e = "Não foi possível ligar: " + (x && x.message || x); } toast(e || "Lembretes ligados. Veja o aviso de teste"); abrirLembrete(); };
+  $("lmPop").onchange = e => { S.instOff = !e.target.checked; save(); toast(S.instOff ? "O instrutor não abre mais sozinho no app" : "O instrutor volta a abrir 1 vez por dia"); };
+  const liga = async bt => { bt.disabled = true; bt.textContent = "Ligando…"; let e = ""; try { e = await ligarPush($("lmH").value, $("lmN").value); } catch(x){ e = "Não foi possível ligar: " + (x && x.message || x); } toast(e || "Instrutor ligado. Veja o aviso de teste"); abrirLembrete(); };
   if ($("lmLiga")) $("lmLiga").onclick = e => liga(e.target);
   if ($("lmSalva")) $("lmSalva").onclick = e => liga(e.target);
-  if ($("lmDesl")) $("lmDesl").onclick = async () => { await desligarPush(); toast("Lembretes desligados"); abrirLembrete(); };
+  if ($("lmDesl")) $("lmDesl").onclick = async () => { await desligarPush(); toast("Notificações desligadas"); abrirLembrete(); };
 }
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { // toque na notificação com o app já aberto
+  if (!e.data || e.data.ir !== "hoje" || telaOcupada()) return; tab = "hoje"; render(); });
 /* ---------- metas da semana (vão para o painel do dono) e WhatsApp do aluno ---------- */
 function metaAtualiza(){
   if (!T.length) return; // plano ainda não carregado do servidor
@@ -3842,8 +3963,10 @@ if (!syncCfg()) paginaInicial();
 
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
+setTimeout(pushConfere, 9000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ if (!instVisto()) INST_SES = false; talvezInst(); } }); // app aberto desde ontem: vale o dia novo
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 91, PAGES = "https://planotatico.github.io/";
+const APP_V = 92, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
