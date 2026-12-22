@@ -408,6 +408,7 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .evR.jaM{grid-template-columns:34px 1fr!important}.evR.jaM .evG{display:none}.evR.jaM .evTx{grid-column:auto!important}
 .evJaCk{display:flex;align-items:center;justify-content:center;cursor:pointer}.evJaCk input{width:22px;height:22px;accent-color:var(--gold,#d4a72c);cursor:pointer}
 .evR.rmd{opacity:.55}.evR.rmd:not(.jaM){grid-template-columns:1fr!important}.evR.rmd .evTx{text-decoration:line-through;text-decoration-thickness:1px}.evR.rmd .evJe{text-decoration:none}
+.escMat{margin:10px 0;padding:10px 12px;border:1px solid var(--gold,#d4a72c);border-radius:12px}.escMat summary{font-weight:700;cursor:pointer}.escChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.escChips .chip:disabled{opacity:.45}
 .mpdCtl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:14px}.mpdCtl span{margin-right:4px}.mpdCtl .btn.on{border-color:var(--gold,#d4a72c)}
 .evJe{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--gold,#d4a72c) 18%,transparent);color:var(--ink);margin-left:4px}
 .evJaBox{display:grid;gap:8px;margin-top:10px;padding:12px;border:1px solid var(--gold,#d4a72c);border-radius:12px}.evJaBox span{font-size:14px;color:var(--muted,inherit)}
@@ -909,7 +910,15 @@ function currentBlock(){
   for (const b of blocosOrd()) if (T.some(x => blocoDe(x)===b && !(S.t[x[I_ID]]||{}).f)) return b;
   return null;
 }
-function nextOf(mat, block){ return T.find(x => x[I_MAT]===mat && blocoDe(x)===block && !(S.t[x[I_ID]]||{}).f); }
+function nextOf(mat, block){ const lv = matLivre(); return T.find(x => x[I_MAT]===mat && (lv || blocoDe(x)===block) && !(S.t[x[I_ID]]||{}).f); }
+/* matérias livres (liberado pelo administrador por aluno: perfil.livre): sem ordem de blocos, o aluno escolhe as matérias (perfil.esc) */
+function matLivre(){ try { return !!(S.perfil && S.perfil.livre); } catch(e){ return false; } }
+function matsLivres(){ const es0 = (S.perfil.esc || []).filter(m => MAT[m]), pend = m => T.some(x => x[I_MAT] === m && !(S.t[x[I_ID]]||{}).f);
+  const base = (es0.length ? es0 : Object.keys(MAT)).filter(pend), n = mpd(); if (base.length <= n) return base;
+  let k = 0; for (let d = "2026-01-05"; d < today(); d = add(d,1)) if ((S.perfil.dias||[]).includes(parse(d).getDay())) k++;
+  const out = []; for (let i = 0; i < n; i++) out.push(base[(k*n + i) % base.length]); return [...new Set(out)]; }
+function escCtl(){ const es = S.perfil.esc || [];
+  return `<details class="escMat"${es.length ? "" : " open"}><summary>Escolher as matérias que vou estudar${es.length ? ` · ${es.length} escolhida${es.length > 1 ? "s" : ""}` : ""}</summary><div class="muted" style="font-size:13px">Toque nas matérias. As aulas novas de cada dia vêm só delas, ${mpd()} por dia, em rodízio. Sem nenhuma marcada, entram todas.</div><div class="escChips">${Object.keys(MAT).map(m => { const pend = T.filter(x => x[I_MAT] === m && !(S.t[x[I_ID]]||{}).f).length; return `<button class="chip${es.includes(m) ? " on" : ""}" data-escm="${esc(m)}" aria-pressed="${es.includes(m)}"${pend ? "" : " disabled"}>${esc(SHORT[m] || MAT[m])}${pend ? "" : " ✓"}</button>`; }).join("")}</div>${mpdCtl()}</details>`; }
 
 /* ---------- cabeçalho ---------- */
 function header(){ gameHeader(); }
@@ -1332,6 +1341,7 @@ function matsAulaNova(){
 }
 function mpd(){ const n = +((S.perfil || {}).mpd || 0); return n >= 1 && n <= 4 ? n : ((S.perfil && S.perfil.horas || 4) <= 2 ? 1 : 2); }
 function matsHoje(b){
+  if (matLivre()) return matsLivres();
   const gs = grupos().filter(g => blocoDe([0,g.m,0,0,g.ob]) === b && T.some(x => x[I_MAT]===g.m && x[I_BL]===g.ob && !(S.t[x[I_ID]]||{}).f));
   const mats = [...new Set(gs.map(g => g.m))];
   const porDia = mpd();
@@ -1704,7 +1714,7 @@ function feitasHoje(){ const t = today(); return T.filter(x => (S.t[x[I_ID]]||{}
 function podeTerminar(x){
   if (regraLivre() || (S.t[x[I_ID]]||{}).f) return "";
   if (feitasHoje() >= MAX_DIA) return `Você já concluiu ${MAX_DIA} aulas novas hoje. Agora é revisar e fazer questões; a próxima aula fica para amanhã.`;
-  const b = currentBlock(); if (b && blocoDe(x) !== b) return `Esta aula é do Bloco ${blocoDe(x)}. Termine o Bloco ${b} antes de avançar.`;
+  const b = currentBlock(); if (b && !matLivre() && blocoDe(x) !== b) return `Esta aula é do Bloco ${blocoDe(x)}. Termine o Bloco ${b} antes de avançar.`;
   return "";
 }
 function terminar(id){ const m = podeTerminar(byId(id)); if (m){ toast(m); return false; } const s = st(id); s.f = today(); s.d48 = s.d7 = s.d30 = false; save(); return true; }
@@ -2549,7 +2559,8 @@ function vHoje(){
     let mats = folga ? [] : (S.perfil ? matsHoje(b) : ROT[b][wd].filter(m => nextOf(m,b)));
     for (const m of Object.keys(MAT)) if (mats.length < mpd() && !mats.includes(m) && nextOf(m,b)) mats.push(m);
     if (folga) h = h.replace(`<h2>Aula nova · ${WD[wd]}</h2>`, `<h2>Aula nova · ${WD[wd]} <span class="pill">opcional</span></h2>`) + `<div class="empty" style="text-align:left"><b>Hoje não é dia de estudo no seu plano.</b> As aulas abaixo são <b>opcionais</b>: se estudar, adianta o plano; se descansar, nada fica atrasado. As revisões do dia continuam valendo.</div>`;
-    h += `<div class="muted">Bloco ${b} · ${mats.length > 2 ? "o tempo de conteúdo dividido entre " + mats.length + " matérias" : mats.length > 1 ? "metade do tempo de conteúdo para cada matéria" : "todo o tempo de conteúdo nesta matéria"}. Se a aula não acabar hoje, ela continua amanhã.${regraLivre() ? "" : ` Aulas novas hoje: ${fh} de ${MAX_DIA}.`}</div>`;
+    if (matLivre() && S.perfil){ h += escCtl(); mats = matsLivres(); }
+    h += `<div class="muted">${matLivre() ? "Matérias escolhidas por você" : "Bloco " + b} · ${mats.length > 2 ? "o tempo de conteúdo dividido entre " + mats.length + " matérias" : mats.length > 1 ? "metade do tempo de conteúdo para cada matéria" : "todo o tempo de conteúdo nesta matéria"}. Se a aula não acabar hoje, ela continua amanhã.${regraLivre() ? "" : ` Aulas novas hoje: ${fh} de ${MAX_DIA}.`}</div>`;
     for (const m of mats){
       const x = nextOf(m,b);
       h += `<div class="item"><div class="txt"><div class="code">${label(x)}</div><div class="tt">${esc(x[I_TIT])}</div>
@@ -3036,6 +3047,7 @@ function bind(){
   const ero = v.querySelector("#evRmOk"); if (ero) ero.onclick = () => { EVRM = false; EVJAM = ""; const n = (S.perfil.fora||[]).length; save(); render(); document.getElementById("main").scrollTop = 0; window.scrollTo(0, 0); toast(n ? `${n} aula${n > 1 ? "s" : ""} fora do seu plano` : "Todos os assuntos estão no seu plano"); };
   v.querySelectorAll("[data-evrm]").forEach(el => el.onchange = () => { const s = evS(el.dataset.evrm); if (el.checked) delete s.rm; else s.rm = 1; EVJAM = el.dataset.evrm.split("|")[1]; rmSync(); save(); evRe(); });
   v.querySelectorAll("[data-evrmm]").forEach(el => el.onclick = () => { const [mk, on] = el.dataset.evrmm.split("|"), cg = cargoAtual(), m = edEstrutura().find(y => y.k === mk); if (!m) return; for (const it of m.its){ const s = evS(cg + "|" + mk + "|" + it.n); if (on === "1") s.rm = 1; else delete s.rm; } EVJAM = mk; rmSync(); save(); evRe(); });
+  v.querySelectorAll("[data-escm]").forEach(el => el.onclick = () => { const m = el.dataset.escm, e = S.perfil.esc = (S.perfil.esc || []).filter(k => MAT[k]); const i = e.indexOf(m); if (i >= 0) e.splice(i, 1); else e.push(m); save(); const y = window.scrollY; render(); window.scrollTo(0, y); const d = document.querySelector(".escMat"); if (d) d.open = true; });
   v.querySelectorAll("[data-mpd]").forEach(el => el.onclick = () => { const n = +el.dataset.mpd; if (n) S.perfil.mpd = n; else delete S.perfil.mpd; save(); if (EVRM) evRe(); else render(); toast(n ? `${n} matéria${n > 1 ? "s" : ""} nova${n > 1 ? "s" : ""} por dia` : "Matérias por dia: automático pelas suas horas"); });
   const eja = v.querySelector("#evJa"); if (eja) eja.onclick = () => { EVJA = true; EVX = ""; evRe(); };
   const ejo = v.querySelector("#evJaOk"); if (ejo) ejo.onclick = () => { EVJA = false; EVJAM = ""; const n = T.filter(x => (S.t[x[I_ID]]||{}).ja).length; save(); render(); document.getElementById("main").scrollTop = 0; window.scrollTo(0, 0); toast(n ? `${n} aula${n > 1 ? "s" : ""} marcada${n > 1 ? "s" : ""} como já estudada${n > 1 ? "s" : ""}: saíram da sua fila` : "Itens marcados no edital"); };
@@ -3817,7 +3829,7 @@ if (!syncCfg()) paginaInicial();
 syncNow(false);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 89, PAGES = "https://planotatico.github.io/";
+const APP_V = 90, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
