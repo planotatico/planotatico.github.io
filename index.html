@@ -3239,7 +3239,8 @@ document.querySelectorAll("nav.tabs .sbX").forEach(a => a.onclick = ev => { ev.p
 document.querySelectorAll("nav.tabs button[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "aulas" && fVis === "edital" && window.innerWidth >= 1000) fVis = "aulas"; if (tab==="grupo" && GR){ GR = null; } document.getElementById("main").scrollTop = 0; render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} });
 let tt; function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 2200); }
 const h0 = (location.hash||"").slice(1); if (["hoje","aulas","horas","crono","rotina","grupo"].includes(h0)) tab = h0;
-render();
+try { aplicaConcurso(); } catch(e){ console.warn("concurso", e); } // matérias do concurso do aluno antes da primeira tela
+try { render(); } catch(e){ console.error("tela inicial", e); } // um erro na tela não pode parar o resto do app
 
 /* ---------- tela de acesso (login, cadastro, recuperação) ---------- */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -3966,7 +3967,7 @@ setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() 
 setTimeout(pushConfere, 9000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ if (!instVisto()) INST_SES = false; talvezInst(); } }); // app aberto desde ontem: vale o dia novo
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 92, PAGES = "https://planotatico.github.io/";
+const APP_V = 93, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine) return;
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
