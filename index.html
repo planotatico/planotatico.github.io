@@ -474,12 +474,12 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
   nav.tabs .sbX[aria-current="page"]{background:var(--gold);color:#0b0b0c}
   .sbProva{flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}.sbProva b{font:700 26px var(--display);color:var(--ink)}
   header.top .brand>.ptlogo,header.top .brand h1 small{display:none}
-  header.top .brand h1{padding-left:12px}
+  header.top .brand h1{padding-left:0}
   .pnl .pnCx h2{font-size:15px!important}
   nav.tabs button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 14px;border-radius:10px;font-size:15px}
   nav.tabs button[aria-selected="true"]{background:var(--gold);color:#0b0b0c}
   nav.tabs button:hover:not([aria-selected="true"]){background:color-mix(in srgb,var(--gold) 10%,transparent)}
-  header.top,.stripe,main{margin-left:210px}
+  header.top,.stripe,main{margin-left:232px}
   main{padding:24px 28px 40px}
   .wrap{max-width:980px}
 }
@@ -624,6 +624,49 @@ img{-webkit-user-drag:none}
 @media print{body>*{display:none!important}body::after{content:"Conteúdo protegido · Plano Tático. A impressão não está disponível.";display:block;padding:40px;font:16px Arial,sans-serif;color:#000}}
 .copyr{font-size:11px;line-height:1.45;color:var(--muted,#9a9384);text-align:center;margin:18px auto 8px;max-width:520px;opacity:.85}
 .avisoIA{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}
+/* ---------- acabamento: alvos de toque, botões iguais lado a lado, contraste e avisos ---------- */
+.btn{min-height:44px}.btn.small{min-height:40px}a.btn{display:inline-flex;align-items:center;justify-content:center}
+.chip,.lsMat,.lsChip,.qsFrB,.lnk,.masc .mbt .lk{min-height:40px}
+.sheet>*{flex-shrink:0}.sheet .row{flex-wrap:wrap}.sheet .row>.btn{white-space:normal;max-width:100%}
+input[type=tel],input[type=time]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:9px 10px}
+.sheet select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px}select{text-overflow:ellipsis}
+label.f input,label.f textarea,label.f select{color:var(--ink)}
+main input[type=checkbox],.sheet input[type=checkbox]{accent-color:var(--accent)}.switch input#dNd{accent-color:var(--bad)}
+main label:has(>input[type=checkbox]),.sheet label:has(>input[type=checkbox]){min-height:40px}
+.sheet label>input[type=checkbox],.rkOff input{width:20px;height:20px;flex:none}
+.revrow{padding:2px 0}.revCk{width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin-right:-9px;cursor:pointer}.sheet .revCk>input{width:22px;height:22px;margin:0}
+.week .wkCk{flex:none;width:40px;height:40px;margin:-9px -9px -9px -9px;display:flex;align-items:center;justify-content:center;cursor:pointer}.week .wkCk input{margin:0}
+.missao .mgo{min-height:40px}.lsLido{min-height:40px;margin:0}.subIt{padding:10px 0}.subHoje summary,.sheet summary{padding:10px 0}
+.evc:not(.mini){position:relative}.evR .evc::after{content:"";position:absolute;inset:-8px -1.5px}button.evTx{min-height:40px}.evR{padding:3px 0 9px}
+.mpdCtl .evc{width:40px;height:40px;border-radius:8px;font-size:15px}.mpdCtl .evc:not(.on){color:var(--ink)}
+.pnL.pnCab{display:none}@media (min-width:760px){.pnL.pnCab{display:grid}}
+.pnHoras{text-align:left;line-height:1.2}.hrow{grid-template-columns:94px 1fr 52px}.hrow .hd{white-space:nowrap}
+.seg{margin-bottom:0}details.mat>summary span.muted{white-space:nowrap}
+.p3d .pt,.p3d .pr,.cbox h3,.trBal b,.lvhead b,.sheet h3,.instTx,.toast{text-wrap:balance}
+.sheet .alert.on:not(.bad):not(.ok){background:var(--warn-soft);border:1px solid var(--line)}
+/* aviso rápido: com janela aberta sobe para a faixa livre acima dela e não cobre botão nenhum */
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;z-index:35;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#dlg.open~.toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
+#dlg.open~.toast,html.lsAberto #dlg~.toast{border:1px solid var(--ouro)}
+html.lsAberto #dlg~.toast{top:auto;bottom:calc(24px + env(safe-area-inset-bottom));z-index:61}
+.missao{padding:4px 0}#subEd{margin-top:6px}main .btn{max-width:100%}main .card .row>.btn.ghost:not(.small){white-space:normal}
+@media (max-width:640px){.topic{display:grid;grid-template-columns:1fr auto;gap:4px 10px}.topic .tt{grid-area:2/1/3/3}}
+@media (max-width:380px){.seg button{flex:1 1 auto;white-space:nowrap;font-size:15px}.pnHoras{padding:8px 12px;gap:6px}.pnIni{padding:0 14px}}.pnDot{flex:none}
+.evTab{padding:0 6px 6px}@media (min-width:760px){.evTab{padding:0 14px 6px}}.card .btn,.sheet .btn{text-wrap:balance}
+/* contraste */
+.ladder div.lock{opacity:1}.ladder div.lock .ins{opacity:.4}
+:root[data-theme="light"] .seg button[aria-selected="true"],:root[data-theme="light"] .lsMat.on,:root[data-theme="light"] .evc.on{color:#fff}
+:root[data-theme="light"] .pill:not(.late):not(.due):not(.done):not(.red),:root[data-theme="light"] .week.now .wk{color:#74580d}
+:root[data-theme="light"] .rank .pos.p1{color:#8a6a12}:root[data-theme="light"] .rank .pos.p2{color:#5f6b80}
+:root[data-theme="light"] .lsR{color:#b91c1c}:root[data-theme="dark"] .lsR,:root[data-theme="dark"] .lsBox.t-atencao .lsTag{color:#f87171}
+:root[data-theme="dark"] .lsTag,:root[data-theme="dark"] .lsEt{color:#8fb4ff}:root[data-theme="dark"] .lsBox.t-macete .lsTag{color:#4ade80}:root[data-theme="dark"] .lsBox.t-stf .lsTag,:root[data-theme="dark"] .lsBox.t-stj .lsTag{color:#c4a5fd}
+:root[data-theme="dark"] .evc.on.auto,:root[data-theme="dark"] .pnL.ok .pnCk,:root[data-theme="dark"] .missao.ok .ck,:root[data-theme="dark"] .edB.ok{color:#0a0a0a}
+@media (min-width:1000px){:root[data-theme="light"] nav.tabs button[aria-selected="true"],:root[data-theme="light"] nav.tabs .sbX[aria-current="page"]{color:#fff}}
+/* TEC Concursos */
+.tecCorpo{display:flex;flex-direction:column;gap:12px}.tecLin{border-top:1px solid var(--line);padding-top:10px}a.lnk{display:inline-block;text-decoration:none}.tecConv{align-self:flex-start;text-align:left}
+.tecMsg{font-size:13px;color:var(--muted)}.tecMsg.bad,.tecMsg .bad{color:var(--bad)}.tecMsg.bad:empty,.tecMsg:empty{display:none}.tecMsg.bad:not(:empty){margin-top:4px}.tecPula{display:flex;gap:8px;align-items:center;margin-top:6px;color:var(--ink)}
+.tecPassos{margin:8px 0 0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:6px}.tecBl{gap:8px}
+.tecTab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.tecTab th{font-size:12px;font-weight:600;color:var(--muted);text-align:right;padding:4px 2px;vertical-align:bottom}.tecTab td{text-align:right;padding:6px 2px;border-top:1px solid var(--line)}.tecTab th:first-child,.tecTab td:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -766,67 +809,134 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw); local
 S.t = S.t || {}; S.w = S.w || {}; S.tm = S.tm || {run:null, days:{}};
 if (S.perfil && S.perfil.cargo === "cfo-pmgo") S.perfil.cargo = "cfo";
 setTimeout(() => { aplicaConcurso(); aplicaMetas(); render(); }, 0);
-function keep(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
-function save(){ S.u = Date.now(); keep(); syncSoon(); }
+function keep(){ const tx = JSON.stringify(S); if (BASE_ALHEIA){ BASE_ALHEIA = false; if (BASE !== null) lsPoe(".base", BASE); lsPoe(".pend", PEND ? JSON.stringify(PEND) : ""); } // outra aba gravou a base dela: a base guardada tem de ser a deste progresso
+  try { localStorage.setItem(KEY, tx); } catch(e){ // memória do aparelho cheia: solta os baralhos baixados (o servidor manda de novo) e guarda o progresso
+  try { Object.keys(localStorage).filter(k => k.startsWith("pt.deck.") || k.startsWith("pt.qs.")).forEach(k => localStorage.removeItem(k)); localStorage.setItem(KEY, tx); } catch(x){} } }
+let BASE = null, PEND = null, BASE_ALHEIA = false;
+function save(){ S.u = Math.max(Date.now(), (S.u || 0) + 1); keep(); syncSoon(); }
 
 /* ---------- sincronização (Google Apps Script) ---------- */
 const SYNC_URL = "https://lxecnqpaaqjwsmcfgakd.supabase.co/functions/v1/plano";
 const SKEY = KEY + ".conta";
 try { if (/cfg=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch(e){}
-function syncCfg(){ let c = null; try { c = JSON.parse(localStorage.getItem(SKEY) || sessionStorage.getItem(SKEY) || "null"); } catch(e){} return (c && c.t) ? {url:SYNC_URL, t:c.t, u:c.u, nome:c.nome||c.u, email:c.email||""} : null; }
+let CONTA_MEM = null; // navegador que bloqueia o armazenamento: a conta vale só nesta visita
+function syncCfg(){ let c = null; try { c = JSON.parse(localStorage.getItem(SKEY) || sessionStorage.getItem(SKEY) || "null"); } catch(e){} c = c || CONTA_MEM; return (c && c.t) ? {url:SYNC_URL, t:c.t, u:c.u, nome:c.nome||c.u, email:c.email||""} : null; }
 function setConta(c, lembrar){
-  try { localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); if (c) (lembrar === false ? sessionStorage : localStorage).setItem(SKEY, JSON.stringify(c)); } catch(e){}
+  try { localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); if (c) (lembrar === false ? sessionStorage : localStorage).setItem(SKEY, JSON.stringify(c)); CONTA_MEM = null; } catch(e){ CONTA_MEM = c; }
   authGate();
 }
 function updConta(p){ const c = syncCfg(); if (!c) return; let lemb = true; try { lemb = !!localStorage.getItem(SKEY); } catch(e){} setConta(Object.assign({t:c.t, u:c.u, nome:c.nome, email:c.email}, p), lemb); }
-async function api(body){ const r = await fetch(SYNC_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body), redirect:"follow"}); return r.json(); }
+function comPrazo(url, o, ms){ const a = new AbortController(), t = setTimeout(() => a.abort(), ms); return fetch(url, Object.assign({signal: a.signal}, o)).then(r => r.json()).finally(() => clearTimeout(t)); } // servidor que não responde não trava o app
+async function api(body){ return comPrazo(SYNC_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(body), redirect:"follow"}, 60000); }
 async function sair(){ const c = syncCfg(); closeDlgQuiet(); contLimpa(); ACC = {dono:false, acessos:{}}; guardaV(); const pw = $("pay"); if (pw) pw.classList.remove("on"); setConta(null); authPane("login"); S.sy = 0; GR = null; keep(); render(); try { if (c) await api({acao:"sair", t:c.t}); } catch(e){} }
-let syncSt = {last:0, err:"", busy:false}, syncT = null, syncAgain = false;
+let syncSt = {last:0, err:"", busy:false}, syncT = null, syncP = null, syncDe = "", syncMais = false;
 function syncSoon(){ if (!syncCfg()) return; clearTimeout(syncT); syncT = setTimeout(() => syncNow(true), 1500); }
 function norm(o){ o = o || {}; o.t = o.t||{}; o.w = o.w||{}; o.tm = o.tm||{run:null,days:{}}; o.tm.days = o.tm.days||{}; return o; }
-function hasData(o){ return o && (Object.keys(o.t||{}).length || Object.keys((o.tm||{}).days||{}).length || Object.values(o.w||{}).some(Boolean)); }
+function hasData(o){ return o && (Object.keys(o.t||{}).length || Object.keys((o.tm||{}).days||{}).length || Object.values(o.w||{}).some(Boolean) || o.tecv); }
 function mergeFirst(local, remote){
   const m = norm(JSON.parse(JSON.stringify(remote)));
-  for (const id in local.t) if (!m.t[id] || !m.t[id].f) m.t[id] = local.t[id];
+  for (const id in local.t){ const a = local.t[id], b = m.t[id]; if (!b || !b.f) m.t[id] = a; else { if (a.f === b.f) for (const k of ["d48","d7","d30"]) if (a[k]) b[k] = a[k]; completa(b, a); } if (b && !b.f) completa(m.t[id], b); }
+  for (const k of ["sub","ls","qs"]) if (local[k]) m[k] = completa(m[k] || {}, local[k]);
+  if (local.tec) m.tec = objPuro(m.tec) ? completa(m.tec, local.tec) : m.tec === undefined ? local.tec : m.tec;
+  for (const k in local) if (!["t","w","tm","q","fc","ev","tecv","u","sy","vs","met","agd"].includes(k) && m[k] === undefined && local[k] !== undefined) m[k] = local[k];
   for (const d in local.tm.days) m.tm.days[d] = Math.max(m.tm.days[d]||0, local.tm.days[d]);
   for (const ch of ["by","byA"]) for (const d in (local.tm[ch]||{})){ m.tm[ch] = m.tm[ch] || {}; const md = (m.tm[ch][d] = m.tm[ch][d] || {}); for (const k in local.tm[ch][d]) md[k] = Math.max(md[k]||0, local.tm[ch][d][k]); }
   if (!m.tm.cur && local.tm.cur) m.tm.cur = local.tm.cur;
   for (const d in (local.q||{})){ m.q = m.q || {}; const ids = new Set((m.q[d]||[]).map(r => r.id)); m.q[d] = (m.q[d]||[]).concat(local.q[d].filter(r => !ids.has(r.id))); }
   for (const w in local.w) if (local.w[w]) m.w[w] = true;
-  if (local.fc){ m.fc = m.fc || {c:{}, l:{}}; m.fc.c = m.fc.c || {}; m.fc.l = m.fc.l || {}; for (const id in (local.fc.c||{})){ const a = local.fc.c[id], b = m.fc.c[id]; if (!b || (a.up||0) > (b.up||0)) m.fc.c[id] = a; } for (const d in (local.fc.l||{})) if (!m.fc.l[d]) m.fc.l[d] = local.fc.l[d];
+  if (local.fc){ m.fc = m.fc || {c:{}, l:{}}; m.fc.c = m.fc.c || {}; m.fc.l = m.fc.l || {}; for (const id in (local.fc.c||{})){ const a = local.fc.c[id], b = m.fc.c[id]; if (!b || (a.up||0) > (b.up||0)) m.fc.c[id] = a; } for (const d in (local.fc.l||{})) if (!m.fc.l[d] || (local.fc.l[d].n||0) > (m.fc.l[d].n||0)) m.fc.l[d] = local.fc.l[d];
     m.fc.p = m.fc.p || {}; for (const id in (local.fc.p||{})){ const a = local.fc.p[id], b = m.fc.p[id]; if (!b || (a.up||0) > (b.up||0)) m.fc.p[id] = a; } m.fc.dk = Object.assign({}, local.fc.dk || {}, m.fc.dk || {}); }
   if (local.ev){ m.ev = m.ev || {}; for (const k in local.ev){ const a = local.ev[k], b = m.ev[k]; if (!b || (a.up||0) > (b.up||0)) m.ev[k] = a; } }
   if (!m.tm.run && local.tm.run){ m.tm.run = local.tm.run; if (local.tm.cur) m.tm.cur = local.tm.cur; }
+  tecvMescla(m, local, true);
   return m;
 }
+/* dois aparelhos: guarda a última versão combinada com o servidor (base) e junta só o que mudou em cada lado */
+const objPuro = x => !!x && typeof x === "object" && !Array.isArray(x);
+function completa(d, o){ for (const k in o) if (d[k] === undefined) d[k] = o[k]; else if (objPuro(d[k]) && objPuro(o[k])) completa(d[k], o[k]); return d; }
+function igual(a, b){ if (a === b || (a == null && b == null)) return true; if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!igual(a[k], b[k])) return false; return true; }
+function poe(d, o){ for (const k of Object.keys(d)) if (!(k in o)) delete d[k]; for (const k in o) if (objPuro(d[k]) && objPuro(o[k])) poe(d[k], o[k]); else d[k] = o[k]; return d; } // troca os dados sem trocar os objetos: a janela aberta continua gravando no lugar certo
+function baseLe(){ if (BASE === null) BASE = lsLe(".base"); try { return BASE ? JSON.parse(BASE) : null; } catch(e){ return null; } }
+function basePoe(o){ BASE = o ? (typeof o === "string" ? o : JSON.stringify(o)) : ""; lsPoe(".base", ""); lsPoe(".base", BASE); }
+const SOMA = /^\/(tm\/(days|by|byA)|fc\/l|qs\/d)\/|^\/t\/[^/]+\/fc\/(n|ok)$/;
+function junta3(b, l, r, nv, p){ // b: base; l: este aparelho; r: servidor; nv: servidor mais novo (decide só o que os dois mudaram)
+  if (igual(l, b)) return r; if (igual(r, b) || igual(l, r)) return l;
+  if (typeof l === "number" && typeof r === "number" && SOMA.test(p)) return Math.max(0, r + l - (b || 0));
+  if (Array.isArray(l) && Array.isArray(r)){
+    if (SOMA.test(p)) return r.map((v, i) => junta3((b || [])[i], l[i], v, nv, p + "/" + i));
+    if (/^\/q\/[^/]+$/.test(p)){ const acha = (v, id) => (v || []).find(x => x.id === id); // registros do dia: junta um a um, pelo id
+      return [...new Set([...r, ...l].map(x => x.id))].map(id => junta3(acha(b, id), acha(l, id), acha(r, id), nv, p + "/" + id)).filter(Boolean); }
+    return nv ? r : l; }
+  if (objPuro(l) && objPuro(r)){
+    if (l.up && r.up) return l.up > r.up ? l : r;
+    if (p === "/perfil" && l.cargo !== r.cargo) return nv ? r : l;
+    const o = {}, bb = objPuro(b) ? b : {}; for (const k of new Set([...Object.keys(r), ...Object.keys(l)])){ const v = junta3(bb[k], l[k], r[k], nv, p + "/" + k); if (v !== undefined) o[k] = v; } return o; }
+  if (l == null || r == null) return typeof (l == null ? r : l) === "object" ? (l == null ? r : l) : nv ? r : l;
+  return nv ? r : l;
+}
+const semU = o => Object.assign({}, o, {met: null, agd: null, vs: null, u: 0, sy: 0}), clona = o => JSON.parse(JSON.stringify(o));
+/* S.vs: último envio de cada aparelho que já está dentro desta versão. Mostra se a versão do servidor contém a base e se um envio sem resposta chegou */
+const VS_MAX = 12, VS_ID = Math.random().toString(36).slice(2, 8);
+function vsJunta(a, b){ const o = Object.assign({}, a); for (const k in (b || {})) o[k] = Math.max(o[k] || 0, b[k]); return Object.fromEntries(Object.entries(o).sort((x, y) => y[1] - x[1]).slice(0, VS_MAX)); }
+function contem(r, b){ const v = r.vs || {}, vs = Object.values(v), min = vs.length >= VS_MAX ? Math.min(...vs) : 0; return Object.entries(b.vs || {}).every(([k, n]) => (v[k] || 0) >= n || (!v[k] && n < min)); }
+function pendPoe(o){ PEND = o; lsPoe(".pend", ""); if (o) lsPoe(".pend", JSON.stringify(o)); }
+window.addEventListener("storage", e => { if (e.key === KEY + ".base" || e.key === KEY + ".pend") BASE_ALHEIA = true; });
+function fecha3(m, r){ // m: resultado da junção; r: versão do servidor, que vira a base
+  const sobe = !igual(semU(m), semU(r)), tx = JSON.stringify(r); m.met = r.met; m.agd = r.agd; for (const k of ["met", "agd"]) if (m[k] == null) delete m[k];
+  m.vs = sobe ? vsJunta(vsJunta((baseLe() || {}).vs, S.vs), r.vs) : r.vs; if (!m.vs) delete m.vs;
+  m.u = sobe ? Math.max(Date.now(), (r.u||0) + 1, (S.u||0) + 1) : r.u; basePoe(tx); adopt(m);
+  if (sobe && T.length && Object.values(S.ev || {}).some(e => e && e.rm)){ try { rmSync(); keep(); } catch(e){} }
+  return sobe;
+}
+function recebe(r){ // versão nova do servidor; devolve true quando este aparelho tinha algo que falta enviar
+  const b = baseLe(); if (!b || !contem(r, b)) return une(r);
+  return fecha3(junta3(semU(b), semU(clona(S)), semU(r), (r.u||0) > (S.u||0), ""), r);
+}
+function une(r){ // sem base em comum: soma os dois lados, sem apagar nada, e guarda uma cópia do que estava aqui
+  if (hasData(S)) lsPoe(".antes-sync", JSON.stringify(S));
+  const l = norm(clona(S)), x = norm(clona(r)); return fecha3(!S.sy || (r.u||0) > (S.u||0) ? mergeFirst(l, x) : mergeFirst(x, l), r);
+}
 function adopt(r){
-  const cur = JSON.stringify(S); S = norm(r); S.sy = 1; keep(); try { const src = contSrc(cargoAtual()); if (CONTX[src]) contEscolhe(src); } catch(e){} aplicaConcurso(); aplicaMetas();
+  const cur = JSON.stringify(S), antes = JSON.parse(cur); poe(S, norm(r)); S.sy = 1; if (tecvMescla(S, antes)){ S.u = Math.max(Date.now(), (S.u||0) + 1); syncSoon(); } keep(); try { const src = contSrc(cargoAtual()); if (CONTX[src]) contEscolhe(src); } catch(e){} aplicaConcurso(); aplicaMetas();
   if (JSON.stringify(S) !== cur) { const dl = document.getElementById("dlg"); if (!dl || !dl.classList.contains("open")) render(); }
 }
-async function syncNow(pushOnly){
-  const c = syncCfg(); if (!c) return;
-  if (syncSt.busy){ syncAgain = true; return; }
+function syncNow(pushOnly){ // com um envio em curso, espera e só termina quando tudo tiver sido enviado
+  const c = syncCfg(); if (!c) return Promise.resolve();
+  if (syncP){ if (syncDe !== c.t) return syncP.then(() => syncNow(pushOnly)); if (pushOnly) syncMais = true; return syncP; }
+  syncDe = c.t; return syncP = syncRoda(c, pushOnly).finally(() => { syncP = null; });
+}
+async function syncRoda(c, pushOnly){
   if (!navigator.onLine){ syncSt.err = "sem internet"; paintSync(); return; }
   syncSt.busy = true; paintSync();
   try {
-    if (!pushOnly || !S.sy){
-      const g = await (await fetch(c.url + "?t=" + encodeURIComponent(c.t) + "&_=" + Date.now(), {redirect:"follow"})).json();
-      if (!g.ok) throw new Error(g.erro||"erro");
-      const r = g.s;
-      if (!S.sy){
-        try { if (hasData(S)) localStorage.setItem(KEY+".antes-sync", JSON.stringify(S)); } catch(e){}
-        if (r && hasData(r)) { const m = mergeFirst(norm(S), r); m.u = Date.now(); S = m; }
-        S.sy = 1; S.u = S.u || Date.now(); keep(); render();
-      } else if (r && (r.u||0) > (S.u||0)) { adopt(r); syncSt.last = Date.now(); syncSt.err = ""; return; }
-      else if (r && (r.u||0) === (S.u||0)) { syncSt.last = Date.now(); syncSt.err = ""; return; }
-    }
-    agendaAtualiza();
-    const p = await (await fetch(c.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({t:c.t, s:S}), redirect:"follow", keepalive: JSON.stringify(S).length < 60000})).json();
-    if (!p.ok) throw new Error(p.erro||"erro");
-    if (p.antigo && p.s) adopt(p.s);
+    let n = 0; do { syncMais = false; await syncVez(c, pushOnly || n > 0); } while (syncMais && ++n < 4);
     syncSt.last = Date.now(); syncSt.err = "";
-  } catch(e){ if (e && e.message === "sessao"){ setConta(null); syncSt.err = ""; authMsg("login","Sua sessão foi encerrada. Cada conta abre em até 3 aparelhos ao mesmo tempo: entrar em um 4º desconecta o mais antigo. Entre novamente.","bad"); } else syncSt.err = "falhou, tento de novo"; }
-  finally { syncSt.busy = false; paintSync(); if (syncAgain){ syncAgain = false; syncSoon(); } }
+  } catch(e){ if (e && e.message === "sessao"){ if ((syncCfg()||{}).t === c.t){ setConta(null); syncSt.err = ""; authMsg("login","Sua sessão foi encerrada. Cada conta abre em até 3 aparelhos ao mesmo tempo: entrar em um 4º desconecta o mais antigo. Entre novamente.","bad"); } } else syncSt.err = "falhou; o app tenta de novo sozinho"; }
+  finally { syncSt.busy = false; paintSync(); if (syncMais){ syncMais = false; syncSoon(); } }
+}
+async function syncVez(c, pushOnly){ // lê o servidor, junta o que mudou lá e só então envia: nunca grava por cima de outro aparelho
+  const meu = () => (syncCfg() || {}).t === c.t;
+  const g = await comPrazo(c.url + "?t=" + encodeURIComponent(c.t) + "&_=" + Date.now(), {redirect:"follow"}, 30000);
+  if (!g.ok) throw new Error(g.erro||"erro"); if (!meu()) return;
+  const r = g.s, ru = (r && r.u) || 0; let b = baseLe();
+  if (r){
+    const pd = PEND || (() => { try { return JSON.parse(lsLe(".pend") || "null"); } catch(e){ return null; } })();
+    if (pd && ((r.vs || {})[pd.d] || 0) >= pd.n){ basePoe(pd.tx); pendPoe(null); b = baseLe(); } // o envio sem resposta tinha chegado
+    if (!b){ if (!S.sy || ru !== (S.u||0)) recebe(r); else basePoe(r); }
+    else if (ru > (b.u||0)) recebe(r);
+  } else basePoe("");
+  if (!S.sy){ S.sy = 1; S.u = S.u || Date.now(); keep(); render(); }
+  for (let k = 0; k < 4; k++){
+    b = baseLe();
+    if (b && ru >= (b.u||0) && (S.u||0) === (b.u||0)){ if (!pushOnly || igual(semU(S), semU(b))) return; S.u++; }
+    agendaAtualiza(); const n = Math.max(Date.now(), ((S.vs || {})[VS_ID] || 0) + 1); S.vs = vsJunta(S.vs, {[VS_ID]: n}); keep();
+    const env = JSON.stringify(S); pendPoe({d: VS_ID, n, tx: env});
+    const p = await comPrazo(c.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: `{"t":${JSON.stringify(c.t)},"s":${env}}`, redirect:"follow", keepalive: env.length < 60000}, 30000);
+    if (!p.ok) throw new Error(p.erro||"erro"); if (!meu()) return;
+    pendPoe(null); if (!(p.antigo && p.s)){ basePoe(env); return; }
+    recebe(p.s);
+  }
+  throw new Error("antigo");
 }
 function syncTxt(){
   if (!syncCfg()) return "Desligada: entre na sua conta";
@@ -837,7 +947,7 @@ function syncTxt(){
 }
 function paintSync(){ const e = document.getElementById("syncSt"); if (e) e.textContent = syncTxt(); }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(false); else if (syncT){ clearTimeout(syncT); syncNow(true); } });
-window.addEventListener("online", () => syncNow(false));
+window.addEventListener("online", () => { if (S.perfil && syncCfg() && !(CONC[cargoAtual()].T || []).length) render(); syncNow(false); });
 setInterval(() => { if (document.visibilityState === "visible") syncNow(false); }, 60000);
 function st(id){ return S.t[id] || (S.t[id] = {}); }
 const byId = id => T.find(x => x[I_ID]===id);
@@ -1040,7 +1150,7 @@ function jogo(t, days, extra){
   const L = nivelDe(xp);
   return {xp, L, pat: patente(L), aulas, revs, ciclos, p90, horas: seg/3600, metas, semanas20, streak, melhor: Math.max(melhor, streak), porMat, porBl};
 }
-function meuJogo(){ const run = S.tm.run ? Math.max(0,(Date.now()-S.tm.run)/1000) : 0; return jogo(S.t, S.tm.days, run); }
+function meuJogo(){ const run = tmRun(today()); return jogo(S.t, S.tm.days, run); }
 
 // conquistas: [id, nome, descrição, ícone, valor atual, meta]
 function conquistas(g){
@@ -1065,9 +1175,9 @@ function conquistas(g){
     ["h20","Dedicação","20 horas líquidas","relogio",g.horas,20],
     ["h100","Centurião","100 horas líquidas","relogio",g.horas,100],
     ["h300","Incansável","300 horas líquidas","relogio",g.horas,300],
-    ["m1","Missão cumprida","Bata a meta de 4h em um dia","medalha",g.metas,1],
-    ["m20","Disciplina militar","Bata a meta de 4h em 20 dias","medalha",g.metas,20],
-    ["s1","Semana de ferro","Feche 20h líquidas em uma semana","medalha",g.semanas20,1],
+    ["m1","Missão cumprida","Bata a meta de " + META_DIA/3600 + "h em um dia","medalha",g.metas,1],
+    ["m20","Disciplina militar","Bata a meta de " + META_DIA/3600 + "h em 20 dias","medalha",g.metas,20],
+    ["s1","Semana de ferro","Feche " + META_SEM/3600 + "h líquidas em uma semana","medalha",g.semanas20,1],
     ["q3","Aquecendo","3 dias seguidos de estudo","fogo",g.melhor,3],
     ["q7","Uma semana firme","7 dias seguidos","fogo",g.melhor,7],
     ["q15","Constância","15 dias seguidos","fogo",g.melhor,15],
@@ -1075,7 +1185,7 @@ function conquistas(g){
     ["e10","Em dia","10 aulas estudadas e nenhuma revisão atrasada","escudo",(g.aulas >= 10 && !late) ? 1 : 0,1],
   ];
   for (const m in MAT){ const pm = g.porMat[m]; if (pm) A.push(["mt_"+m,"Domínio: "+MAT[m].replace(/ \(.*\)/,""),"Conclua todas as aulas da matéria","louro",pm[0],pm[1]]); }
-  return A.map(a => ({id:a[0], nome:a[1], desc:a[2], ic:a[3], v:Math.min(a[4],a[5]), meta:a[5], ok:a[4] >= a[5]}));
+  return A.map(a => ({id:a[0], nome:a[1], desc:a[2], ic:a[3], v:Math.min(a[4],a[5]), meta:a[5], ok:a[5] > 0 && a[4] >= a[5]}));
 }
 const ICO = {
   livro:'<path d="M14 16h12a6 6 0 0 1 6 6v20a5 5 0 0 0-5-5H14Z" fill="#f2c300"/><path d="M50 16H38a6 6 0 0 0-6 6v20a5 5 0 0 1 5-5h13Z" fill="#c9a227"/>',
@@ -1118,6 +1228,7 @@ function xpFloat(n){ const e = document.createElement("div"); e.className = "xpf
 const filaC = []; let cAberta = false;
 function celebra(c){ filaC.push(c); if (!cAberta) proxC(); }
 function proxC(){
+  if (filaC.length && (QZ || TOUR_I >= 0 || ($("dlg").classList.contains("open") && $("instMasc")))){ cAberta = true; setTimeout(proxC, 600); return; } // espera o diagnóstico, o tutorial ou o instrutor fechar
   const c = filaC.shift(); if (!c){ cAberta = false; return; } cAberta = true;
   if (c.tipo === "nivel"){ promo3D(c.g); return; }
   let ic, sm, tt, pp;
@@ -1167,7 +1278,7 @@ function promo3D(g, preview){
 }
 function heat(days){
   const t = today(), ws = weekStart(t); let h = `<div class="heatlbl">${["S","T","Q","Q","S","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="heat">`;
-  for (let i=-35;i<7;i++){ const d = add(ws,i); const v = (days[d]||0) + (S.tm.run && d===t ? (Date.now()-S.tm.run)/1000 : 0); const l = d > t ? "" : v >= META_DIA ? "l4" : v >= 3*3600 ? "l3" : v >= 7200 ? "l2" : v >= 1800 ? "l1" : ""; h += `<i class="${l}${d===t?" hj":""}" title="${br(d)}: ${hm(v)}"></i>`; }
+  for (let i=-35;i<7;i++){ const d = add(ws,i); const v = (days[d]||0) + tmRun(d); const l = d > t ? "" : v >= META_DIA ? "l4" : v >= 3*3600 ? "l3" : v >= 7200 ? "l2" : v >= 1800 ? "l1" : ""; h += `<i class="${l}${d===t?" hj":""}" title="${br(d)}: ${hm(v)}"></i>`; }
   return h + `</div>`;
 }
 function abrirConquistas(){
@@ -1181,9 +1292,9 @@ function abrirConquistas(){
     <div class="muted">Dias com 30 min ou mais de estudo líquido. Sábado e domingo não quebram a sequência. Recorde: ${g.melhor}.</div>
     ${heat(S.tm.days)}
     <h2 style="margin:6px 0 0">Como ganhar XP</h2>
-    <div class="kv"><b>Aula concluída</b><span>+${XP_AULA} XP</span><b>Revisões</b><span>48h +${XP_REV.d48} · 7 dias +${XP_REV.d7} · 30 dias +${XP_REV.d30}</span><b>Estudo líquido</b><span>+${XP_HORA} XP por hora</span><b>Meta de 4h</b><span>+${XP_META} XP bônus no dia</span><b>90% de acertos</b><span>+${XP_90} XP por aula</span></div>
+    <div class="kv"><b>Aula concluída</b><span>+${XP_AULA} XP</span><b>Revisões</b><span>48h +${XP_REV.d48} · 7 dias +${XP_REV.d7} · 30 dias +${XP_REV.d30}</span><b>Estudo líquido</b><span>+${XP_HORA} XP por hora</span><b>Meta de ${META_DIA/3600}h</b><span>+${XP_META} XP bônus no dia</span><b>90% de acertos</b><span>+${XP_90} XP por aula</span></div>
     <h2 style="margin:6px 0 0">Conquistas ${ok}/${A.length}</h2>
-    <div class="badges">${A.map(a => `<div class="badge${a.ok?"":" lock"}${a.ok && novo(a.id)?" novo":""}" title="${esc(a.desc)}">${badgeSvg(a.ic)}<b>${esc(a.nome)}</b><span class="muted">${esc(a.desc)}</span>${a.ok ? "" : `<span class="bp"><i style="width:${(a.v/a.meta*100).toFixed(0)}%"></i></span><span class="muted">${a.meta >= 10 && a.ic==="relogio" ? Math.floor(a.v)+"/"+a.meta+"h" : Math.floor(a.v)+"/"+a.meta}</span>`}</div>`).join("")}</div>
+    <div class="badges">${A.map(a => `<div class="badge${a.ok?"":" lock"}${a.ok && novo(a.id)?" novo":""}" title="${esc(a.desc)}">${badgeSvg(a.ic)}<b>${esc(a.nome)}</b><span class="muted">${esc(a.desc)}</span>${a.ok ? "" : `<span class="bp"><i style="width:${(a.meta ? a.v/a.meta*100 : 0).toFixed(0)}%"></i></span><span class="muted">${a.meta >= 10 && a.ic==="relogio" ? Math.floor(a.v)+"/"+a.meta+"h" : Math.floor(a.v)+"/"+a.meta}</span>`}</div>`).join("")}</div>
     <div class="row"><button class="btn small ghost" id="cFechar">Fechar</button></div>`;
   $("dlg").classList.add("open"); sh.scrollTop = 0;
   $("cFechar").onclick = closeDlg;
@@ -1376,8 +1487,8 @@ function provaCard(){
   if (dias < 0) return "";
   const faltam = T.filter(x => !(S.t[x[I_ID]]||{}).f).length, du = Math.max(1, diasUteisAte(pf.prova));
   const ritmo = faltam / du;
-  return `<section class="card"><h2>Faltam ${dias} dia${dias===1?"":"s"} para a prova</h2>
-    <div class="kv"><b>Prova</b><span>${br(pf.prova)}/${pf.prova.slice(0,4)}${pf.semEdital ? " (previsão)" : ""}</span><b>Aulas a estudar</b><span>${faltam} de ${T.length}</span><b>Ritmo</b><span>${ritmo <= 2 ? `${ritmo.toFixed(1).replace(".",",")} aula por dia de estudo: dá para fechar o edital com folga para revisar` : `${ritmo.toFixed(1).replace(".",",")} aulas por dia de estudo: aperte o ritmo ou aumente as horas no diagnóstico`}</span><b>Seu nível</b><span>${NIVEIS[pf.nivel].nome} · ${pf.horas}h por dia, ${pf.dias.length} dias por semana</span></div></section>`;
+  return `<section class="card"><h2>${dias === 0 ? "A prova é hoje" : dias === 1 ? "Falta 1 dia para a prova" : `Faltam ${dias} dias para a prova`}</h2>
+    <div class="kv"><b>Prova</b><span>${br(pf.prova)}/${pf.prova.slice(0,4)}${pf.semEdital ? " (previsão)" : ""}</span><b>Aulas a estudar</b><span>${faltam} de ${T.length}</span><b>Ritmo</b><span>${!faltam ? "edital fechado: só revisões, cadernos e simulados" : dias <= 1 ? "só revisões leves, caderno de erros e descanso" : ritmo < .05 ? "menos de 0,1 aula por dia de estudo: dá para fechar o edital com folga para revisar" : ritmo <= 2 ? `${ritmo.toFixed(1).replace(".",",")} aula${ritmo >= 1.95 ? "s" : ""} por dia de estudo: dá para fechar o edital com folga para revisar` : `${ritmo.toFixed(1).replace(".",",")} aulas por dia de estudo: aperte o ritmo ou aumente as horas no diagnóstico`}</span><b>Seu nível</b><span>${NIVEIS[pf.nivel].nome} · ${pf.horas}h por dia, ${pf.dias.length} dia${pf.dias.length === 1 ? "" : "s"} por semana</span></div></section>`;
 }
 
 /* ---------- questionário de diagnóstico ---------- */
@@ -1417,12 +1528,12 @@ function qzRender(){
     corpo = `<small class="qk">Passo 2 · Conheça seu edital</small><h3>${esc(CONC[d.cargo].edital)}</h3>
       <p class="lead">${esc(CONC[d.cargo].info)}</p>
       <div class="fld"><label>Já tem data de prova?</label>${chips("semEdital", [["false","Sim, tenho a data"],["true","Ainda não (vou usar uma previsão)"]], String(d.semEdital))}</div>
-      <div class="fld"><label for="qProva">${d.semEdital ? "Data prevista da prova" : "Data da prova"}</label><div class="box"><input type="date" id="qProva" value="${esc(d.prova)}" min="${today()}" style="padding:0 12px"></div></div>
+      <div class="fld"><label for="qProva">${d.semEdital ? "Data prevista da prova" : "Data da prova"}</label><div class="box"><input type="date" id="qProva" value="${esc(d.prova)}" min="${add(today(), 1)}" style="padding:0 12px"></div>${d.prova && d.prova <= today() ? `<div class="alert on bad">Esta data já passou. Escolha a data da próxima prova.</div>` : ""}</div>
       <div class="fld"><label>Onde você vai estudar as aulas?</label>${chips("plat", Object.keys(PLATS).map(k => [k, PLATS[k]]), d.plat)}</div>
       ${d.plat && d.plat !== "outro" && CURSOS[d.cargo] ? `<div class="alert on ok">Curso indicado: <b>${esc(CURSOS[d.cargo][d.plat][0])}</b>. O link fica no Plano e em cada aula.</div>` : ""}
       <div class="fld"><label>Você já leu o edital inteiro e verticalizou os tópicos?</label>${chips("leu", [["sim","Sim"],["nao","Ainda não"]], d.leu)}</div>
       ${d.leu === "nao" ? `<div class="alert on ok">Sem problema: a aba Aulas já traz o edital verticalizado e enumerado. Leia os detalhes da prova (tempo, número e peso das questões, discursiva) assim que puder.</div>` : ""}`;
-    ok = !!d.prova && !!d.leu && !!d.plat;
+    ok = !!d.prova && d.prova > today() && !!d.leu && !!d.plat;
   } else if (st === 2){
     corpo = `<small class="qk">Passo 3 · Rotina</small><h3>Quanto tempo você tem?</h3>
       <p class="lead">Conte só o tempo líquido: pausas e interrupções ficam de fora.</p>
@@ -1445,12 +1556,12 @@ function qzRender(){
     ok = Object.keys(MAT).every(m => d.dom[m] !== undefined);
   } else {
     const nivel = qzNivel(d.q), pf = Object.assign({}, d, {nivel}), bl = montaBlocos(pf), R = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
-    const porB = {}; grupos().forEach(g => { const b = bl[g.k]; (porB[b] = porB[b] || []).push(g); });
+    const porB = {}; grupos().forEach(g => { const b = bl[g.k] || g.ob; (porB[b] = porB[b] || []).push(g); });
     const vermelhas = Object.keys(MAT).filter(m => (d.dom[m] ?? 1) <= 1).length;
     corpo = `<small class="qk">Diagnóstico pronto</small><h3>Nível ${NIVEIS[nivel].nome}</h3>
       <p class="lead">${NIVEIS[nivel].txt}</p>
-      <div class="qres"><b>${vermelhas}</b> de ${Object.keys(MAT).length} matérias em vermelho · <b>${d.horas}h</b> por dia · <b>${d.dias.length}</b> dias por semana</div>
-      ${Object.keys(porB).sort((a,b) => R.indexOf(a)-R.indexOf(b)).map(b => `<div class="qbl"><b>Bloco ${b}${b==="I"?" · comece por aqui":""}</b><span>${porB[b].map(g => esc(gNome(g)) + ((d.dom[g.m] ?? 1) <= 1 ? ' <i class="dot r"></i>' : ' <i class="dot g"></i>')).join(" · ")}</span></div>`).join("")}
+      <div class="qres"><b>${vermelhas}</b> de ${Object.keys(MAT).length} matérias em vermelho · <b>${d.horas}h</b> por dia · <b>${d.dias.length}</b> dia${d.dias.length === 1 ? "" : "s"} por semana</div>
+      ${Object.keys(porB).sort((a,b) => R.indexOf(a)-R.indexOf(b)).map(b => `<div class="qbl"><b>Bloco ${b}${b==="I"?" · comece por aqui":""}</b><span>${[...new Set(porB[b].map(g => esc(gNome(g)) + ((d.dom[g.m] ?? 1) <= 1 ? ' <i class="dot r"></i>' : ' <i class="dot g"></i>')))].join(" · ")}</span></div>`).join("")}
       <div class="muted" style="font-size:13px">Ordem pelos pesos do edital e pelo seu domínio: as matérias mais importantes e mais fracas vêm primeiro. Só passe ao próximo bloco quando esgotar os tópicos do atual.</div>`;
   }
   const last = st === QZ_PASSOS - 1;
@@ -1486,7 +1597,8 @@ function qzRender(){
     contEscolhe(contSrc(d.cargo), d.plat); aplicaConcurso(d.cargo);
     const nivel = qzNivel(d.q), pf = {cargo:d.cargo, motivo:d.motivo.trim(), ident:d.ident, prova:d.prova, semEdital:d.semEdital, leu:d.leu, plat:d.plat, horas:d.horas, dias:d.dias.sort(), q:d.q, dom:d.dom, nivel, feito:today()};
     if (S.perfil && S.perfil.alt) pf.alt = S.perfil.alt; // curso de outro professor escolhido pelo administrador continua valendo
-    pf.bl = montaBlocos(pf); S.perfil = pf; delete S.car; QZ = null; limpaCursoLink(); aplicaConcurso(); aplicaMetas(); save();
+    if (S.perfil) for (const k of ["mpd", "livre", "esc"]) if (S.perfil[k] !== undefined) pf[k] = S.perfil[k]; // ritmo e matérias escolhidas continuam valendo
+    pf.bl = montaBlocos(pf); S.perfil = pf; if (Object.values(S.ev || {}).some(e => e && e.rm)) rmSync(); delete S.car; QZ = null; limpaCursoLink(); aplicaConcurso(); aplicaMetas(); save();
     $("quiz").classList.remove("on"); QZ = null; tab = "crono"; PLANO_NOVO = true; G = null; render(); try { document.getElementById("main").scrollTop = 0; } catch(e){}
     toast("Plano montado: nível " + NIVEIS[nivel].nome + "."); paywall();
   };
@@ -1494,7 +1606,8 @@ function qzRender(){
 /* ---------- cronômetro de horas líquidas ---------- */
 let META_DIA = 4*3600, META_SEM = 20*3600;
 function aplicaMetas(){ const pf = S.perfil; META_DIA = (pf && pf.horas ? pf.horas : 4)*3600; META_SEM = META_DIA * (pf && pf.dias ? pf.dias.length : 5); }
-function tmDay(d){ let v = S.tm.days[d] || 0; if (S.tm.run && d===today()) v += Math.max(0,(Date.now()-S.tm.run)/1000); return v; }
+function tmRun(d, fim){ if (!S.tm.run) return 0; return Math.max(0, (Math.min(fim || Date.now(), parse(add(d, 1)).getTime()) - Math.max(S.tm.run, parse(d).getTime())) / 1000); } // parte do cronômetro ligado que cai no dia d
+function tmDay(d){ return (S.tm.days[d] || 0) + tmRun(d); }
 /* tempo por matéria (S.tm.by) e por conteúdo/aula (S.tm.byA), além do total do dia (S.tm.days) */
 const ATIV = {_q:"Questões (TEC Concursos)", _sim:"Simulado", _rev:"Revisões", _out:"Outras atividades"};
 function tmCredita(d, sec, cur){
@@ -1503,7 +1616,22 @@ function tmCredita(d, sec, cur){
   if (cur.a){ const ba = (S.tm.byA = S.tm.byA || {}), da = (ba[d] = ba[d] || {}); da[cur.a] = Math.max(0, (da[cur.a]||0) + sec); }
 }
 function tmStart(){ if (!S.tm.run){ S.tm.run = Date.now(); save(); } }
-function tmStop(){ if (S.tm.run){ const d = today(), sec = Math.max(0,(Date.now()-S.tm.run)/1000); S.tm.days[d] = (S.tm.days[d]||0) + sec; tmCredita(d, sec); S.tm.run = null; save(); } }
+function tmStop(fim){ if (S.tm.run){ for (let d = iso(new Date(S.tm.run)); d <= today(); d = add(d, 1)){ const sec = tmRun(d, fim); if (!sec) continue; S.tm.days[d] = (S.tm.days[d]||0) + sec; tmCredita(d, sec); } S.tm.run = null; save(); } } // virou o dia: cada dia fica com o seu tempo
+/* cronômetro esquecido ligado: pergunta quanto foi estudo de verdade antes de gravar */
+const TM_LIM = 10 * 3600e3; let TM_PERG = 0;
+function tmPassou(){ return !!S.tm.run && Date.now() - S.tm.run > TM_LIM; }
+function tmPergunta(){
+  const sh = $("sheet"), tot = (Date.now() - S.tm.run) / 1000; TM_PERG = S.tm.run;
+  sh.innerHTML = `<h2 style="margin:0">O cronômetro ficou ligado</h2><div class="muted">Ele está contando há ${hm(tot)}. Quanto disso foi estudo de verdade?</div>
+    <label class="f" for="tpH">Horas estudadas<input type="number" id="tpH" min="0" step="0.5" inputmode="decimal" value="${Math.min(META_DIA / 3600, Math.floor(tot / 3600))}"></label>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="tpOk">Registrar e pausar</button><button class="btn ghost" id="tpTudo">Contar tudo</button></div>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0;
+  const grava = h => { const v = Math.min(tot, h * 3600); if (S.tm.run) tmStop(S.tm.run + v * 1000); closeDlg(); toast("Registrado: " + hm(v)); };
+  $("tpOk").onclick = () => { const h = parseFloat(String($("tpH").value).replace(",", ".")); if (!(h >= 0)){ toast("Informe as horas"); return; } grava(h); };
+  $("tpTudo").onclick = () => grava(tot / 3600);
+}
+function tmTrava(){ if (!tmPassou()) return false; render(); tmPergunta(); return true; } // antes de qualquer ação que gravaria as horas esquecidas
+function tmLembra(){ if (tmPassou() && TM_PERG !== S.tm.run && syncCfg() && document.visibilityState === "visible" && !telaOcupada()) tmPergunta(); }
 function tmAdd(d, sec, cur){ const antes = S.tm.days[d]||0; S.tm.days[d] = Math.max(0, antes + sec); tmCredita(d, S.tm.days[d] - antes, cur); save(); }
 function tmTroca(m, a){ const ia = !!S.tm.run; if (ia) tmStop(); const qm = (S.tm.cur||{}).qm; S.tm.cur = {m: m || "", a: a || "", qm: qm || ""}; if (a && (S.t[a]||{}).f) S.tm.cur.fx = today(); if (ia) tmStart(); save(); } // fx: dia em que uma aula já concluída foi escolhida de propósito (revisão); nesse dia o cronômetro não troca sozinho
 let TM_VOLTA = null; function tmVolta(){ const f = TM_VOLTA; TM_VOLTA = null; if (f) f(); } // fixação: devolve o cronômetro ao que estava, mesmo se a janela for fechada por fora
@@ -1572,21 +1700,21 @@ function cardFlash(){
       <div class="pz-sub"><span>Cartões dominados (intervalo de 21 dias ou mais)</span><span>${dm} de ${vm.length}</span></div>`; }).join("");
   return `<section class="card"><h2>Flashcards resolvidos</h2>
     <div class="muted" style="font-size:13px">${HP.per === "total" ? "Todo o período" : br(de) + (de !== ate ? " a " + br(ate) : "")} · mesmo período do gráfico</div>
-    <div class="qtiles"><div><b>${F.n}</b><span>respostas</span></div><div><b class="qok">${F.ok}</b><span>acertos · ${F.n ? Math.round(100*F.ok/F.n) : 0}%</span></div><div><b>${dom.length}</b><span>dominados de ${vistos.length}</span></div></div>
+    <div class="qtiles"><div><b>${F.n}</b><span>resposta${F.n === 1 ? "" : "s"}</span></div><div><b class="qok">${F.ok}</b><span>acerto${F.ok === 1 ? "" : "s"} · ${F.n ? Math.round(100*F.ok/F.n) : 0}%</span></div><div><b>${dom.length}</b><span>${dom.length === 1 ? "dominado" : "dominados"} de ${vistos.length}</span></div></div>
     ${linhas || `<div class="empty">Nenhum flashcard resolvido neste período. Ao terminar uma aula, o app oferece uma rodada de fixação do assunto.</div>`}</section>`;
 }
 function cardQuestoes(){
-  const [de, ate] = periodoHP(), Q = somaQuestoes(de, ate), tot = Q.ac + Q.er, pct = n => tot ? (n/tot*100).toFixed(1).replace(".",",") + "%" : "-";
+  const [de, ate] = periodoHP(), Q = somaQuestoes(de, ate), tot = Q.ac + Q.er, pct = n => tot ? (n/tot*100).toFixed(1).replace(".",",") + "%" : "–";
   const nm = k => k === "_varias" ? "Várias matérias" : nomeAtiv(k);
   const linhas = Object.keys(Q.por).sort((a,b) => (Q.por[b].ac+Q.por[b].er) - (Q.por[a].ac+Q.por[a].er)).map(k => { const o = Q.por[k], t = o.ac + o.er, p = t ? o.ac/t*100 : 0;
-    return `<div class="qrow"><span class="pz-n">${esc(nm(k))}</span><span class="pz-v"><b class="qok">${o.ac}</b> certas · <b class="qerr">${o.er}</b> erradas · <b>${p.toFixed(0)}%</b></span>
+    return `<div class="qrow"><span class="pz-n">${esc(nm(k))}</span><span class="pz-v"><b class="qok">${o.ac}</b> certa${o.ac === 1 ? "" : "s"} · <b class="qerr">${o.er}</b> errada${o.er === 1 ? "" : "s"} · <b>${p.toFixed(0)}%</b></span>
       <span class="qbar" role="img" aria-label="${p.toFixed(0)}% de acerto"><i class="ok" style="width:${p.toFixed(1)}%"></i><i class="er" style="width:${(100-p).toFixed(1)}%"></i></span></div>` +
       Object.keys(o.as).map(ka => { const z = o.as[ka], tz = z.ac + z.er; return `<div class="pz-sub"><span>${esc(ka === "_v" ? "Vários assuntos" : nomeAssunto(ka, false))}</span><span><b class="qok">${z.ac}</b> / <b class="qerr">${z.er}</b> · ${tz ? Math.round(z.ac/tz*100) : 0}%</span></div>`; }).join(""); }).join("");
   return `<section class="card" id="secQ"><h2>Questões resolvidas</h2>
     <div class="muted" style="font-size:13px">${HP.per === "total" ? "Todo o período" : br(de) + (de !== ate ? " a " + br(ate) : "")} · mesmo período do gráfico acima</div>
-    <div class="qtiles"><div><b>${tot}</b><span>questões</span></div><div><b class="qok">${Q.ac}</b><span>acertos · ${pct(Q.ac)}</span></div><div><b class="qerr">${Q.er}</b><span>erros · ${pct(Q.er)}</span></div></div>
+    <div class="qtiles"><div><b>${tot}</b><span>${tot === 1 ? "questão" : "questões"}</span></div><div><b class="qok">${Q.ac}</b><span>acerto${Q.ac === 1 ? "" : "s"} · ${pct(Q.ac)}</span></div><div><b class="qerr">${Q.er}</b><span>erro${Q.er === 1 ? "" : "s"} · ${pct(Q.er)}</span></div></div>
     ${linhas || `<div class="empty">Nenhuma questão registrada neste período.</div>`}
-    <h3 style="margin:6px 0 0;font-size:15px">Registrar resultado</h3>${formQuestoes("qx", QXM || (S.tm.cur||{}).qm || matsAulaNova()[0] || Object.keys(MAT)[0], QXA)}</section>`;
+    <h3 style="margin:6px 0 0;font-size:15px">Registrar resultado</h3>${formQuestoes("qx", QXM || (S.tm.cur||{}).qm || matsAulaNova()[0] || Object.keys(MAT)[0], QXA)}${tecConvite()}</section>`;
 }
 
 /* ---------- gráfico "Todas as atividades" (aba Horas) ---------- */
@@ -1601,7 +1729,7 @@ function periodoHP(){
   return ["0000-01-01", "9999-12-31"];
 }
 function somaAtiv(de, ate){
-  const out = {}, t = today(), runSec = S.tm.run ? Math.max(0,(Date.now()-S.tm.run)/1000) : 0, cur = S.tm.cur || {};
+  const out = {}, t = today(), runSec = tmRun(t), cur = S.tm.cur || {};
   if (HP.modo === "mat"){
     for (const d in S.tm.days){ if (d < de || d > ate) continue;
       const bd = (S.tm.by||{})[d] || {}; let soma = 0;
@@ -1634,7 +1762,7 @@ function grafAtiv(){
   if (outros) fatias.push({k:"_outros", v:outros, nome:"Outros", cor:"var(--s-outros)"});
   if (raw._sem) fatias.push({k:"_sem", v:raw._sem, nome:"Sem matéria definida", cor:"var(--s-sem)"});
   const total = fatias.reduce((a,f) => a + f.v, 0);
-  const pers = [["dia","Dia"],["semana","Semana"],["mes","Mês"],["ano","Ano"],["total","Total"],["custom","Customizar"]];
+  const pers = [["dia","Dia"],["semana","Semana"],["mes","Mês"],["ano","Ano"],["total","Total"],["custom","Personalizar"]];
   let h = `<section class="card viz"><h2>Todas as atividades</h2>
     <div class="chips" role="group" aria-label="Agrupar por"><button class="chip" data-hpm="mat" aria-pressed="${HP.modo==="mat"}">Matérias</button><button class="chip" data-hpm="cont" aria-pressed="${HP.modo==="cont"}">Matéria e assunto</button></div>
     ${HP.modo === "cont" ? `<label class="f" for="hpMat">Filtrar matéria<select id="hpMat" class="tmSel"><option value="">Todas as matérias</option>${Object.keys(MAT).map(m => `<option value="${m}"${HP.m===m?" selected":""}>${esc(nomeAtiv(m))}</option>`).join("")}</select></label>` : ""}
@@ -1669,9 +1797,9 @@ function timerCard(full){
   let h = `<section class="card timer"><div class="row" style="justify-content:space-between;align-items:center"><h2>Horas líquidas</h2><span class="pill ${run?"due":""}">${run?"contando":"pausado"}</span></div>
     <div class="clock" id="tmClock">${hms(d)}</div>
     <div class="bar2" aria-hidden="true"><i id="tmBar" style="width:${Math.min(100,d/META_DIA*100).toFixed(1)}%"></i></div>
-    <div class="muted" id="tmInfo">Hoje ${hm(d)} de 4h · semana ${hm(w)} de 20h</div>
+    <div class="muted" id="tmInfo">Hoje ${hm(d)} de ${META_DIA/3600}h · semana ${hm(w)} de ${META_SEM/3600}h</div>
     ${seletorAtiv("tm")}
-    <div class="tmBtns"><button class="btn" id="tmToggle">${run?"Pausar":"Iniciar"}</button>${(() => { const a = (S.tm.cur||{}).a, x = a && byId(a); return x && !(S.t[a]||{}).f ? `<button class="btn" id="tmFim" title="Marca o assunto escolhido como estudado e programa as revisões">Concluído</button>` : ""; })()}</div>
+    <div class="tmBtns"><button class="btn" id="tmToggle">${run?"Pausar":"Iniciar"}</button>${(() => { const a = (S.tm.cur||{}).a, x = a && byId(a); return x && !(S.t[a]||{}).f ? `<button class="btn" id="tmFim" title="Marca o assunto escolhido como estudado e programa as revisões">Terminei</button>` : ""; })()}</div>
     ${full?`<div class="tmBtns tm3"><button class="btn ghost" data-tmadd="900">+15 min</button><button class="btn ghost" data-tmadd="-900">−15 min</button><button class="btn danger" id="tmZero">Zerar hoje</button></div>`:""}
     <div class="muted">Pause em qualquer interrupção: só conta tempo de estudo de verdade. A contagem continua mesmo com o app fechado.</div></section>`;
   return h;
@@ -1684,7 +1812,7 @@ function vHoras(){
   const dn = ["seg","ter","qua","qui","sex","sáb","dom"];
   for (let i=0;i<7;i++){ const d = add(ws,i), v = tmDay(d);
     h += `<div class="hrow${d===t?" now":""}"><span class="hd">${dn[i]} ${br(d)}</span><span class="hb"><i style="width:${Math.min(100,v/META_DIA*100).toFixed(1)}%"></i></span><span class="hv">${hm(v)}</span></div>`; }
-  h += `<div class="muted">Meta do plano: 4h por dia, de segunda a sexta (20h na semana).</div></section>`;
+  h += `<div class="muted">Meta do plano: ${META_DIA/3600}h por dia de estudo (${META_SEM/3600}h na semana).</div></section>`;
   const days = Object.keys(S.tm.days).filter(d => d < ws && S.tm.days[d] > 0).sort().reverse().slice(0,28);
   h += `<section class="card"><h2>Semanas anteriores</h2>`;
   if (!days.length) h += `<div class="empty">Ainda não há registros anteriores.</div>`;
@@ -1706,7 +1834,7 @@ function tickTimer(){
   const d = tmDay(today());
   c.textContent = hms(d);
   const b = document.getElementById("tmBar"); if (b) b.style.width = Math.min(100,d/META_DIA*100).toFixed(1)+"%";
-  const i = document.getElementById("tmInfo"); if (i) i.textContent = "Hoje "+hm(d)+" de 4h · semana "+hm(tmWeek())+" de 20h";
+  const i = document.getElementById("tmInfo"); if (i) i.textContent = "Hoje "+hm(d)+" de "+META_DIA/3600+"h · semana "+hm(tmWeek())+" de "+META_SEM/3600+"h";
 }
 setInterval(tickTimer, 1000);
 
@@ -1763,28 +1891,28 @@ function planoSemanal(){
 function semanaTxt(w, P){
   const gs = []; for (const x of w.aulas){ const g = {k:x[I_MAT]+"|"+x[I_BL], m:x[I_MAT], ob:x[I_BL]}; const nm = gNome(g); if (!gs.includes(nm)) gs.push(nm); }
   if (w.prova) return {tit:"Semana da prova", txt:`Prova em ${br(S.perfil.prova)}. Só revisões leves, caderno de erros e descanso na véspera.`};
-  if (!w.du) return {tit:"Sem dias de estudo", txt:"Semana sem dias de estudo no seu plano."};
-  if (w.aulas.length) return {tit:(w.n === 1 ? "Preparação + " : "") + "Bloco " + w.blocos.join(" → "),
-    txt:`${w.aulas.length} aula${w.aulas.length>1?"s":""} nova${w.aulas.length>1?"s":""}: ${gs.join(" · ")}.` + (w.n === 1 ? " Antes, confira o edital e crie a pasta de cadernos de questões." : "") + (w.fecha.length ? ` Fecha o Bloco ${w.fecha.join(" e ")}: revisões de 30 dias em dia antes de abrir o próximo.` : " Revisões de 48h, 7 e 30 dias no dia certo.")};
+  const feitas0 = T.some(x => (S.t[x[I_ID]]||{}).f); if (!w.du) return {tit:"Sem dias de estudo", txt:"Semana sem dias de estudo no seu plano."};
+  if (w.aulas.length) return {tit:(w.n === 1 && !feitas0 ? "Preparação + " : "") + (matLivre() ? "Matérias escolhidas por você" : (w.blocos.length > 1 ? "Blocos " : "Bloco ") + w.blocos.join(" → ")),
+    txt:`${w.aulas.length} aula${w.aulas.length>1?"s":""} nova${w.aulas.length>1?"s":""}: ${gs.join(" · ")}.` + (w.n === 1 && !feitas0 ? " Antes, confira o edital e crie a pasta de cadernos de questões." : "") + (w.fecha.length && !matLivre() ? ` Fecha ${w.fecha.length > 1 ? "os Blocos " + w.fecha.slice(0, -1).join(", ") + " e " + w.fecha[w.fecha.length - 1] : "o Bloco " + w.fecha[0]}: revisões de 30 dias em dia antes de abrir o próximo.` : " Revisões de 48h, 7 e 30 dias no dia certo.")};
   if (w.reta) return {tit:"Reta final", txt:"Simulados no tempo de prova, refazer as questões erradas e revisar o caderno de erros."};
   return {tit:"Revisão geral", txt:"Edital fechado: refazer os cadernos até 90% de acerto e revisar os resumos."};
 }
 function semanaCard(w, P, agora){
   const z = semanaTxt(w, P);
-  return `<div class="week${agora?" now":""}"><input type="checkbox" data-week="P${w.ini}" ${S.w["P"+w.ini]?"checked":""} aria-label="Semana ${w.n} feita">
+  return `<div class="week${agora?" now":""}"><label class="wkCk"><input type="checkbox" data-week="P${w.ini}" ${S.w["P"+w.ini]?"checked":""} aria-label="Semana ${w.n} feita"></label>
     <div class="txt"><div><span class="wk">S${w.n}</span> <b>${br(w.ini)} a ${br(w.fim)}</b> · ${esc(z.tit)}</div><div>${esc(z.txt)}</div></div></div>`;
 }
 function vPlano(boasVindas){
   const P = planoSemanal(), pf = S.perfil, C = CONC[cargoAtual()];
-  if (!P) return `<section class="card"><h2>Seu plano</h2><div class="muted">${pf ? "A data da prova já passou. Atualize a data no diagnóstico." : "Faça o diagnóstico para montar o seu plano até a prova."}</div><div class="row"><button class="btn small" id="plDiag">${pf ? "Refazer diagnóstico" : "Fazer diagnóstico"}</button></div></section>`;
+  if (!P) return `<section class="card"><h2>Seu plano</h2><div class="muted">${pf ? !pf.prova ? "Falta a data da prova. Informe no diagnóstico a data ou uma previsão para ver o plano semana a semana." : pf.prova === today() ? "A prova é hoje. Confie no que você estudou e boa prova!" : "A data da prova já passou. Atualize a data no diagnóstico." : "Faça o diagnóstico para montar o seu plano até a prova."}</div><div class="row"><button class="btn small" id="plDiag">${pf ? "Refazer diagnóstico" : "Fazer diagnóstico"}</button></div></section>`;
   const sem = P.sem.length, ok = !P.sobra;
   let h = boasVindas ? `<section class="card destaque"><h2>Seu plano está pronto</h2><div>Montado pelo seu diagnóstico para o ${esc(C.nome)}, semana a semana até a prova. Comece hoje pelo Bloco ${esc(currentBlock()||"I")} na aba Hoje.</div><div class="row"><button class="btn small" id="plHoje">Começar hoje</button></div></section>` : "";
   h += `<section class="card"><h2>Seu plano até a prova</h2><div class="kv"><b>Concurso</b><span>${esc(C.nome)}</span><b>Edital</b><span>${esc(C.edital.replace("Edital-base: ",""))}</span>
     <b>Prova</b><span>${br(pf.prova)}/${pf.prova.slice(0,4)}${pf.semEdital ? " (previsão)" : ""} · ${sem} semana${sem>1?"s":""}</span>
-    <b>Ritmo</b><span>${P.pd} aula${P.pd>1?"s":""} nova${P.pd>1?"s":""} por dia de estudo (máximo de ${MAX_DIA}) · ${pf.dias.length} dias por semana</span>
+    <b>Ritmo</b><span>${P.pd} aula${P.pd>1?"s":""} nova${P.pd>1?"s":""} por dia de estudo (máximo de ${MAX_DIA}) · ${pf.dias.length} dia${pf.dias.length === 1 ? "" : "s"} por semana</span>
     <b>Aulas</b><span>${P.N} a estudar de ${T.length}${(pf.fora||[]).length ? ` · ${pf.fora.length} tirada${pf.fora.length > 1 ? "s" : ""} por você no edital` : ""}</span></div>${mpdCtl()}
-    ${ok ? `<div class="muted">O edital fecha por volta de ${br(P.fimEdital)}; o tempo que sobra até a prova fica para revisão geral e simulados.</div>`
-         : `<div class="alert on bad">Neste ritmo ficam ${P.sobra} aulas sem estudar até a prova. Fechar o edital pede ${P.precisa.toFixed(1).replace(".",",")} aulas por dia de estudo${P.precisa > MAX_DIA ? ", acima do limite de " + MAX_DIA + ": aumente os dias de estudo ou ajuste a data da prova" : ": aumente as horas ou os dias no diagnóstico"}.</div><div class="row"><button class="btn small ghost" id="plDiag">Ajustar diagnóstico</button></div>`}</section>`;
+    ${ok && !P.N ? `<div class="muted">Edital fechado. Até a prova: revisão geral, cadernos e simulados.</div>` : ok ? `<div class="muted">O edital fecha por volta de ${br(P.fimEdital)}; o tempo que sobra até a prova fica para revisão geral e simulados.</div>`
+         : `<div class="alert on bad">Neste ritmo ${P.sobra === 1 ? "fica 1 aula" : "ficam " + P.sobra + " aulas"} sem estudar até a prova. Fechar o edital pede ${P.precisa.toFixed(1).replace(".",",")} aulas por dia de estudo${P.precisa > MAX_DIA ? ", acima do limite de " + MAX_DIA + ": aumente os dias de estudo ou ajuste a data da prova" : ": aumente as horas ou os dias no diagnóstico"}.</div><div class="row"><button class="btn small ghost" id="plDiag">Ajustar diagnóstico</button></div>`}</section>`;
   const t = today();
   h += cardCurso();
   h += `<section class="card"><h2>Semana a semana</h2>` + P.sem.map(w => semanaCard(w, P, w.ini <= t && t <= w.fim)).join("") + `</section>`;
@@ -1922,14 +2050,14 @@ async function fcDaRevisao(id){ // cartões guardados na fixação da aula; sem 
   return out.length ? out : fcDaAula(id, true);
 }
 async function revComFlash(id){ // revisão de 48h, 7 ou 30 dias: responde os flashcards da aula e a revisão é marcada como feita
-  const n = nextRev(id), x = byId(id); if (!n || !x) return;
+  const n = nextRev(id), x = byId(id); if (!n || !x || tmTrava()) return;
   tmRevisa(id, "Rev " + n.n);
   const conclui = () => { st(id)[n.k] = true; save(); toast("Rev " + n.n + " concluída"); };
   const cs = await fcDaRevisao(id);
   if (!cs.length){ // aula sem cartões: o aluno revisa pelo resumo e só conclui quando terminar
     const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">Rev ${esc(n.n)} · ${esc(nomeAtiv(x[I_MAT]))}</h2><div class="muted">${esc(x[I_TIT])}</div>
       <div class="fcAula"><b>O cronômetro está contando nesta revisão</b><span class="muted">Esta aula não tem flashcards. Releia o seu resumo e refaça as questões que errou. Ao terminar, conclua aqui ou marque a revisão como feita no Hoje.</span></div>
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rvOk">Concluir revisão</button><button class="btn ghost" id="rvDep">Continuar estudando</button></div>`;
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rvOk">Concluir revisão</button><button class="btn ghost" id="rvDep">Continuar estudando</button>${tecLink(x[I_MAT])}</div>`;
     sh.querySelector("#rvOk").onclick = () => { conclui(); closeDlgQuiet(); render(); };
     sh.querySelector("#rvDep").onclick = () => { closeDlgQuiet(); render(); };
     $("dlg").classList.add("open"); return; }
@@ -1963,11 +2091,11 @@ function fcEstudadas(n){ // aulas estudadas por último: concluídas ou com subt
   return out.sort((a,b) => b.q - a.q).slice(0, n || 8);
 }
 async function fcAssunto(id, volta){ // revisa os cartões ligados a um assunto estudado
-  const x = byId(id); if (!x) return;
+  const x = byId(id); if (!x || tmTrava()) return;
   toast("Separando os cartões do assunto…");
   let cs = []; try { cs = await fcDaRevisao(id); } catch(e){}
   const sai = () => volta ? volta() : (closeDlgQuiet(), render());
-  if (!cs.length){ toast("Ainda não há cartões ligados a este assunto. Crie o primeiro"); fcEditar(null, {m: x[I_MAT], a: id}, volta); return; }
+  if (!cs.length){ toast("Este assunto ainda não tem cartões. Crie o primeiro"); fcEditar(null, {m: x[I_MAT], a: id}, volta); return; }
   if (st(id).fcV !== FC_ALG || !(st(id).fcIds || []).length){ st(id).fcIds = cs.map(c => c.id); st(id).fcV = FC_ALG; save(); }
   FC_SESS_AULA = id; tmRevisa(id, "Revisão");
   fcRevisar(null, "Assunto · " + nomeAtiv(x[I_MAT]), cs, (n, ok) => { if (n) toast(`${esc(x[I_TIT]).slice(0,40)}: ${Math.round(100*ok/n)}% de acerto`); sai(); });
@@ -2063,16 +2191,16 @@ async function qsSessao(modo, arg, titulo){
   const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">${esc(titulo || "Questões")}</h2><div class="muted">Carregando questões…</div>`; $("dlg").classList.add("open"); sh.scrollTop = 0;
   let fila; try { fila = await qsMonta(modo, arg); } catch(e){ fila = []; }
   if (!fila.length){ sh.innerHTML = `<h2 style="margin:0">${esc(titulo || "Questões")}</h2><div class="empty">${modo === "reforco" ? "Nada para reforçar agora: você não tem questões erradas para refazer hoje." : "Sem questões novas neste assunto por enquanto."}</div><div class="row"><button class="btn" id="qsOk">Fechar</button></div>`; sh.querySelector("#qsOk").onclick = () => { closeDlgQuiet(); render(); }; return; }
-  const ini = Date.now(), porMat = {}; let i = 0, ac = 0, er = 0; const erradas = [];
-  const fim = () => {
-    const sec = Math.round((Date.now() - ini) / 1000);
+  const ini = Date.now(), porMat = {}; let i = 0, ac = 0, er = 0, sec = 0; const erradas = [];
+  const registra = DLG_FIM = () => { DLG_FIM = null; sec = Math.round((Date.now() - ini) / 1000);
     for (const m in porMat) regQuestoes(m, porMat[m][0], porMat[m][1], "");
     if (!S.tm.run && sec >= 20) tmAdd(today(), Math.min(sec, 3 * 3600), {m: "_qs"});
-    save();
+    save(); };
+  const fim = () => { registra();
     const fr = qsFracos(3);
     sh.innerHTML = `<h2 style="margin:0">Sessão concluída</h2>
       <div class="kv"><b>Questões</b><span>${ac + er}</span><b>Acertos</b><span>${ac + er ? Math.round(100 * ac / (ac + er)) : 0}%</span><b>Tempo</b><span>${Math.max(1, Math.round(sec / 60))} min</span></div>
-      ${erradas.length ? `<div class="muted">As ${erradas.length} que você errou voltam no seu Reforço de amanhã. Quando acertar, elas ainda aparecem mais duas vezes (em 3 e em 7 dias) para confirmar.</div>` : `<div class="muted">Nenhum erro nesta sessão. 👊</div>`}
+      ${erradas.length ? `<div class="muted">${erradas.length === 1 ? "A que você errou volta" : `As ${erradas.length} que você errou voltam`} no seu Reforço de amanhã. Quando acertar, ${erradas.length === 1 ? "ela ainda aparece" : "elas ainda aparecem"} mais duas vezes (em 3 e em 7 dias) para confirmar.</div>` : `<div class="muted">Nenhum erro nesta sessão. 👊</div>`}
       ${fr.length ? `<div class="qsFr"><b>Seus assuntos mais difíceis</b>${fr.map(f => `<div><span>${esc(nomeAtiv(f.m))} · ${esc(f.t)}</span><small>${Math.round(100 * f.tx)}% de erro</small></div>`).join("")}</div>` : ""}
       <div class="row"><button class="btn" id="qsOk">Fechar</button>${fr.length ? `<button class="btn ghost" id="qsMais">Reforço agora</button>` : ""}</div>`;
     sh.querySelector("#qsOk").onclick = () => { closeDlgQuiet(); render(); };
@@ -2106,7 +2234,7 @@ function qsCardHoje(){
   const dev = qsDevidas().length, fr = qsFracos(3), e = fcEstudadas(1)[0], r = qsS().r, tot = Object.keys(r).length;
   const ac = Object.values(r).reduce((a, o) => a + (o.a || 0), 0), n = Object.values(r).reduce((a, o) => a + (o.n || 0), 0);
   return `<section class="card qsHoje" id="secQs"><h2>Questões táticas</h2>
-    <div class="muted">${tot ? `${n} respostas · ${Math.round(100 * ac / Math.max(1, n))}% de acerto${dev ? ` · <b>${dev}</b> para refazer hoje` : ""}` : "Questões de certo ou errado por assunto. Errou, recebe na hora o ponto da lei, a pegadinha e um macete."}</div>
+    <div class="muted">${tot ? `${n} resposta${n === 1 ? "" : "s"} · ${Math.round(100 * ac / Math.max(1, n))}% de acerto${dev ? ` · <b>${dev}</b> para refazer hoje` : ""}` : "Questões de certo ou errado por assunto. Errou, recebe na hora o ponto da lei, a pegadinha e um macete."}</div>
     ${fr.length ? `<div class="qsFr"><b>Seus 3 assuntos mais difíceis</b>${fr.map(f => `<button class="qsFrB" data-qstop="${esc(f.k)}"><span>${esc(nomeAtiv(f.m))} · ${esc(f.t)}</span><small>${Math.round(100 * f.tx)}% de erro em ${f.n}</small></button>`).join("")}</div>` : ""}
     ${e ? `<div class="fcAula" style="margin-top:8px"><b>Do assunto que você estudou</b><div class="row" style="justify-content:space-between;gap:8px"><span class="muted">${esc(nomeAtiv(e.x[I_MAT]))} · ${esc(e.x[I_TIT])}</span><button class="btn small" data-qsaula="${e.id}">Treinar</button></div></div>` : ""}
     <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn small ghost" id="lsAbre">📖 Lei seca</button>${dev || fr.length ? `<button class="btn small" id="qsRef">Reforço${dev ? ` (${dev})` : ""}</button>` : ""}${bs.map(b => `<button class="btn small ghost" data-qsmat="${qsMat(b)}">${esc(nomeAtiv(qsMat(b)))}</button>`).join("")}</div></section>`;
@@ -2162,8 +2290,9 @@ function lsMarca(t, subs){
 function lsProg(id, lei){ const r = lsS().r[id] || {}, arts = [...new Set((lei ? lei.c : []).filter(p => p[2]).map(p => p[2]))]; return {lidos: arts.filter(a => r[a]).length, total: arts.length}; }
 async function abrirLeiSeca(lei, art, aoLer){
   let box = $("leiseca"); if (!box){ box = document.createElement("div"); box.id = "leiseca"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Lei seca"); document.body.appendChild(box);
-    document.addEventListener("keydown", ev => { if (ev.key === "Escape" && box.classList.contains("on")) fechaLs(); }); }
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape" && (camada() || {}).id === "leiseca") vFecha(); }); }
   const fechaLs = () => { box.classList.remove("on"); document.documentElement.classList.remove("lsAberto"); if (aoLer) aoLer(); else render(); };
+  box.dataset.lista = !lei || (box.classList.contains("on") && box.dataset.lista) ? "1" : ""; // veio da lista de leis: voltar/Esc retorna a ela
   box.classList.add("on"); document.documentElement.classList.add("lsAberto");
   box.innerHTML = `<div class="lsW"><p class="muted">Carregando…</p></div>`;
   const idx = await lsIndice();
@@ -2173,7 +2302,7 @@ async function abrirLeiSeca(lei, art, aoLer){
       <p class="muted">Texto oficial da lei. Em <b class="lsR">vermelho</b>: prazos, números e palavras que a banca troca. Nas caixas, as dicas dos artigos mais cobrados. Marque cada artigo como lido e toque num parágrafo para grifar.</p>
       <div class="lsMats" role="group" aria-label="Filtrar por matéria"><button class="lsMat${LS_FMAT ? "" : " on"}" data-lsmat="">Todas</button>${LS_MATS.filter(m => idx.some(l => l.mat === m)).map(m => `<button class="lsMat${LS_FMAT === m ? " on" : ""}" data-lsmat="${esc(m)}">${esc(m)}</button>`).join("")}</div>
       <input type="search" id="lsBuscaL" placeholder="Buscar lei" aria-label="Buscar lei">
-      <div class="lsLista">${(() => { let h = "", ult = null; for (const l of idx.filter(l => !LS_FMAT || l.mat === LS_FMAT)){ if (l.mat !== ult){ ult = l.mat; h += `<h3 class="lsGrp">${esc(l.mat || "Outras leis")}</h3>`; } h += `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}</b><small>${l.arts ? l.arts + " artigos" : l.n + " trechos"}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + " lidos" : ""}</span></button>`; } return h; })()}</div></div>`;
+      <div class="lsLista">${(() => { let h = "", ult = null; for (const l of idx.filter(l => !LS_FMAT || l.mat === LS_FMAT)){ if (l.mat !== ult){ ult = l.mat; h += `<h3 class="lsGrp">${esc(l.mat || "Outras leis")}</h3>`; } h += `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}</b><small>${l.arts ? l.arts + (l.arts === 1 ? " artigo" : " artigos") : l.n + (l.n === 1 ? " trecho" : " trechos")}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + (prog(l.id) === 1 ? " lido" : " lidos") : ""}</span></button>`; } return h; })()}</div></div>`;
     box.scrollTop = 0; box.querySelector("#lsFecha").onclick = fechaLs;
     box.querySelectorAll("[data-lei]").forEach(b => b.onclick = () => abrirLeiSeca(b.dataset.lei, null, aoLer));
     box.querySelectorAll("[data-lsmat]").forEach(b => b.onclick = () => { LS_FMAT = b.dataset.lsmat; abrirLeiSeca(null, null, aoLer); });
@@ -2204,7 +2333,7 @@ async function abrirLeiSeca(lei, art, aoLer){
   };
   const pg = lsProg(lei, L);
   box.innerHTML = `<div class="lsW"><div class="lsTopo"><div><span class="lsKick">${esc(L.sig)}</span><h2>${esc(L.nome)}</h2></div><div class="row" style="gap:6px"><button class="btn small ghost" id="lsVolta">Leis</button><button class="btn small" id="lsFecha">Fechar</button></div></div>
-    <div class="lsBar"><input type="search" id="lsBusca" placeholder="Buscar no texto (ex.: flagrante, art. 302)" aria-label="Buscar no texto da lei"><input type="text" inputmode="numeric" id="lsIr" placeholder="Ir ao art." aria-label="Ir ao artigo" style="max-width:110px"></div>
+    <div class="lsBar"><input type="search" id="lsBusca" placeholder="Buscar no texto" aria-label="Buscar no texto da lei"><input type="text" inputmode="numeric" id="lsIr" placeholder="Ir ao art." aria-label="Ir ao artigo" style="max-width:110px"></div>
     <div class="muted" id="lsPg">${pg.lidos} de ${pg.total} artigos lidos</div>
     <div class="lsTexto" id="lsTexto">${pinta("")}</div></div>`;
   const tx = box.querySelector("#lsTexto");
@@ -2288,13 +2417,14 @@ function fcEditar(id, pre, volta){
 function fcRevisar(filtro, titulo, lista, aoFim){
   const extra = lista || [], fila = lista ? lista.map(c => c.id) : fcFila(filtro).map(c => c.id); if (!fila.length){ toast("Nenhum cartão para revisar agora"); return; }
   extra.forEach(c => { if (c.m) FC_SESS_MAT[c.id] = c.m; });
-  const ini = Date.now(), sh = $("sheet"); let feitos = 0, acertos = 0; const repetir = new Set();
+  const ini = Date.now(), sh = $("sheet"); let feitos = 0, acertos = 0, sec = -1; const repetir = new Set(), tecRv = lista && byId(FC_SESS_AULA) ? tecLink(byId(FC_SESS_AULA)[I_MAT]) : "";
+  const conta = () => { if (sec >= 0) return; sec = Math.round((Date.now() - ini) / 1000); if (!S.tm.run && sec >= 20) tmAdd(today(), Math.min(sec, 3 * 3600), {m:"_fc"}); };
+  DLG_FIM = () => { conta(); FC_SESS_AULA = ""; if (aoFim) aoFim(feitos, acertos); };
   const fim = () => {
-    const sec = Math.round((Date.now() - ini) / 1000);
-    if (!S.tm.run && sec >= 20) tmAdd(today(), Math.min(sec, 3 * 3600), {m:"_fc"});
+    conta();
     sh.innerHTML = `<h2 style="margin:0">Revisão concluída</h2><div class="kv"><b>Cartões</b><span>${feitos}</span><b>Acertos</b><span>${feitos ? Math.round(100 * acertos / feitos) : 0}%</span><b>Tempo</b><span>${Math.max(1, Math.round(sec / 60))} min${S.tm.run ? " (já contado no cronômetro)" : " (vai para a aba Horas)"}</span></div>
-      <div class="muted">Os cartões que você errou voltam na próxima revisão.</div><div class="row"><button class="btn" id="fcOk">Fechar</button></div>`;
-    sh.querySelector("#fcOk").onclick = () => { FC_SESS_AULA = ""; if (aoFim) aoFim(feitos, acertos); else { closeDlgQuiet(); render(); } };
+      <div class="muted">Os cartões que você errou voltam na próxima revisão.</div><div class="row"><button class="btn" id="fcOk">Fechar</button>${tecRv}</div>`;
+    sh.querySelector("#fcOk").onclick = () => { DLG_FIM = null; FC_SESS_AULA = ""; if (aoFim) aoFim(feitos, acertos); else { closeDlgQuiet(); render(); } };
   };
   const mostra = (virado) => {
     if (!fila.length) return fim();
@@ -2304,7 +2434,7 @@ function fcRevisar(filtro, titulo, lista, aoFim){
       <div class="fcCard" aria-live="polite"><div class="fcF">${fcTxt(c.f)}</div>${virado ? `<hr><div class="fcV">${fcTxt(c.v)}</div>` : ""}</div>
       ${virado ? `<div class="fcNotas" role="group" aria-label="Como foi?">${["Errei","Difícil","Bom","Fácil"].map((t,i) => `<button class="btn small fcN${i+1}" data-nota="${i+1}"><b>${t}</b><small>${i === 0 && !c.rp ? "agora" : fcTxtIv(ivs[i])}</small></button>`).join("")}</div>`
         : `<button class="btn" id="fcVira" style="width:100%">Mostrar resposta</button>`}
-      <div class="row" style="justify-content:space-between;margin-top:6px">${c.dk ? `<button class="btn small ghost" id="fcSus">Não mostrar mais</button>` : `<button class="btn small ghost" id="fcEd">Editar</button>`}<button class="btn small ghost" id="fcSai">Parar por aqui</button></div>`;
+      <div class="row" style="justify-content:space-between;margin-top:6px">${c.dk ? `<button class="btn small ghost" id="fcSus">Não mostrar mais</button>` : `<button class="btn small ghost" id="fcEd">Editar</button>`}<button class="btn small ghost" id="fcSai">Parar por aqui</button></div>${tecRv ? `<div class="row">${tecRv}</div>` : ""}`;
     const vira = sh.querySelector("#fcVira"); if (vira){ vira.onclick = () => mostra(true); vira.focus(); }
     sh.querySelectorAll("[data-nota]").forEach(b => b.onclick = () => {
       const n = Number(b.dataset.nota), novo = !c.rp;
@@ -2392,13 +2522,13 @@ function fcImportar(){
     if (/\.apkg$|\.colpkg$/i.test(f.name)){ sh.querySelector("#fiPrev").innerHTML = "Arquivos .apkg não abrem aqui. No Anki, exporte como <b>Notas em texto puro (.txt)</b>."; return; }
     itens = fcParse(await f.text());
     const ja = new Set(fcTodos().map(c => c.f + "\u0001" + c.v)); const novos = itens.filter(x => !ja.has(x.f + "\u0001" + x.v));
-    sh.querySelector("#fiPrev").innerHTML = itens.length ? `${itens.length} cartões encontrados${novos.length < itens.length ? `, ${itens.length - novos.length} já existem e serão ignorados` : ""}.<br>Exemplo: <b>${esc(itens[0].f.slice(0,80))}</b> → ${esc(itens[0].v.slice(0,80))}` : "Não encontrei cartões neste arquivo. Confira se cada linha tem frente e verso separados por tabulação, ponto e vírgula ou vírgula.";
+    sh.querySelector("#fiPrev").innerHTML = itens.length ? `${itens.length} ${itens.length === 1 ? "cartão encontrado" : "cartões encontrados"}${novos.length < itens.length ? `, ${itens.length - novos.length === 1 ? "1 já existe e será ignorado" : itens.length - novos.length + " já existem e serão ignorados"}` : ""}.<br>Exemplo: <b>${esc(itens[0].f.slice(0,80))}</b> → ${esc(itens[0].v.slice(0,80))}` : "Não encontrei cartões neste arquivo. Confira se cada linha tem frente e verso separados por tabulação, ponto e vírgula ou vírgula.";
     itens = novos; sh.querySelector("#fiOk").disabled = !itens.length;
   };
   sh.querySelector("#fiOk").onclick = () => {
     const m = sh.querySelector("#fiM").value, base = Date.now();
     itens.forEach((x, i) => { fcS().c["c" + (base + i).toString(36) + Math.random().toString(36).slice(2,5)] = {f: x.f.slice(0, 2000), v: x.v.slice(0, 4000), m, a: "", cr: base + i, up: base, rp: 0, iv: 0, ef: 2.5, due: today()}; });
-    save(); toast(itens.length + " cartões importados"); fcBaralhos();
+    save(); toast(plr(itens.length, "cartão importado", "cartões importados")); fcBaralhos();
   };
   sh.querySelector("#fiVolta").onclick = fcBaralhos;
 }
@@ -2417,7 +2547,7 @@ function painelHoje(){
     const novasHoje = T.filter(x => (S.t[x[I_ID]]||{}).f === t);
     const b = currentBlock(), wd = dt.getDay(), diaEstudo = pf.dias.includes(wd), cheio = !regraLivre() && novasHoje.length >= MAX_DIA;
     let prox = [];
-    if (b && diaEstudo && !cheio){ let mats = matsHoje(b); for (const k of Object.keys(MAT)) if (mats.length < 2 && !mats.includes(k) && nextOf(k,b)) mats.push(k); prox = mats.map(k => nextOf(k, b)).filter(Boolean); }
+    if (b && diaEstudo && !cheio){ let mats = matsHoje(b); for (const k of Object.keys(MAT)) if (mats.length < mpd() && !mats.includes(k) && nextOf(k,b)) mats.push(k); prox = mats.map(k => nextOf(k, b)).filter(Boolean); }
     let fila = 0; try { fila = fcFila().length; } catch(e){}
     const fcFeitos = ((fcS().l || {})[t] || {n:0}).n;
     const qHoje = (S.q||{})[t] || [], qN = qHoje.reduce((a, r) => a + (r.ac||0) + (r.er||0), 0);
@@ -2427,15 +2557,15 @@ function painelHoje(){
     for (const x of revHoje) linhas.push({tipo: "Revisão", cls: "rv", mat: SHORT[x[I_MAT]] || MAT[x[I_MAT]] || x[I_MAT], ass: x[I_AULA] + " · " + x[I_TIT], st: "Feita", stc: "ok", alvo: "secRev"});
     for (const x of novasHoje) linhas.push({tipo: "Teoria", cls: "te", mat: SHORT[x[I_MAT]] || MAT[x[I_MAT]] || x[I_MAT], ass: x[I_AULA] + " · " + x[I_TIT], st: "Feita", stc: "ok", alvo: "secAula"});
     for (const x of prox){ const p = subProg(x); linhas.push({tipo: "Teoria", cls: "te", mat: SHORT[x[I_MAT]] || MAT[x[I_MAT]] || x[I_MAT], ass: x[I_AULA] + " · " + x[I_TIT] + (p ? ` · ${p.n}/${p.t} ${subLista(x).fonte.startsWith("aula do ") ? "vídeos" : "subtítulos"}` : ""), st: p && p.n ? "Em andamento" : "A fazer", stc: p && p.n ? "and" : "", alvo: "secAula"}); }
-    linhas.push({tipo: "Questões", cls: "qs", mat: "Caderno do dia", ass: qN ? `${qN} questões registradas hoje` : "Registre o caderno de questões das aulas", st: qN ? "Feita" : "A fazer", stc: qN ? "ok" : "", alvo: "tab:horas:secQ"});
-    linhas.push({tipo: "Flashcards", cls: "fc", mat: "Todas", ass: fila ? `${fila} cartões para revisar` : fcFeitos ? `${fcFeitos} revisados hoje` : "Nenhum cartão para hoje", st: fila ? "A fazer" : fcFeitos ? "Feita" : "Em dia", stc: fila ? "" : "ok", alvo: "secFc"});
+    linhas.push({tipo: "Questões", cls: "qs", mat: "Caderno do dia", ass: qN ? `${qN} ${qN === 1 ? "questão registrada" : "questões registradas"} hoje` : "Registre o caderno de questões das aulas", st: qN ? "Feita" : "A fazer", stc: qN ? "ok" : "", alvo: "tab:horas:secQ"});
+    linhas.push({tipo: "Flashcards", cls: "fc", mat: "Todas", ass: fila ? `${fila} ${fila === 1 ? "cartão" : "cartões"} para revisar` : fcFeitos ? `${fcFeitos} revisado${fcFeitos === 1 ? "" : "s"} hoje` : "Nenhum cartão para hoje", st: fila ? "A fazer" : fcFeitos ? "Feita" : "Em dia", stc: fila ? "" : "ok", alvo: "secFc"});
     const feitas = linhas.filter(l => l.stc === "ok").length;
     const hh = tmDay(t);
     const minAula = Math.max(30, Math.round((pf.horas || 4) * 60 * 0.6 / Math.max(1, prox.length + novasHoje.length)));
     for (const l of linhas) l.tempo = l.tipo.startsWith("Revisão") ? "40 min" : l.tipo === "Teoria" ? (minAula < 60 ? minAula + " min" : hm(minAula * 60)) : l.tipo === "Questões" ? "1h" : "15 min";
     const missN = [!due.length, novasHoje.length >= 1, novasHoje.length >= 2, hh >= 1800, hh >= META_DIA].filter(Boolean).length;
     const seq = ($("pStreakN") || {}).textContent || "0", xp = ($("pXp") || {}).textContent || "";
-    const resumo = b ? `Bloco ${b} · hoje: ${prox.length + novasHoje.length} aula${prox.length + novasHoje.length === 1 ? "" : "s"} nova${prox.length + novasHoje.length === 1 ? "" : "s"}, ${due.length + revHoje.length} revis${due.length + revHoje.length === 1 ? "ão" : "ões"} e o caderno de questões.` : "Edital fechado: revisões, cadernos e simulados.";
+    const nRv = due.length + revHoje.length, resumo = b && folgaHoje() ? `Hoje é dia livre: aulas opcionais, ${nRv ? nRv + (nRv === 1 ? " revisão" : " revisões") + " para fazer" : "nenhuma revisão pendente"}.` : b ? `${matLivre() ? "Suas matérias" : "Bloco " + b} · hoje: ${prox.length + novasHoje.length} aula${prox.length + novasHoje.length === 1 ? "" : "s"} nova${prox.length + novasHoje.length === 1 ? "" : "s"}, ${nRv ? nRv + (nRv === 1 ? " revisão" : " revisões") : "nenhuma revisão"} e o caderno de questões.` : "Edital fechado: revisões, cadernos e simulados.";
     // edital resumido e próximas revisões
     let edH = ""; try { const E = edEstrutura(), qa = edQ(), cg = cargoAtual();
       const ms = E.map(mm => { let f = 0, a = 0; for (const it of mm.its){ const e = edItem(it, cg + "|" + mm.k + "|" + it.n, qa); if (e.pdf || e.vidOk) f++; else if (e.feitas) a++; } return {nome: mm.nome, k: mm.k, f, a, n: mm.its.length}; });
@@ -2447,12 +2577,12 @@ function painelHoje(){
     return `<section class="pnl">
       <div class="pnTop"><div><h2 class="pnOi">Oi${nome ? ", " + esc(nome) : ""} <span>·</span> ${WD[wd]}</h2><div class="muted">${resumo}</div></div>
         <div class="pnAcoes"><button class="pnHoras" data-pnir="secTimer"><span class="pnDot${S.tm.run ? " on" : ""}"></span><span>Horas líquidas hoje</span><b>${hm(hh)}</b></button><button class="btn pnIni" id="pnIni">${S.tm.run ? "Pausar estudo" : "Iniciar estudo"}</button></div></div>
-      <div class="pnMeta"><div class="pnMetaL"><b>Meta da semana</b><span class="muted">${m.aulas7 || 0} de ${m.meta7 || 0} aulas · ${String(m.h7 || 0).replace(".", ",")}h de ${String(m.metaH7 || 0).replace(".", ",")}h</span></div>
+      <div class="pnMeta"><div class="pnMetaL"><b>Meta dos últimos 7 dias</b><span class="muted">${b ? `${m.aulas7 || 0} de ${m.meta7 || 0} aula${m.meta7 === 1 ? "" : "s"}` : "edital fechado"} · ${String(m.h7 || 0).replace(".", ",")}h de ${String(m.metaH7 || 0).replace(".", ",")}h</span></div>
         <div class="pnBar"><i style="width:${pc(m.aulas7 || 0, m.meta7 || 0)}%"></i></div>
-        <div class="pnMetaX"><span>Missões do dia: <b>${missN}/5</b></span><span>Sequência: <b>${esc(seq)} dia${seq === "1" ? "" : "s"}</b></span>${xp ? `<span>XP: <b>${esc(xp.replace(" XP", ""))}</b></span>` : ""}${faltam != null ? `<span>Prova: <b>${faltam} dias</b></span>` : ""}</div></div>
+        <div class="pnMetaX"><span>Missões do dia: <b>${folgaHoje() ? (due.length ? "0/1" : "1/1") : missN + "/5"}</b></span><span>Sequência: <b>${esc(seq)} dia${seq === "1" ? "" : "s"}</b></span>${xp ? `<span>XP: <b>${esc(xp.replace(" XP", ""))}</b></span>` : ""}${faltam != null ? `<span>Prova: <b>${faltam === 0 ? "hoje" : faltam + (faltam === 1 ? " dia" : " dias")}</b></span>` : ""}</div></div>
       <div class="pnTiles">
-        <div class="pnT a"><span>Acerto nas questões</span><b>${ac + er ? pc(ac, ac + er) + "%" : "–"}</b><small>${ac + er ? (ac + er) + " questões em 7 dias" : "registre questões"}</small></div>
-        <div class="pnT b"><span>Horas na semana</span><b>${String(m.h7 || 0).replace(".", ",")}h</b><small>meta: ${String(m.metaH7 || 0).replace(".", ",")}h</small></div>
+        <div class="pnT a"><span>Acerto nas questões</span><b>${ac + er ? pc(ac, ac + er) + "%" : "–"}</b><small>${ac + er ? (ac + er) + (ac + er === 1 ? " questão" : " questões") + " em 7 dias" : "registre questões"}</small></div>
+        <div class="pnT b"><span>Horas em 7 dias</span><b>${String(m.h7 || 0).replace(".", ",")}h</b><small>meta: ${String(m.metaH7 || 0).replace(".", ",")}h</small></div>
         <div class="pnT c"><span>Aulas concluídas</span><b>${vistas}<em> / ${T.length}</em></b><small>${pc(vistas, T.length)}% do edital</small></div>
         <div class="pnT d"><span>Revisões pendentes</span><b>${due.length}</b><small>${due.length ? label(due[0].x) : "tudo em dia"}</small></div>
       </div>
@@ -2476,9 +2606,9 @@ const MASC_DICAS = [
   ["professor-com-bastao", "Caderno de erros é a sua arma nas revisões de 7 e 30 dias. Anote o porquê do erro, não só a resposta."],
   ["prancheta", "Planeje a semana na sexta. Quem chega na segunda sem plano perde a manhã decidindo o que estudar."],
   ["radio", "Pelo menos 30 minutos líquidos por dia mantêm a sua sequência viva. Dia ruim também conta."],
-  ["ideia", "Não domina um assunto? Marque em vermelho na aula. O plano dá mais tempo para ele."],
+  ["ideia", "Não domina um assunto? Marque \"Não domino\" na aula: ela fica em vermelho para você voltar nela antes da prova."],
   ["apontando-para-voce", "O seu concorrente está estudando agora. A diferença está na constância, não no talento."],
-  ["binoculo", "De olho na prova: confira na aba Plano quantos dias faltam e se o seu ritmo fecha o edital a tempo."],
+  ["binoculo", "De olho na prova: confira na aba Plano quantas semanas faltam e se o seu ritmo fecha o edital a tempo."],
   ["tablet", "Registre os acertos das questões. Sem número, você não sabe qual matéria está te derrubando."],
   ["lanterna", "Estudando à noite? Tudo bem, mas durma. Sono é quando a memória grava o que você estudou."],
   ["bracos-cruzados", "Desculpa não passa na prova. Se faltou tempo hoje, faça pelo menos as revisões."],
@@ -2524,7 +2654,7 @@ function mascSituacao(){
   if (!T.length) return {k:"sem", pose:"explicando", tit:"Bem-vindo, aluno", txt:"Eu sou o seu instrutor. Faça o diagnóstico para eu montar o seu plano: cargo, horas por dia e o que você já domina.", bt:["Fazer o diagnóstico", "diag"]};
   if (run) return {k:"run", pose:"correndo", tit:"Em operação", txt:`Isso, aluno! Cronômetro rodando. Celular longe, foco total, e só pause se parar de verdade.`};
   if (late) return {k:"late"+late, pose:"pare", tit:"Alto lá, aluno", txt:`Você tem ${pl(late, "revisão atrasada", "revisões atrasadas")}. Revisão atrasada é conteúdo indo embora. Execute antes de qualquer aula nova.`, bt:["Ir para as revisões", "rev"]};
-  if (due.length) return {k:"due"+due.length, pose:"prancheta", tit:saud + ", " + pat, txt:`Tem ${pl(due.length, "revisão", "revisões")} na prancheta de hoje. Primeiro elas, com os flashcards da aula. Depois, aula nova.`, bt:["Ver as revisões", "rev"]};
+  if (due.length) return {k:"due"+due.length, pose:"prancheta", tit:saud + ", " + pat, txt:`Tem ${pl(due.length, "revisão", "revisões")} na prancheta de hoje. Primeiro ${due.length === 1 ? "ela" : "elas"}, com os flashcards da aula. Depois, aula nova.`, bt:["Ver as revisões", "rev"]};
   if (pend) return {k:"pend"+pend, pose:"apontando-para-voce", tit:"Fixação pendente", txt:`Você deixou ${pl(pend, "fixação", "fixações")} de flashcards para depois. Depois é agora: são poucos minutos.`, bt:["Resolver agora", "fc"]};
   if (!b) return {k:"fim", pose:"continencia", tit:"Edital fechado", txt:`Parabéns, aluno! Agora é manutenção: refazer cadernos com meta de 90%, discursiva e simulados até a prova.`};
   if (feito >= meta) return {k:"meta", pose:"joinha", tit:"Missão cumprida", txt:`Meta de ${hm(meta)} batida hoje. Missão dada é missão cumprida. Descanse, que amanhã tem mais.`};
@@ -2567,7 +2697,7 @@ function vHoje(){
   for (const o of due){
     const late = o.n.d < t;
     h += `<div class="item"><div class="txt"><div class="code">${label(o.x)}</div><div class="tt">${esc(o.x[I_TIT])}</div>
-      <div style="margin-top:4px"><span class="pill ${late?"late":"due"}">Rev ${o.n.n}${late?" · desde "+br(o.n.d):""}</span> <span class="muted">${o.n.tipo} + flashcards da aula</span></div>${subHoje(o.x, true)}</div>
+      <div style="margin-top:4px"><span class="pill ${late?"late":"due"}">Rev ${o.n.n}${late?" · desde "+br(o.n.d):""}</span> <span class="muted">${o.n.tipo} + flashcards da aula</span></div>${tecLink(o.x[I_MAT], "lnk")}${subHoje(o.x, true)}</div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:stretch"><button class="btn small" data-revfc="${o.x[I_ID]}">Revisar</button><button class="btn small ghost" data-rev="${o.x[I_ID]}" title="Marcar como feita sem os flashcards">Já fiz</button></div></div>`;
   }
   h += `</section><div id="secFc">${fcCardHoje()}</div>${qsCardHoje()}`;
@@ -2575,7 +2705,7 @@ function vHoje(){
   const b = currentBlock(), wd = dt.getDay(), fh = feitasHoje(), cheio = !regraLivre() && fh >= MAX_DIA;
   h += `<section class="card" id="secAula"><h2>Aula nova · ${WD[wd]}</h2>`;
   if (b && cheio){ h += `<div class="empty"><b>${fh} de ${MAX_DIA} aulas novas hoje: meta cumprida.</b><br>Agora é consolidar: revisões, caderno de questões e caderno de erros. A próxima aula fica para amanhã.</div>`; }
-  else if (!b){ h += `<div class="empty">Edital fechado. Siga a manutenção do cronograma: refazer cadernos (meta 90%), discursiva e simulados.</div>`; }
+  else if (!b){ h += `<div class="empty">Edital fechado. Agora é manutenção: refazer cadernos (meta 90%), discursiva e simulados.</div>`; }
   else {
     const folga = folgaHoje();
     let mats = folga ? [] : (S.perfil ? matsHoje(b) : ROT[b][wd].filter(m => nextOf(m,b)));
@@ -2593,7 +2723,7 @@ function vHoje(){
   h += `</section>`;
 
   const P = planoSemanal(), w = P && P.sem.find(w => w.ini <= t && t <= w.fim);
-  if (w){ const z = semanaTxt(w, P); h += `<section class="card"><h2>Semana ${w.n} do plano · ${br(w.ini)} a ${br(w.fim)}</h2><div class="muted">${esc(z.tit)}</div><div>${esc(z.txt)}</div></section>`; }
+  if (w){ const z = semanaTxt(w, P); h += `<section class="card"><h2>Semana ${w.n} do plano · <span style="white-space:nowrap">${br(w.ini)} a ${br(w.fim)}</span></h2><div class="muted">${esc(z.tit)}</div><div>${esc(z.txt)}</div></section>`; }
   return h;
 }
 function curWeek(){ const t = today(); let cur = null; for (const w of WEEKS) if (w[1] <= t) cur = w; return cur; }
@@ -2603,7 +2733,7 @@ function vAulas(){
   if (fVis === "edital") return tg + vEdital();
   let h = tg + `<section class="card"><input type="search" id="busca" placeholder="Buscar aula, lei ou item do edital" value="${esc(fBusca)}" aria-label="Buscar aula">
     <div class="chips" role="group" aria-label="Filtrar por bloco">${["todos",...blocosOrd()].map(b=>`<button class="chip" data-bloco="${b}" aria-pressed="${fBloco===b}">${b==="todos"?"Todos":"Bloco "+b}</button>`).join("")}</div>
-    <div class="muted">${cargoAtual()==="cfo" ? `${plat() === "estrategia" ? "Aulas dos cursos PM-GO (Cadete) do Estratégia" : "Aulas na ordem do edital (estrutura do curso PM-GO Cadete)"} e, em Português, as unidades do material recomendado, na ordem de estudo. Toque numa aula para ver o material, marcar as revisões, o % de acerto e o "não domino".` : `Edital verticalizado (${esc(CONC[cargoAtual()].edital.replace("Edital-base: ",""))}), uma unidade por tópico, na ordem dos seus blocos. Toque numa unidade para marcar as revisões, o % de acerto e o "não domino".`}</div></section>`;
+    <div class="muted">${cargoAtual()==="cfo" ? `${plat() === "estrategia" ? "Aulas dos cursos PM-GO (Cadete) do Estratégia" : "Aulas na ordem do edital (estrutura do curso PM-GO Cadete)"} e, em Português, as unidades do material recomendado, na ordem de estudo. Toque numa aula para ver o material, marcar as revisões, o % de acerto e o "não domino".` : `Uma aula por tópico do edital, na ordem dos seus blocos. Edital: ${esc(CONC[cargoAtual()].edital.replace("Edital-base: ",""))}. Toque numa aula para marcar as revisões, o % de acerto e o "não domino".`}</div></section>`;
   const q = fBusca.trim().toLowerCase();
   const groups = [];
   for (const x of T){
@@ -2669,7 +2799,7 @@ function vEdital(){
   let tot = 0, teo = 0, andT = 0, ls1 = 0, r3 = 0, qt = 0, ac = 0; const linhas = [];
   let nrm = 0;
   for (const m of E){ const rs = m.its.map(it => { const key = cg + "|" + m.k + "|" + it.n, e = edItem(it, key, qa); e.rm = !!e.s.rm; if (e.rm){ nrm++; return {it, key, e}; } tot++; if (e.pdf || e.vidOk || e.je) teo++; else if (e.feitas) andT++; if (e.ls[0]) ls1++; if (e.rv[2]) r3++; qt += e.qt; ac += e.ac; return {it, key, e}; }); linhas.push({m, rs}); }
-  const ck = (on, auto, attr, tit, meio) => `<button class="evc${on ? " on" : ""}${auto ? " auto" : ""}${!on && meio ? " meio" : ""}" ${attr} title="${tit}${auto ? " (marcado pela aula)" : !on && meio ? ` (${meio} aulas concluídas)` : ""}" aria-pressed="${on}">${on ? "✓" : meio || ""}</button>`;
+  const ck = (on, auto, attr, tit, meio) => `<button class="evc${on ? " on" : ""}${auto ? " auto" : ""}${!on && meio ? " meio" : ""}" ${attr} title="${tit}${auto ? " (marcado pela aula)" : !on && meio ? ` (${meio} aula${meio === 1 ? "" : "s"} concluída${meio === 1 ? "" : "s"})` : ""}" aria-pressed="${on}">${on ? "✓" : meio || ""}</button>`;
   const cab = `<div class="evH"><span class="evTx">Item do edital</span><span class="evG ls"><i>Lei seca</i><b>1</b><b>2</b><b>3</b></span><span class="evG q"><i>Questões</i><b>Qtd</b><b>Ac.</b></span><span class="evG c"><i>Curso</i><b>PDF</b><b>Víd.</b></span><span class="evG r"><i>Revisões</i><b>1</b><b>2</b><b>3</b></span></div>`;
   let h = `<section class="card"><h2>Edital verticalizado</h2><div class="muted">${esc(CONC[cg].edital)}${EDV[cg] ? " · texto oficial do conteúdo programático" : " · itens agrupados pelas aulas do plano"}. PDF, vídeo, questões e revisões se marcam sozinhos quando você conclui a aula; lei seca você marca a cada leitura. Toque no item para ver as aulas ligadas a ele.</div>
     <div class="edTot"><div><b>${pc(teo, tot)}%</b><span>teoria (${teo}/${tot} itens${andT ? `, ${andT} em andamento` : ""})</span></div><div><b>${pc(ls1, tot)}%</b><span>lei seca lida 1x</span></div><div><b>${qt ? pc(ac, qt) + "%" : "–"}</b><span>${qt} questões</span></div></div>
@@ -2707,7 +2837,7 @@ function vCronoBlocos(){
     const its = T.filter(x => blocoDe(x) === b), left = its.filter(x => !(S.t[x[I_ID]]||{}).f).length;
     let n = Math.ceil(left / porDia); const ini = d; while (n > 0 && S.perfil){ d = add(d,1); if (S.perfil.dias.includes(parse(d).getDay())) n--; }
     const gs = grupos().filter(g => its.some(x => x[I_MAT]===g.m && x[I_BL]===g.ob));
-    h += `<section class="card"><h2>Bloco ${b}${b===b0?" · agora":""}</h2><div>${gs.map(g => esc(gNome(g))).join(" · ")}</div>
+    h += `<section class="card"><h2>Bloco ${b}${b===b0?" · agora":""}</h2><div>${[...new Set(gs.map(g => esc(gNome(g))))].join(" · ")}</div>
       <div class="bar2"><i style="width:${((its.length-left)/its.length*100).toFixed(0)}%"></i></div>
       <div class="muted">${its.length-left} de ${its.length} aulas${left ? ` · previsão: ${br(ini)} a ${br(d)}/${d.slice(0,4)}` : " · concluído"}</div></section>`;
   }
@@ -2721,7 +2851,7 @@ function vCrono(){
   const left = b ? T.filter(x => blocoDe(x)===b && !(S.t[x[I_ID]]||{}).f).length : 0;
   let h = `<section class="card"><h2>Cronograma</h2><div class="muted">Base: Edital 003/2022 (AOCP). Quando o novo edital sair, confira o conteúdo. As datas supõem cerca de 2 aulas por dia no Bloco I; se o seu ritmo for outro, o app segue o seu ritmo e o cronograma estica.</div>${b?`<div><b>Bloco ${b}:</b> faltam ${left} aulas.</div>`:""}`;
   for (const w of WEEKS){
-    h += `<div class="week${cw && cw[0]===w[0]?" now":""}"><input type="checkbox" data-week="${w[0]}" ${S.w[w[0]]?"checked":""} aria-label="Semana ${w[0]} feita">
+    h += `<div class="week${cw && cw[0]===w[0]?" now":""}"><label class="wkCk"><input type="checkbox" data-week="${w[0]}" ${S.w[w[0]]?"checked":""} aria-label="Semana ${w[0]} feita"></label>
       <div class="txt"><div><span class="wk">${w[0]}</span> <b>${w[2]}</b> · ${esc(w[3])}</div><div>${esc(w[4])}</div>${w[5].replace(/^Dias? [\d, e]+:?\s*/,"")?`<div class="muted">Dica: ${esc(w[5].replace(/^Dias? [\d, e]+:?\s*/,""))}</div>`:""}</div></div>`;
   }
   return h + `</section>`;
@@ -2729,20 +2859,20 @@ function vCrono(){
 
 function vRotina(){
   return `<section class="card"><h2>O dia de ${META_DIA/3600} hora${META_DIA===3600?"":"s"}</h2><ol class="steps">
-    <li><b>Revisões do dia</b> (~1h, cresce até ~2h). Rev 48h: monte o caderno de questões da aula ${plat() === "gran" ? "no Gran Questões (ou no TEC Concursos)" : plat() === "estrategia" ? "no Sistema de Questões do Estratégia (ou no TEC Concursos)" : "no seu sistema de questões (TEC Concursos, QConcursos…)"} e resolva tudo, copiando erros e dúvidas com o comentário para o caderno de erros. Rev 7 e 30 dias: releia o caderno de erros e o resumo, ou o Passo Estratégico da matéria.</li>
-    <li><b>Aula nova, matéria A</b> (~1h15). PDF ou videoaula acelerada${cargoAtual()==="cfo" ? " (em Português, o material de cada unidade)" : ""}, resumo curto pensando em como cai na prova, lei seca nas matérias jurídicas.</li>
-    <li><b>Aula nova, matéria B</b> (~1h15). Mesmo processo. Terminou a aula: toque em "Terminei" e as revisões entram na agenda.</li>
+    <li><b>Revisões do dia</b>${META_DIA === 14400 ? " (~1h, cresce até ~2h)" : ""}. Rev 48h: monte o caderno de questões da aula ${plat() === "gran" ? "no Gran Questões (ou no TEC Concursos)" : plat() === "estrategia" ? "no Sistema de Questões do Estratégia (ou no TEC Concursos)" : "no seu sistema de questões (TEC Concursos, QConcursos…)"} e resolva tudo, copiando erros e dúvidas com o comentário para o caderno de erros. Rev 7 e 30 dias: releia o caderno de erros e o resumo${plat() === "estrategia" ? ", ou o Passo Estratégico da matéria" : ""}.</li>
+    <li><b>Aula nova${porDiaPlano() > 1 ? ", matéria A" : ""}</b>${META_DIA === 14400 ? " (~1h15)" : ""}. PDF ou videoaula acelerada${cargoAtual()==="cfo" ? " (em Português, o material de cada unidade)" : ""}, resumo curto pensando em como cai na prova, lei seca nas matérias jurídicas. Terminou a aula: toque em "Terminei" e as revisões entram na agenda.</li>
+    ${porDiaPlano() > 1 ? `<li><b>Aula nova, matéria B</b>${META_DIA === 14400 ? " (~1h15)" : ""}. Mesmo processo.</li>` : ""}
     <li><b>Fechamento</b> (10 min). O que ficou pela metade é a primeira coisa de amanhã.</li>
-    <li><b>Sexta</b> (+15 min). Planeje a semana seguinte no Cronograma.</li></ol>
-    <div class="muted">Se as revisões tomarem as 4h, não comece aula nova naquele dia. Pausas ficam fora das 4h líquidas.</div></section>
+    <li><b>Sexta</b> (+15 min). Planeje a semana seguinte na aba Plano.</li></ol>
+    <div class="muted">Se as revisões tomarem todo o seu tempo, não comece aula nova naquele dia. Pausas não contam como horas líquidas.</div></section>
   <section class="card"><h2>Filtros do caderno de questões</h2><div class="kv">
     <b>Assunto</b><span>Os itens do edital da aula (um caderno por aula)</span>
     <b>Banca</b><span>${esc(CONC[cargoAtual()].banca)}</span>
     <b>Ano</b><span>Últimos 5 anos; depois, os 5 anteriores</span>
     <b>Excluir</b><span>Desatualizadas e anuladas, sempre</span>
     <b>Meta</b><span>90% só ao refazer as erradas, depois da revisão de 30 dias</span></div></section>
-  ${S.perfil ? `<section class="card"><h2>Seus blocos</h2><div class="kv">${blocosOrd().map(b => `<b>Bloco ${b}</b><span>${grupos().filter(g => blocoDe([0,g.m,0,0,g.ob])===b).map(g => esc(gNome(g))).join(" · ")}</span>`).join("")}</div>
-    <div class="muted">Montados pelo seu diagnóstico (nível ${NIVEIS[S.perfil.nivel].nome}). Nos dias de estudo, o app reveza as matérias do bloco atual. Refaça o diagnóstico em Minha conta.</div></section>` : `<section class="card"><h2>Rodízio de matérias</h2><div class="kv">
+  ${S.perfil ? `<section class="card"><h2>Seus blocos</h2><div class="kv">${blocosOrd().map(b => `<b>Bloco ${b}</b><span>${[...new Set(grupos().filter(g => blocoDe([0,g.m,0,0,g.ob])===b).map(g => esc(gNome(g))))].join(" · ")}</span>`).join("")}</div>
+    <div class="muted">Montados pelo seu diagnóstico (nível ${NIVEIS[S.perfil.nivel].nome}). ${matLivre() ? "As aulas novas vêm das matérias que você escolheu na aba Hoje, sem limite de bloco." : "Nos dias de estudo, o app reveza as matérias do bloco atual."} Refaça o diagnóstico em Minha conta.</div></section>` : `<section class="card"><h2>Rodízio de matérias</h2><div class="kv">
     <b>Bloco I</b><span>Seg e qua: Português + Constitucional. Ter e qui: Administrativo + Penal. Sex: Português + Administrativo</span>
     <b>Bloco II</b><span>Seg, qua e sex: Processo Penal + Leg. Penal Especial. Ter e qui: Penal Militar + Proc. Penal Militar</span>
     <b>Bloco III</b><span>Realidade de Goiás, Redação Oficial, Constituição de GO e Estatuto dos PMs de GO</span></div>
@@ -2765,13 +2895,13 @@ let GR = null, grBusy = false, grErr = "";
 async function grLoad(){
   const c = syncCfg(); if (!c || grBusy) return;
   grBusy = true; grErr = "";
-  try { const r = await api({acao:"grupo_info", t:c.t}); if (r.ok) GR = r; else if (r.erro === "sessao"){ setConta(null); } else grErr = r.erro || "erro"; }
+  try { const r = await api({acao:"grupo_info", t:c.t}); if (r.ok) GR = r; else if (r.erro === "sessao"){ setConta(null); } else grErr = r.erro || "Não foi possível carregar os grupos."; }
   catch(e){ grErr = "Sem conexão. Tente de novo."; }
   grBusy = false; if (tab === "grupo") render();
 }
 async function grAct(body, ok){
   const c = syncCfg(); if (!c) return;
-  try { const r = await api(Object.assign({t:c.t}, body)); if (!r.ok){ toast(r.erro || "Não deu certo"); return; } if (ok) ok(r); await grLoad(); }
+  try { const r = await api(Object.assign({t:c.t}, body)); if (!r.ok){ toast(r.erro || "Não deu certo. Tente de novo"); return; } if (ok) ok(r); await grLoad(); }
   catch(e){ toast("Sem conexão. Tente de novo"); }
 }
 function quando(ms){
@@ -2798,7 +2928,7 @@ function resumoMembro(m){
   let ult7 = 0; for (let i=0;i<7;i++) ult7 += dia(add(t,-i));
   return {seen, late, hoje, pct: pcts.length ? Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length) : null, hojeH: dia(t), sem, ult7, porMat, porBl, run: !!m.run};
 }
-function convite(g){ return "Entre no meu grupo de estudos. 1) Abra " + PAGES + " (ou instale o app que eu te passar). 2) Na aba Rotina, crie sua conta. 3) Na aba Grupo, digite o código " + g.codigo + "."; }
+function convite(g){ return "Entre no meu grupo de estudos. 1) Abra " + PAGES + " (ou instale o app que eu te passar). 2) Crie sua conta e faça o diagnóstico. 3) Na aba Ranking, em Entrar em um grupo, digite o código " + g.codigo + "."; }
 let RK = null, rkBusy = false, rkErr = "", rkEm = 0, rkFil = "todos";
 async function rkLoad(){ // ranking da semana entre todos os alunos
   const c = syncCfg(); if (!c || rkBusy) return; rkBusy = true; rkErr = "";
@@ -2816,7 +2946,7 @@ function vRanking(){
   const meu = cargoAtual(), lista = rkFil === "meu" ? RK.lista.filter(x => contSrc(x.c || "") === contSrc(meu)) : RK.lista;
   const eu = RK.eu;
   h += RK.off ? `<div class="rkEu">Você escolheu não aparecer no ranking.</div>`
-    : eu ? `<div class="rkEu"><b>${eu.pos}º lugar</b> de ${RK.total} · ${eu.p} pontos<span>${n1(eu.h)}h · ${eu.a} aula${eu.a === 1 ? "" : "s"} · ${eu.dm} dia${eu.dm === 1 ? "" : "s"} na meta${eu.sm ? " · meta da semana batida" : ""}</span></div>`
+    : eu ? `<div class="rkEu"><b>${eu.pos}º lugar</b> de ${RK.total} · ${eu.p} ponto${eu.p === 1 ? "" : "s"}<span>${n1(eu.h)}h · ${eu.a} aula${eu.a === 1 ? "" : "s"} · ${eu.dm} dia${eu.dm === 1 ? "" : "s"} na meta${eu.sm ? " · meta da semana batida" : ""}</span></div>`
     : `<div class="rkEu">Você ainda não pontuou nesta semana. Estude com o cronômetro ligado e conclua uma aula para entrar no ranking.</div>`;
   h += `<div class="chips" role="group" aria-label="Filtrar ranking"><button class="chip" data-rkf="todos" aria-pressed="${rkFil === "todos"}">Todos os concursos</button><button class="chip" data-rkf="meu" aria-pressed="${rkFil === "meu"}">${esc((CONC[meu] && CONC[meu].curto || "Meu concurso").replace(/^Plano /, ""))}</button></div>`;
   h += lista.length ? lista.map((x, i) => { const pos = rkFil === "meu" ? i + 1 : x.pos;
@@ -2844,11 +2974,11 @@ function vGrupo(){
         return {m, g, xs}; }).sort((a,b) => b.xs - a.xs || b.g.xp - a.g.xp);
       h += `<h2 style="margin:10px 0 0">Ranking da semana</h2>` + rk.map((x,i) => `<div class="rank"><span class="pos p${i+1}">${i+1}º</span><span class="ins">${insig(x.g.L)}</span><span><b>${esc(x.m.nome||x.m.u)}</b><br><span class="muted">${esc(x.g.pat.nome)} · nível ${x.g.L} · sequência ${x.g.streak}</span></span><span class="xs">${x.xs} XP</span></div>`).join("");
     }
-    if (!ms.length) h += `<div class="empty">Ninguém entrou ainda. Mande o convite: a pessoa cria a conta e digita o código na aba Grupo.</div>`;
+    if (!ms.length) h += `<div class="empty">Ninguém entrou ainda. Mande o convite: a pessoa cria a conta e digita o código na aba Ranking.</div>`;
     for (const {m, r} of ms){
       const bl = ["I","II","III"].map(b => `Bloco ${b}: ${r.porBl[b][0]}/${r.porBl[b][1]}`).join(" · ");
       h += `<details class="mat"><summary><div style="flex:1;min-width:0"><div><b>${esc(m.nome||m.u)}</b>${r.run ? ` <span class="pill due">estudando agora</span>` : ""}${r.late ? ` <span class="pill late">${r.late} rev. atrasada${r.late>1?"s":""}</span>` : ""}</div>
-        <div class="muted">${r.seen}/${T.length} aulas · hoje ${hm(r.hojeH)} · semana ${hm(r.sem)} de 20h · ${esc(quando(m.at))}</div>
+        <div class="muted">${r.seen}/${T.length} aulas · hoje ${hm(r.hojeH)} · semana ${hm(r.sem)} · ${esc(quando(m.at))}</div>
         <div class="bar"><i style="width:${(r.seen/T.length*100).toFixed(1)}%"></i></div></div></summary>
         <div class="kv"><b>Revisões</b><span>${r.late} atrasada${r.late===1?"":"s"}, ${r.hoje} para hoje</span>
         <b>Média de acertos</b><span>${r.pct===null ? "sem registro" : r.pct+"%"}</span>
@@ -2896,7 +3026,7 @@ function openAula(id){
   let h = `<div class="code">${esc(MAT[m])} · ${esc(x[I_AULA])} · Bloco ${blocoDe(x)}</div><h2 style="text-transform:none;letter-spacing:0">${esc(x[I_TIT])}</h2>
     <div class="muted">Edital: ${esc(x[I_ED])}</div>`;
   if (x[I_OBS]) h += `<div class="muted">${esc(x[I_OBS])}</div>`;
-  h += `<div class="row" style="flex-wrap:wrap">${isPJ(x) || !linkAula(x) ? "" : `<a class="btn small ghost" href="${linkAula(x)}" target="_blank" rel="noopener">${nomeLinkAula(x).replace(/^./, c => c.toUpperCase())}</a>`}${plat() === "estrategia" && CONC[cargoAtual()].links && PASSO[m]?`<a class="btn small ghost" href="${EC+PASSO[m]}/aulas" target="_blank" rel="noopener">Passo Estratégico</a>`:""}</div>
+  h += `<div class="row" style="flex-wrap:wrap">${isPJ(x) || !linkAula(x) ? "" : `<a class="btn small ghost" href="${linkAula(x)}" target="_blank" rel="noopener">${nomeLinkAula(x).replace(/^./, c => c.toUpperCase())}</a>`}${plat() === "estrategia" && CONC[cargoAtual()].links && PASSO[m]?`<a class="btn small ghost" href="${EC+PASSO[m]}/aulas" target="_blank" rel="noopener">Passo Estratégico</a>`:""}${tecLink(m)}</div>
     ${isPJ(x) ? pjList(x) : ""}
     <label class="switch"><input type="checkbox" id="dNd" ${s.nd?"checked":""}> Não domino (marcar em vermelho)</label>
     ${regraLivre() ? `<label class="f" for="dF">Data em que terminei a aula<input type="date" id="dF" value="${s.f||""}"></label>
@@ -2909,7 +3039,7 @@ function openAula(id){
     h += `<div>`;
     for (const v of r){
       const t = today(), cls = v.ok ? "done" : (v.d < t ? "late" : v.d===t ? "due" : "");
-      h += `<div class="revrow"><span><b>Rev ${v.n}</b> <span class="muted">${v.tipo}</span></span><span class="pill ${cls}">${br(v.d)}</span><input type="checkbox" data-rk="${v.k}" ${v.ok?"checked":""} ${!v.ok && v.d > t && !regraLivre() ? 'disabled title="Ainda não chegou o dia desta revisão"' : ""} aria-label="Rev ${v.n} feita" style="width:22px;height:22px;accent-color:var(--accent)"></div>`;
+      h += `<div class="revrow"><span><b>Rev ${v.n}</b> <span class="muted">${v.tipo}</span></span><span class="pill ${cls}">${br(v.d)}</span><label class="revCk"><input type="checkbox" data-rk="${v.k}" ${v.ok?"checked":""} ${!v.ok && v.d > t && !regraLivre() ? 'disabled title="Ainda não chegou o dia desta revisão"' : ""} aria-label="Rev ${v.n} feita" style="width:22px;height:22px;accent-color:var(--accent)"></label></div>`;
     }
     h += `</div>`;
   }
@@ -2927,7 +3057,7 @@ function openAula(id){
   const dT = sh.querySelector("#dToday"); if (dT) dT.onclick = () => lsGate(id, () => { if (regraLivre()){ s.f = today(); s.d48=s.d7=s.d30=false; } else if (!terminar(id)) return; save(); render(); toast("Revisões programadas"); fcPosAula(id, () => openAula(id)); });
   lsPreencheAula(id, sh);
   const dJ = sh.querySelector("#dJaDes"); if (dJ) dJ.onclick = () => { const cg = cargoAtual(); for (const m of edEstrutura()) for (const it of m.its) if (it.a.includes(id)){ const e = evS(cg + "|" + m.k + "|" + it.n); e.je = 0; e.pdf = 0; e.vid = 0; e.up = Date.now(); } delete s.f; delete s.ja; s.d48 = s.d7 = s.d30 = false; reopen(); toast("A aula voltou para a sua fila"); };
-  const c = sh.querySelector("#dClear"); if (c) c.onclick = () => { delete s.f; s.d48=s.d7=s.d30=false; reopen(); };
+  const c = sh.querySelector("#dClear"); if (c) c.onclick = () => { delete (fcS().pend || {})[id]; delete s.f; s.d48=s.d7=s.d30=false; reopen(); };
   sh.querySelectorAll("[data-rk]").forEach(el => el.onchange = e => { const rv = (revs(id)||[]).find(v => v.k === el.dataset.rk); if (e.target.checked && rv && rv.d > today() && !regraLivre()){ e.target.checked = false; toast("Esta revisão é só em " + br(rv.d)); return; } s[el.dataset.rk] = e.target.checked; reopen(); });
   sh.querySelector("#dPct").oninput = e => { const v = e.target.value; s.pct = v===""?undefined:Math.max(0,Math.min(100,Number(v))); save(); };
   sh.querySelector("#dObs").oninput = e => { s.obs = e.target.value; save(); };
@@ -2937,9 +3067,53 @@ function openAula(id){
   const fx = sh.querySelector("#dFcFix"); if (fx) fx.onclick = () => fcPosAula(id, () => openAula(id));
   const fr = sh.querySelector("#dFcRev"); if (fr) fr.onclick = () => { tmRevisa(id, "Revisão"); fcRevisar(c => c.a === id, x[I_TIT]); };
 }
-function closeDlg(){ tmVolta(); document.getElementById("dlg").classList.remove("open"); render(); }
+let DLG_FIM = null; function dlgFim(){ const f = DLG_FIM; DLG_FIM = null; if (f) f(); } // sessão de cartões ou questões fechada por fora: registra o que foi feito
+function closeDlg(){ dlgFim(); tmVolta(); document.getElementById("dlg").classList.remove("open"); render(); }
 document.getElementById("dlg").addEventListener("click", e => { if (e.target.id==="dlg") closeDlg(); });
-window.appBack = function(){ const d = document.getElementById("dlg"); if (d.classList.contains("open")){ closeDlg(); return true; } if (tab!=="hoje"){ tab="hoje"; render(); return true; } return false; };
+/* janelas: voltar do Android e Esc fecham só a de cima; o foco entra na janela, não sai dela e volta para onde estava */
+const CAMADAS = "#tour, .p3d, .celebra, #leiseca.on, #central.on, #dlg.open, #quiz.on";
+function camada(){ for (const q of CAMADAS.split(", ")){ const e = document.querySelector(q); if (e) return e; } return null; }
+function vFecha(){
+  const e = camada();
+  if (!e){ if (tab === "hoje") return false; tab = "hoje"; render(); return true; }
+  if (e.id === "tour") tourFim();
+  else if (e.id === "leiseca"){ const b = (e.dataset.lista && $("lsVolta")) || $("lsFecha"); if (b) b.click(); else { e.classList.remove("on"); document.documentElement.classList.remove("lsAberto"); } }
+  else if (e.id === "central"){ const f = $("cpFicha"); if (f && f.classList.contains("on")){ f.classList.remove("on"); f.innerHTML = ""; } else window.CentralProf.fechar(); }
+  else if (e.id === "dlg") closeDlg();
+  else if (e.id === "quiz"){ const b = $("qBack") || $("qClose"); if (!b) return false; b.click(); }
+  else e.querySelector("button.abtn").click();
+  return true;
+}
+window.appBack = vFecha;
+let V_ON = !!(history.state && history.state.pt), V_IG = false; // V_ON: há uma entrada no histórico à espera do botão voltar
+function vConfere(){
+  if (window.CFO || V_IG) return; const e = camada(), q = e ? e.id !== "quiz" || !!($("qBack") || $("qClose")) : tab !== "hoje" && !!S.perfil && !!syncCfg();
+  if (q && !V_ON){ V_ON = true; history.pushState({pt: 1}, ""); } else if (!q && V_ON){ V_ON = false; V_IG = true; history.back(); setTimeout(() => { V_IG = false; }, 1000); }
+}
+window.addEventListener("popstate", () => { if (window.CFO) return; const meu = V_IG; V_IG = false; if (!meu && V_ON){ V_ON = false; vFecha(); } if (location.hash && location.hash !== "#professor") history.replaceState(history.state, "", "#" + tab); vConfere(); });
+setInterval(vConfere, 400);
+let F_ULT = "", F_VOLTA = "", TOQUE = {t: 0};
+const fSel = b => !b ? "" : b.id ? "#" + CSS.escape(b.id) : (() => { const a = [...b.attributes].find(x => x.name.startsWith("data-")); return a ? `[${a.name}="${CSS.escape(a.value)}"]` : ""; })();
+document.addEventListener("click", e => {
+  if (!e.isTrusted) return; const b = e.target.closest && e.target.closest("button, a"); if (b) F_ULT = fSel(b); setTimeout(vConfere, 60);
+  if (!e.detail) return; // teclado
+  const n = performance.now(), cm = e.target.closest ? e.target.closest(CAMADAS) : null, p = TOQUE;
+  if (p.el && n - p.t < 350 && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 24 && (!p.el.isConnected || p.cm !== cm) && !e.target.closest("[data-tmadd]")){ e.stopPropagation(); e.preventDefault(); return; } // toque duplo: o 2º cairia no botão que acabou de aparecer no lugar
+  TOQUE = {t: n, x: e.clientX, y: e.clientY, el: e.target, cm};
+}, true);
+document.addEventListener("keydown", e => {
+  const c = camada(); if (!c) return;
+  if (e.key === "Escape" && (c.id === "dlg" || c.matches(".p3d, .celebra"))){ e.preventDefault(); e.stopPropagation(); vFecha(); return; }
+  if (e.key !== "Tab") return;
+  const fs = [...c.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex='0']")].filter(x => !x.disabled && x.getClientRects().length); if (!fs.length) return;
+  const a = document.activeElement, dentro = c.contains(a);
+  if (!dentro || (e.shiftKey ? a === fs[0] || a === $("sheet") : a === fs[fs.length - 1])){ e.preventDefault(); fs[e.shiftKey ? fs.length - 1 : 0].focus(); }
+}, true);
+new MutationObserver(() => {
+  const d = $("dlg"), sh = $("sheet"), on = d.classList.contains("open"); if (on === (d.dataset.f === "1")) return; d.dataset.f = on ? "1" : "";
+  if (on){ F_VOLTA = F_ULT; const h = sh.querySelector("h2"); d.setAttribute("aria-label", h ? h.textContent : "Janela"); sh.tabIndex = -1; sh.style.outline = "none"; if (!sh.contains(document.activeElement)) sh.focus({preventScroll: true}); }
+  else if (!camada()){ const a = document.activeElement; let v = null; try { v = F_VOLTA && document.querySelector(F_VOLTA); } catch(x){} if (v && (!a || a === document.body || d.contains(a))) v.focus({preventScroll: true}); }
+}).observe($("dlg"), {attributes: true, attributeFilter: ["class"]});
 
 /* ---------- render ---------- */
 
@@ -2948,7 +3122,7 @@ const TOUR = [
   {t:"Bem-vindo ao Plano Tático", x:"Em um minuto você conhece cada parte do app. Se preferir, pode pular: o tutorial fica guardado em Minha conta para ver depois."},
   {sel:'nav.tabs [data-tab="hoje"]', tab:"hoje", t:"Hoje", x:"Suas missões do dia: a aula nova (no máximo 3 por dia), as revisões que vencem hoje e os flashcards do dia. Comece sempre por aqui."},
   {sel:"#tmToggle", tab:"hoje", t:"Cronômetro de horas líquidas", x:"Escolha a matéria e o assunto e toque para começar. Pause quando parar. O tempo vai para o gráfico da aba Horas."},
-  {sel:'nav.tabs [data-tab="aulas"]', tab:"aulas", t:"Aulas", x:"Todo o edital, por matéria. Toque numa aula para abrir o link do curso, marcar como estudada e acompanhar as revisões de 48 horas, 7 e 30 dias."},
+  {sel:'nav.tabs [data-tab="aulas"]', tab:"aulas", t:"Aulas", x:"Todo o edital, por matéria. Toque numa aula para abrir o link do curso, tocar em Terminei quando concluir e acompanhar as revisões de 48 horas, 7 e 30 dias."},
   {sel:'nav.tabs [data-tab="horas"]', tab:"horas", t:"Horas", x:"O gráfico do seu tempo por matéria e por assunto, na semana, no mês ou no período que quiser. Aqui você também registra as questões do TEC, com acertos e erros."},
   {sel:'nav.tabs [data-tab="crono"]', tab:"crono", t:"Plano", x:"Seu plano semana a semana até a prova, montado pelo diagnóstico. Também mostra o curso indicado na plataforma que você escolheu."},
   {sel:'nav.tabs [data-tab="rotina"]', tab:"rotina", t:"Rotina", x:"Como organizar o dia de estudo, os filtros do caderno de questões, os seus blocos de matérias e o backup dos dados."},
@@ -2958,9 +3132,10 @@ const TOUR = [
   {t:"Tudo pronto!", x:"Agora é com você. Comece pela aba Hoje e siga o plano um dia de cada vez. Bons estudos!", fim:true}
 ];
 /* novidades da versão: mesmo balão do tutorial, aparece uma vez para quem já fez o tutorial e fica em Minha conta */
-const NOV_V = "v92";
+const NOV_V = "v94";
 const NOV_INST = {t:"O instrutor agora te cobra", x:"Uma vez por dia ele abre o app com as suas aulas, as revisões e o que está atrasado. No celular, pode mandar um bom dia com a missão e uma cobrança à noite, só se faltar algo. Ligue em Minha conta, no botão \"Instrutor no celular\"."};
-const TOUR_V92 = [Object.assign({fim:true}, NOV_INST)]; // quem já viu as novidades anteriores vê só este passo
+const NOV_TEC = {t:"Seus cadernos do TEC no plano", x:"Vincule uma vez o caderno do TEC Concursos de cada matéria. O botão \"Resolver no TEC\" aparece nas aulas e revisões dela, e você pode trazer os acertos e erros colando a página do gabarito. Fica em Minha conta e na aba Horas. Não pedimos sua senha do TEC."};
+const TOUR_V94 = () => (S.nov || {}).v92 ? [Object.assign({fim:true}, NOV_TEC)] : [NOV_INST, Object.assign({fim:true}, NOV_TEC)]; // quem já viu as novidades anteriores vê só o que falta
 const TOUR_NOVO = [
   {t:"Novidades no seu Plano Tático", x:"Seu plano ganhou funções novas. Em poucos passos eu te mostro onde estão. Se preferir, pode fechar: as novidades ficam em Minha conta."},
   {sel:"#evRm", tab:"aulas", fv:"edital", t:"Escolha os assuntos que vai estudar", x:"No edital verticalizado, toque em \"Escolher assuntos\" e desmarque os itens que você não vai estudar. As aulas ligadas só a esses itens saem do seu plano, sem atrasar nada. Mudou de ideia? É só marcar de novo."},
@@ -2969,13 +3144,14 @@ const TOUR_NOVO = [
   {sel:"#secRev", tab:"hoje", t:"Revisar já liga o cronômetro", x:"Ao tocar em Revisar, o cronômetro começa sozinho na matéria e no assunto da revisão. Você só estuda; o tempo já vai para as suas horas."},
   {sel:"#lsAbre", tab:"hoje", t:"Lei seca com filtro de matérias", x:"No Vade Mecum, filtre as leis pela matéria que está estudando e leia os artigos com as marcações do Plano Tático."},
   NOV_INST,
+  Object.assign({sel:".tecConv", tab:"horas"}, NOV_TEC),
   {t:"É isso!", x:"Bons estudos. Para rever estas novidades, abra Minha conta e toque em \"Ver novidades\".", fim:true}
 ];
 let TOUR_I = -1, TOURL = TOUR, TOUR_NOV = false, TOUR_FV = null;
 function tourVai(p){ let mud = false; if (p.tab && tab !== p.tab){ tab = p.tab; mud = true; } if (p.fv && fVis !== p.fv){ if (TOUR_FV === null) TOUR_FV = fVis; fVis = p.fv; mud = true; } if (mud) render(); }
 function tourAlvo(p){ if (!p.sel) return null; const e = document.querySelector(p.sel); if (!e || e.hidden || !e.getClientRects().length) return null; return e; }
 function tourFim(){ TOUR_I = -1; const w = $("tour"); if (w) w.remove(); window.removeEventListener("resize", tourPos); document.removeEventListener("keydown", tourTecla);
-  S.nov = S.nov || {}; S.nov[NOV_V] = S.nov.v89 = 1; INST_SES = true; // não abre o pop-up do dia logo em seguida
+  S.nov = S.nov || {}; S.nov[NOV_V] = S.nov.v92 = S.nov.v89 = 1; INST_SES = true; // não abre o pop-up do dia logo em seguida
   if (!TOUR_NOV) S.tour = 1; // quem acabou de fazer o tutorial já vê o app atual
   if (TOUR_FV !== null){ fVis = TOUR_FV; TOUR_FV = null; }
   TOURL = TOUR; TOUR_NOV = false; save(); }
@@ -3000,7 +3176,7 @@ function tourIr(i, dir){
   if (i < 0) i = 0; if (i >= TOURL.length){ tourFim(); return; }
   TOUR_I = i; const p = TOURL[i];
   tourVai(p);
-  const el = tourAlvo(p); if (el) try { el.scrollIntoView({block:"nearest"}); } catch(e){}
+  const el = tourAlvo(p); if (el) try { el.scrollIntoView({block: el.getBoundingClientRect().height < innerHeight * .5 ? "center" : "start"}); } catch(e){} // no meio da tela: a barra de baixo não cobre o alvo
   let w = $("tour");
   if (!w){ w = document.createElement("div"); w.id = "tour"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", TOUR_NOV ? "Novidades do app" : "Tutorial do app");
     w.innerHTML = `<div class="trLuz"></div><div class="trBal" aria-live="polite"></div>`; document.body.appendChild(w);
@@ -3017,14 +3193,14 @@ function tourIr(i, dir){
   b.querySelector(".trProx").focus({preventScroll:true});
 }
 function abrirTour(){ closeDlgQuiet(); TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = TOUR; TOUR_NOV = false; tourIr(0); }
-function abrirNovidades(auto){ try { closeDlgQuiet(); } catch(e){} TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = auto === true && (S.nov || {}).v89 ? TOUR_V92 : TOUR_NOVO; TOUR_NOV = true; tourIr(0); }
+function abrirNovidades(auto){ try { closeDlgQuiet(); } catch(e){} TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = auto === true && (S.nov || {}).v89 ? TOUR_V94() : TOUR_NOVO; TOUR_NOV = true; tourIr(0); }
 function talvezNov(){
   if ((S.nov||{})[NOV_V]){ talvezInst(); return; }
   const ocup = () => !S.tour || (S.nov||{})[NOV_V] || INST_SES || telaOcupada();
   if (ocup()) return;
   setTimeout(() => { if (!ocup()) abrirNovidades(true); }, 1200);
 }
-function telaOcupada(){ return TOUR_I >= 0 || !S.perfil || QZ || !!document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open, #leiseca.on, #central.on, .celebra"); }
+function telaOcupada(){ return TOUR_I >= 0 || !S.perfil || QZ || !!document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open, #leiseca.on, #central.on, .celebra, .p3d"); }
 /* ---------- instrutor do dia: 1 vez por dia, na primeira abertura, com aulas, revisões e atrasos ---------- */
 let INST_SES = false, INST_T = null; // INST_SES: nesta abertura já houve pop-up (instrutor, convite, novidades ou tutorial)
 function lsLe(k){ try { return localStorage.getItem(KEY + k) || ""; } catch(e){ return ""; } }
@@ -3085,7 +3261,7 @@ async function convDevido(){
 async function convLiga(bt){
   if (!pushSuportado()){ abrirLembrete(); return; }
   bt.disabled = true; bt.textContent = "Ligando…"; const p = S.push || {}; let e = "";
-  try { e = await ligarPush(p.h || INST_H, p.hn === undefined ? INST_HN : p.hn); } catch(x){ e = "Não foi possível ligar: " + (x && x.message || x); }
+  try { e = await ligarPush(p.h || INST_H, p.hn === undefined ? INST_HN : p.hn); } catch(x){ e = "Não foi possível ligar. Confira a internet e tente de novo"; }
   toast(e || "Instrutor ligado. Veja o aviso de teste"); abrirLembrete();
 }
 function abrirConvite(){
@@ -3100,17 +3276,17 @@ function abrirConvite(){
 }
 function talvezTour(){
   if (S.tour || TOUR_I >= 0 || !S.perfil || QZ) return;
-  if (document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open")) return;
-  setTimeout(() => { if (!S.tour && TOUR_I < 0 && S.perfil && !QZ && !document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open")) tourIr(0); }, 900);
+  if (document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open, .celebra, .p3d")) return;
+  setTimeout(() => { if (!S.tour && TOUR_I < 0 && S.perfil && !QZ && !document.querySelector("#quiz.on, #pay.on, #auth.on, #inicio.on, #dlg.open, .celebra, .p3d")) tourIr(0); }, 900);
 }
 function render(){
   header();
   const v = document.getElementById("view"), main = document.getElementById("main");
   const keep = main.scrollTop;
   const open = [...v.querySelectorAll("details.mat")].map(d => d.open);
-  if (syncCfg() && !(CONC[cargoAtual()].T || []).length && !contCache(cargoAtual())){
+  if (syncCfg() && !(CONC[cargoAtual()].T || []).length && !(contCache(cargoAtual()) && (aplicaConcurso(), true))){
     v.innerHTML = `<section class="card"><h2>Carregando seu plano…</h2><div class="muted">Buscando as aulas do seu concurso no servidor. Na primeira vez é preciso estar com internet.</div></section>`;
-    contGaranta(cargoAtual()).then(ok => { if ((CONC[cargoAtual()].T || []).length){ aplicaConcurso(); render(); } else if (!ok) v.innerHTML = `<section class="card"><h2>Sem conexão</h2><div class="muted">Conecte-se à internet e abra o app de novo para carregar o seu plano.</div></section>`; });
+    contGaranta(cargoAtual()).then(ok => { if ((CONC[cargoAtual()].T || []).length){ aplicaConcurso(); render(); } else if (!ok) v.innerHTML = `<section class="card"><h2>Sem conexão</h2><div class="muted">Conecte-se à internet e abra o app de novo para carregar o seu plano.</div><div class="row"><button class="btn small" id="cvRe">Tentar de novo</button></div></section>`; if ($("cvRe")) $("cvRe").onclick = render; });
     return;
   }
   v.innerHTML = tab==="hoje" ? vHoje() : tab==="aulas" ? vAulas() : tab==="horas" ? vHoras() : tab==="crono" ? vCrono() : tab==="grupo" ? vGrupo() : vRotina();
@@ -3137,30 +3313,30 @@ function bind(){
   v.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openAula(b.dataset.open));
   v.querySelectorAll("[data-bloco]").forEach(b => b.onclick = () => { fBloco = b.dataset.bloco; render(); });
   v.querySelectorAll("[data-vis]").forEach(b => b.onclick = () => { fVis = b.dataset.vis; render(); });
-  const pnIni = v.querySelector("#pnIni"); if (pnIni) pnIni.onclick = () => { if (S.tm.run){ tmStop(); toast("Pausado: " + hm(tmDay(today())) + " hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast("Cronômetro rodando"); } render(); };
+  const pnIni = v.querySelector("#pnIni"); if (pnIni) pnIni.onclick = () => { if (tmPassou()){ tmPergunta(); return; } if (S.tm.run){ tmStop(); toast("Pausado: " + hm(tmDay(today())) + " hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast("Cronômetro rodando"); } render(); };
   const pnEd = v.querySelector("#pnEdital"); if (pnEd) pnEd.onclick = () => { tab = "aulas"; fVis = "edital"; document.getElementById("main").scrollTop = 0; render(); };
-  v.querySelectorAll("[data-pnir]").forEach(el => el.onclick = () => { let alvo = el.dataset.pnir; if (alvo.startsWith("tab:")){ const [, tb, id] = alvo.split(":"); tab = tb; render(); try { history.replaceState(null, "", "#" + tab); } catch(e){} alvo = id; } const a = document.getElementById(alvo); if (a) a.scrollIntoView({behavior: "smooth", block: "start"}); });
+  v.querySelectorAll("[data-pnir]").forEach(el => el.onclick = () => { let alvo = el.dataset.pnir; if (alvo.startsWith("tab:")){ const [, tb, id] = alvo.split(":"); tab = tb; render(); try { history.replaceState(history.state, "", "#" + tab); } catch(e){} alvo = id; } const a = document.getElementById(alvo); if (a) a.scrollIntoView({behavior: "smooth", block: "start"}); });
   const evRe = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
   v.querySelectorAll("[data-evx]").forEach(el => el.onclick = () => { EVX = EVX === el.dataset.evx ? "" : el.dataset.evx; evRe(); });
   v.querySelectorAll("[data-evc]").forEach(el => el.onclick = () => { if (el.classList.contains("auto")){ toast("Marcado automaticamente pela aula concluída"); return; } const p = el.dataset.evc.split("|"), key = p.slice(0, 3).join("|"), c = p[3], i = p[4], s = evS(key);
     if (c === "pdf" || c === "vid") s[c] = s[c] ? 0 : 1; else { s[c] = s[c] || [0,0,0]; s[c][+i] = s[c][+i] ? 0 : 1; } s.up = Date.now(); EVX = EVX || ""; save(); evRe(); });
   const erm = v.querySelector("#evRm"); if (erm) erm.onclick = () => { EVRM = true; EVJA = false; EVX = ""; evRe(); };
   const ero = v.querySelector("#evRmOk"); if (ero) ero.onclick = () => { EVRM = false; EVJAM = ""; const n = (S.perfil.fora||[]).length; save(); render(); document.getElementById("main").scrollTop = 0; window.scrollTo(0, 0); toast(n ? `${n} aula${n > 1 ? "s" : ""} fora do seu plano` : "Todos os assuntos estão no seu plano"); };
-  v.querySelectorAll("[data-evrm]").forEach(el => el.onchange = () => { const s = evS(el.dataset.evrm); if (el.checked) delete s.rm; else s.rm = 1; EVJAM = el.dataset.evrm.split("|")[1]; rmSync(); save(); evRe(); });
-  v.querySelectorAll("[data-evrmm]").forEach(el => el.onclick = () => { const [mk, on] = el.dataset.evrmm.split("|"), cg = cargoAtual(), m = edEstrutura().find(y => y.k === mk); if (!m) return; for (const it of m.its){ const s = evS(cg + "|" + mk + "|" + it.n); if (on === "1") s.rm = 1; else delete s.rm; } EVJAM = mk; rmSync(); save(); evRe(); });
+  v.querySelectorAll("[data-evrm]").forEach(el => el.onchange = () => { const s = evS(el.dataset.evrm); if (el.checked) delete s.rm; else s.rm = 1; s.up = Date.now(); EVJAM = el.dataset.evrm.split("|")[1]; rmSync(); save(); evRe(); });
+  v.querySelectorAll("[data-evrmm]").forEach(el => el.onclick = () => { const [mk, on] = el.dataset.evrmm.split("|"), cg = cargoAtual(), m = edEstrutura().find(y => y.k === mk); if (!m) return; for (const it of m.its){ const s = evS(cg + "|" + mk + "|" + it.n); if (on === "1") s.rm = 1; else delete s.rm; s.up = Date.now(); } EVJAM = mk; rmSync(); save(); evRe(); });
   v.querySelectorAll("[data-escm]").forEach(el => el.onclick = () => { const m = el.dataset.escm, e = S.perfil.esc = (S.perfil.esc || []).filter(k => MAT[k]); const i = e.indexOf(m); if (i >= 0) e.splice(i, 1); else e.push(m); save(); const y = window.scrollY; render(); window.scrollTo(0, y); const d = document.querySelector(".escMat"); if (d) d.open = true; });
   v.querySelectorAll("[data-mpd]").forEach(el => el.onclick = () => { const n = +el.dataset.mpd; if (n) S.perfil.mpd = n; else delete S.perfil.mpd; save(); if (EVRM) evRe(); else render(); toast(n ? `${n} matéria${n > 1 ? "s" : ""} nova${n > 1 ? "s" : ""} por dia` : "Matérias por dia: automático pelas suas horas"); });
   const eja = v.querySelector("#evJa"); if (eja) eja.onclick = () => { EVJA = true; EVX = ""; evRe(); };
-  const ejo = v.querySelector("#evJaOk"); if (ejo) ejo.onclick = () => { EVJA = false; EVJAM = ""; const n = T.filter(x => (S.t[x[I_ID]]||{}).ja).length; save(); render(); document.getElementById("main").scrollTop = 0; window.scrollTo(0, 0); toast(n ? `${n} aula${n > 1 ? "s" : ""} marcada${n > 1 ? "s" : ""} como já estudada${n > 1 ? "s" : ""}: saíram da sua fila` : "Itens marcados no edital"); };
+  const ejo = v.querySelector("#evJaOk"); if (ejo) ejo.onclick = () => { EVJA = false; EVJAM = ""; const n = T.filter(x => (S.t[x[I_ID]]||{}).ja).length; save(); render(); document.getElementById("main").scrollTop = 0; window.scrollTo(0, 0); toast(n ? `${n} aula${n > 1 ? "s" : ""} marcada${n > 1 ? "s" : ""} como já estudada${n > 1 ? "s" : ""}: ${n > 1 ? "saíram" : "saiu"} da sua fila` : "Itens marcados no edital"); };
   const jaMarca = (key, on) => { const s = evS(key); if (on) s.je = 1; else { s.je = 0; s.pdf = 0; s.vid = 0; } s.up = Date.now(); };
   v.querySelectorAll("[data-evja]").forEach(el => el.onchange = () => { jaMarca(el.dataset.evja, el.checked); EVJAM = el.dataset.evja.split("|")[1]; jaSync(); save(); evRe(); });
   v.querySelectorAll("[data-evjam]").forEach(el => el.onclick = () => { const [mk, on] = el.dataset.evjam.split("|"), cg = cargoAtual(), m = edEstrutura().find(y => y.k === mk); if (!m) return; for (const it of m.its) jaMarca(cg + "|" + mk + "|" + it.n, on === "1"); EVJAM = mk; jaSync(); save(); evRe(); });
-  v.querySelectorAll("[data-evq]").forEach(el => el.onclick = () => { const q = Math.max(0, parseInt(v.querySelector("#evQ").value) || 0), a = Math.max(0, parseInt(v.querySelector("#evA").value) || 0); if (!q || a > q){ toast(a > q ? "Acertos maiores que as questões feitas" : "Informe quantas questões fez"); return; } const s = evS(el.dataset.evq); s.q = (s.q||0) + q; s.ac = (s.ac||0) + a; s.up = Date.now(); save(); toast(`${q} questões somadas`); evRe(); });
+  v.querySelectorAll("[data-evq]").forEach(el => el.onclick = () => { const q = Math.max(0, parseInt(v.querySelector("#evQ").value) || 0), a = Math.max(0, parseInt(v.querySelector("#evA").value) || 0); if (!q || a > q){ toast(a > q ? "Os acertos não podem passar das questões feitas" : "Informe quantas questões fez"); return; } const s = evS(el.dataset.evq); s.q = (s.q||0) + q; s.ac = (s.ac||0) + a; s.up = Date.now(); save(); toast(plr(q, "questão somada", "questões somadas")); evRe(); });
   v.querySelectorAll("[data-evz]").forEach(el => el.onclick = () => { const s = evS(el.dataset.evz); s.q = 0; s.ac = 0; s.up = Date.now(); save(); evRe(); });
   v.querySelectorAll("[data-esub]").forEach(el => el.onchange = () => { const [id, i] = el.dataset.esub.split("|"); const s = subS(id); s.ok[Number(i)] = el.checked; s.up = Date.now(); save(); const ab = [...v.querySelectorAll("details")].map(d => d.open); render(); [...document.getElementById("view").querySelectorAll("details")].forEach((d, k) => { if (ab[k]) d.open = true; }); });
-  const tg = v.querySelector("#tmToggle"); if (tg) tg.onclick = () => { if (S.tm.run){ tmStop(); toast("Pausado: "+hm(tmDay(today()))+" hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast((S.tm.cur||{}).m ? "Cronômetro rodando: " + nomeAtiv(S.tm.cur.m) : "Cronômetro rodando. Escolha a matéria para o gráfico de atividades"); } render(); };
+  const tg = v.querySelector("#tmToggle"); if (tg) tg.onclick = () => { if (tmPassou()){ tmPergunta(); return; } if (S.tm.run){ tmStop(); toast("Pausado: "+hm(tmDay(today()))+" hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast((S.tm.cur||{}).m ? "Cronômetro rodando: " + nomeAtiv(S.tm.cur.m) : "Cronômetro rodando. Escolha a matéria para o gráfico de atividades"); } render(); };
   const tf = v.querySelector("#tmFim"); if (tf) tf.onclick = () => { // conclui a aula do cronômetro sem sair da tela
-    const id = (S.tm.cur||{}).a, x = id && byId(id); if (!x) return;
+    const id = (S.tm.cur||{}).a, x = id && byId(id); if (!x || tmTrava()) return;
     lsGate(id, () => {
     if (regraLivre()){ const s = st(id); s.f = today(); s.d48 = s.d7 = s.d30 = false; } else if (!terminar(id)) return;
     const rodava = !!S.tm.run; if (rodava) tmStop();
@@ -3169,17 +3345,18 @@ function bind(){
     fcPosAula(id, () => { closeDlgQuiet(); render(); });
     });
   };
-  const tmM = v.querySelector("#tmM"); if (tmM) tmM.onchange = () => { if (tmM.value.startsWith("rv:")){ const rx = byId(tmM.value.slice(3)); if (rx) tmTroca(rx[I_MAT], rx[I_ID]); render(); return; } const m = tmM.value, x = MAT[m] ? (nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === m)) : null; tmTroca(m, x ? x[I_ID] : ""); render(); };
-  const tmQ = v.querySelector("#tmQ"); if (tmQ) tmQ.onchange = () => { const ia = !!S.tm.run; if (ia) tmStop(); const c = S.tm.cur || {}; c.qm = tmQ.value; c.a = ""; S.tm.cur = c; if (ia) tmStart(); save(); render(); };
+  const tmM = v.querySelector("#tmM"); if (tmM) tmM.onchange = () => { if (tmTrava()) return; if (tmM.value.startsWith("rv:")){ const rx = byId(tmM.value.slice(3)); if (rx) tmTroca(rx[I_MAT], rx[I_ID]); render(); return; } const m = tmM.value, x = MAT[m] ? (nextOf(m, currentBlock()) || T.find(y => y[I_MAT] === m && !(S.t[y[I_ID]]||{}).f) || T.find(y => y[I_MAT] === m)) : null; tmTroca(m, x ? x[I_ID] : ""); render(); };
+  const tmQ = v.querySelector("#tmQ"); if (tmQ) tmQ.onchange = () => { if (tmTrava()) return; const ia = !!S.tm.run; if (ia) tmStop(); const c = S.tm.cur || {}; c.qm = tmQ.value; c.a = ""; S.tm.cur = c; if (ia) tmStart(); save(); render(); };
   const tz = v.querySelector("#tmZero"); if (tz){ let arm = 0; tz.onclick = () => {
     if (Date.now() - arm > 6000){ arm = Date.now(); tz.textContent = "Confirmar"; setTimeout(() => { if (tz.isConnected) tz.textContent = "Zerar hoje"; }, 6000); return; }
-    const t = today(); S.tm.run = null; for (const ch of ["days","by","byA"]) if (S.tm[ch]) delete S.tm[ch][t];
+    if (tmTrava()) return; const t = today(); tmStop(parse(t).getTime()); for (const ch of ["days","by","byA"]) if (S.tm[ch]) delete S.tm[ch][t];
     save(); G = null; render(); toast("Horas de hoje zeradas"); }; }
   const zr = v.querySelector("#zrGo"); if (zr){ let arm = 0; zr.onclick = () => {
     const per = v.querySelector("#zrP").value, nome = {dia:"de hoje", semana:"desta semana", mes:"deste mês", total:"de todo o período"}[per];
     if (Date.now() - arm > 6000){ arm = Date.now(); zr.textContent = "Toque de novo para apagar as horas " + nome; setTimeout(() => { if (zr.isConnected){ zr.textContent = "Zerar horas"; } }, 6000); return; }
     const t = today(), x = parse(t), [de, ate] = per === "dia" ? [t, t] : per === "semana" ? [weekStart(t), add(weekStart(t), 6)] : per === "mes" ? [iso(new Date(x.getFullYear(), x.getMonth(), 1)), iso(new Date(x.getFullYear(), x.getMonth()+1, 0))] : ["0000-01-01", "9999-12-31"];
-    if (S.tm.run && t >= de && t <= ate) S.tm.run = null;
+    if (per !== "total" && tmTrava()) return;
+    if (S.tm.run && t >= de && t <= ate) tmStop(parse(de).getTime()); // o que rodou antes do período fica
     for (const ch of ["days","by","byA"]) for (const d of Object.keys(S.tm[ch]||{})) if (d >= de && d <= ate) delete S.tm[ch][d];
     if (v.querySelector("#zrQ").checked) for (const d of Object.keys(S.q||{})) if (d >= de && d <= ate) delete S.q[d];
     save(); G = null; render(); toast("Horas " + nome + " zeradas"); }; }
@@ -3190,13 +3367,13 @@ function bind(){
     if (!ac && !er){ toast("Informe acertos e erros"); return; }
     const m = id === "qx" ? v.querySelector("#qxM").value : ((S.tm.cur||{}).qm || ""), a = id === "qx" ? v.querySelector("#qxA").value : ((S.tm.cur||{}).a || "");
     regQuestoes(m, ac, er, a); render(); toast(`Registrado: ${ac} certas, ${er} erradas (${Math.round(ac/(ac+er)*100)}%)`); });
-  const tmA = v.querySelector("#tmA"); if (tmA) tmA.onchange = () => { tmTroca((S.tm.cur||{}).m, tmA.value); render(); };
+  const tmA = v.querySelector("#tmA"); if (tmA) tmA.onchange = () => { if (tmTrava()) return; tmTroca((S.tm.cur||{}).m, tmA.value); render(); };
   v.querySelectorAll("[data-hpm]").forEach(b => b.onclick = () => { HP.modo = b.dataset.hpm; if (!MAT[HP.m]) HP.m = ""; render(); });
   v.querySelectorAll("[data-hpp]").forEach(b => b.onclick = () => { HP.per = b.dataset.hpp; render(); });
   const hpMat = v.querySelector("#hpMat"); if (hpMat) hpMat.onchange = () => { HP.m = hpMat.value; render(); };
   const hpDe = v.querySelector("#hpDe"), hpAte = v.querySelector("#hpAte"); if (hpDe) hpDe.onchange = () => { HP.de = hpDe.value; render(); }; if (hpAte) hpAte.onchange = () => { HP.ate = hpAte.value; render(); };
-  v.querySelectorAll("[data-tmadd]").forEach(b => b.onclick = () => { tmStop(); tmAdd(today(), Number(b.dataset.tmadd)); render(); });
-  const mg = v.querySelector("#mhGo"); if (mg) mg.onclick = () => { const d = v.querySelector("#mhD").value, m = Number(v.querySelector("#mhM").value); if (!d || !m){ toast("Informe o dia e os minutos"); return; } if (d===today()) tmStop(); const ma = v.querySelector("#mhA").value, mb = v.querySelector("#mhB").value; tmAdd(d, m*60, {m: ma, a: MAT[ma] ? mb : ""}); render(); toast("Lançado: "+(m>0?"+":"")+m+" min em "+br(d)); };
+  v.querySelectorAll("[data-tmadd]").forEach(b => b.onclick = () => { if (tmTrava()) return; const ia = !!S.tm.run; tmStop(); tmAdd(today(), Number(b.dataset.tmadd)); if (ia) tmStart(); render(); });
+  const mg = v.querySelector("#mhGo"); if (mg) mg.onclick = () => { const d = v.querySelector("#mhD").value, m = Number(v.querySelector("#mhM").value); if (!d || !m){ toast("Informe o dia e os minutos"); return; } const ia = d === today() && !!S.tm.run; if (ia && tmTrava()) return; if (ia) tmStop(); const ma = v.querySelector("#mhA").value, mb = v.querySelector("#mhB").value; tmAdd(d, m*60, {m: ma, a: MAT[ma] ? mb : ""}); if (ia) tmStart(); render(); toast("Lançado: "+(m>0?"+":"")+m+" min em "+br(d)); };
   const busca = v.querySelector("#busca");
   if (busca) busca.oninput = e => { fBusca = e.target.value; const pos = e.target.selectionStart; render(); const nb = document.getElementById("busca"); nb.focus(); try{ nb.setSelectionRange(pos,pos); }catch(_){} };
   v.querySelectorAll("[data-week]").forEach(c => c.onchange = e => { S.w[c.dataset.week] = e.target.checked; save(); });
@@ -3212,13 +3389,13 @@ function bind(){
       catch(e){ ta.value = txt; ta.select(); toast("Selecione o texto e copie"); }
     };
     v.querySelector("#bkRestore").onclick = () => {
-      try { const o = JSON.parse(document.getElementById("bkText").value); if (!o || typeof o.t!=="object") throw 0; S = {t:o.t, w:o.w||{}, tm:o.tm||{run:null,days:{}}, ach:o.ach, car:o.car, perfil:o.perfil, sy:S.sy}; G = null; aplicaMetas(); save(); render(); toast("Backup restaurado"); }
+      try { const o = JSON.parse(document.getElementById("bkText").value); if (!objPuro(o) || !objPuro(o.t) || (o.tm && !objPuro(o.tm.days)) || !(hasData(o) || (o.perfil && o.perfil.cargo))) throw 0; lsPoe(".antes-restaurar", JSON.stringify(S)); S = Object.assign({}, o, {w:o.w||{}, tm:o.tm||{run:null,days:{}}, sy:S.sy, tecv:o.tecv || (S.tecv && S.tecv.c ? {c:S.tecv.c} : undefined)}); G = null; aplicaMetas(); save(); render(); toast("Backup restaurado"); }
       catch(e){ toast("Backup inválido: cole o texto completo"); }
     };
     let armed = false;
     v.querySelector("#bkReset").onclick = e => {
       if (!armed){ armed = true; e.target.textContent = "Toque de novo para apagar tudo"; setTimeout(()=>{ armed=false; if (e.target.isConnected) e.target.textContent="Apagar todo o progresso"; }, 4000); return; }
-      S = {t:{}, w:{}, tm:{run:null,days:{}}, ach:{}, car:S.car, perfil:S.perfil, sy:S.sy}; G = null; save(); render(); toast("Progresso apagado");
+      S = {t:{}, w:{}, tm:{run:null,days:{}}, ach:{}, car:S.car, perfil:S.perfil, sy:S.sy, tecv:tecZera()}; G = null; save(); render(); toast("Progresso apagado");
     };
   }
 }
@@ -3229,15 +3406,15 @@ function sbAtualiza(){
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
     set("sbAv", nome[0]); set("sbNome", nome); set("sbPat", (($("pRank")||{}).textContent || "") + " · " + ((($("pLv")||{}).textContent) || "").toLowerCase());
     const pf = S.perfil, pr = document.getElementById("sbProva");
-    if (pr){ if (pf && pf.prova){ const d = Math.max(0, Math.round((parse(pf.prova) - parse(today())) / 864e5)); pr.hidden = false; pr.innerHTML = `Prova${pf.semEdital ? " prevista" : ""}<b>${d} dias</b>${esc(CONC[cargoAtual()].curto.replace(/^Plano /, ""))} · ${br(pf.prova)}/${pf.prova.slice(0,4)}`; } else pr.hidden = true; }
+    if (pr){ if (pf && pf.prova){ const d = Math.max(0, Math.round((parse(pf.prova) - parse(today())) / 864e5)); pr.hidden = false; pr.innerHTML = `Prova${pf.semEdital ? " prevista" : ""}<b>${d === 0 ? "Hoje" : d + (d === 1 ? " dia" : " dias")}</b>${esc(CONC[cargoAtual()].curto.replace(/^Plano /, ""))} · ${br(pf.prova)}/${pf.prova.slice(0,4)}`; } else pr.hidden = true; }
     document.querySelectorAll("nav.tabs .sbX").forEach(a => a.setAttribute("aria-current", a.dataset.ir === "edital" && tab === "aulas" && fVis === "edital" ? "page" : "false"));
   } catch(e){}
 }
 document.querySelectorAll("nav.tabs .sbX").forEach(a => a.onclick = ev => { ev.preventDefault(); const ir = a.dataset.ir; const main = document.getElementById("main");
   if (ir === "edital"){ tab = "aulas"; fVis = "edital"; main.scrollTop = 0; render(); return; }
   if (fVis === "edital") fVis = "aulas"; tab = "hoje"; render(); if (ir === "ls"){ abrirLeiSeca(); return; } const alvo = document.getElementById(ir === "rev" ? "secRev" : ir === "qs" ? "secQs" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
-document.querySelectorAll("nav.tabs button[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "aulas" && fVis === "edital" && window.innerWidth >= 1000) fVis = "aulas"; if (tab==="grupo" && GR){ GR = null; } document.getElementById("main").scrollTop = 0; render(); try{ history.replaceState(null,"","#"+tab); }catch(e){} });
-let tt; function toast(m){ const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 2200); }
+document.querySelectorAll("nav.tabs button[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "aulas" && fVis === "edital" && window.innerWidth >= 1000) fVis = "aulas"; if (tab==="grupo" && GR){ GR = null; } document.getElementById("main").scrollTop = 0; render(); try{ history.replaceState(history.state,"","#"+tab); }catch(e){} });
+let tt; function toast(m){ m = !m || m === "Erro" || m === "erro" ? "Não deu certo. Tente de novo" : m === "sessao" ? "Sua sessão terminou. Entre de novo na sua conta" : m === "limite" ? "Limite diário atingido. Amanhã libera de novo" : m; const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 2200); }
 const h0 = (location.hash||"").slice(1); if (["hoje","aulas","horas","crono","rotina","grupo"].includes(h0)) tab = h0;
 try { aplicaConcurso(); } catch(e){ console.warn("concurso", e); } // matérias do concurso do aluno antes da primeira tela
 try { render(); } catch(e){ console.error("tela inicial", e); } // um erro na tela não pode parar o resto do app
@@ -3268,10 +3445,35 @@ async function authCall(btn, body, campos){
   catch(e){ shake(); return {ok:false, erro:"Não foi possível conectar. Tente de novo."}; }
   finally { busy(btn, false); }
 }
+/* progresso sem dono conhecido (versões antigas não anotavam a conta): só entra nesta conta se der para reconhecer o aluno ou se ele confirmar */
+function mesmoAluno(a, b){
+  const pa = a.perfil, pb = b.perfil, ids = o => Object.values(o.q || {}).flat().map(x => x && x.id).filter(Boolean).concat(Object.keys((o.fc || {}).c || {})), sb = new Set(ids(b));
+  if (ids(a).some(i => sb.has(i))) return true; const da = (a.tm || {}).days || {}, db = (b.tm || {}).days || {}; if (Object.keys(da).some(d => da[d] % 1 && da[d] === db[d])) return true;
+  return !!(pa && pb && pa.motivo && ["cargo", "motivo", "feito", "prova", "horas", "dom", "q"].every(k => igual(pa[k], pb[k])));
+}
+function juntaGuardado(g){ G = null; poe(S, mergeFirst(norm(g), norm(clona(S)))); lsPoe(".sem-dono", ""); aplicaConcurso(); aplicaMetas(); save(); render(); return syncNow(true); }
+function perguntaDono(g, segue){
+  const sh = $("sheet"), n = Object.values(g.t || {}).filter(x => x && x.f).length, h = Object.values((g.tm || {}).days || {}).reduce((a, x) => a + x, 0);
+  sh.innerHTML = `<h2 style="margin:0">O progresso deste aparelho é seu?</h2><div class="muted">Há um plano guardado aqui de antes deste login: ${plr(n, "aula concluída", "aulas concluídas")} e ${hm(h)} de estudo. Junte à sua conta só se foi você quem estudou.</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="dnSim">É meu: juntar</button><button class="btn ghost" id="dnNao">Não é meu</button></div>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0;
+  const vai = () => { DLG_FIM = null; closeDlgQuiet(); segue(); };
+  DLG_FIM = segue; // fechou sem responder: a cópia fica e a pergunta volta na próxima abertura
+  $("dnSim").onclick = async () => { $("dnSim").disabled = true; DLG_FIM = null; await juntaGuardado(g); toast("Progresso juntado à sua conta"); vai(); };
+  $("dnNao").onclick = () => { lsPoe(".outro", JSON.stringify(g)); lsPoe(".sem-dono", ""); vai(); };
+}
 async function aposEntrar(r, lembrar, msg){
+  const dn = lsLe(".de") || (lsLe(".instd").split("|")[1] || "") || lsLe(".pushk").split("|")[0]; let g = null;
+  if (dn !== r.u && (dn || hasData(S) || S.perfil)){ // outra pessoa neste aparelho: o progresso de uma conta não entra na outra
+    if (dn) lsPoe(".de." + dn, JSON.stringify(S)); else { g = clona(S); lsPoe(".sem-dono", JSON.stringify(g)); }
+    let v = null; try { v = JSON.parse(lsLe(".de." + r.u) || "null"); } catch(e){} poe(S, norm(v || {})); basePoe(""); pendPoe(null); }
+  lsPoe(".de", r.u);
   setConta({t:r.t, u:r.u, nome:r.nome, email:r.email}, lembrar); S.sy = 0; GR = null; ACC = {dono:!!r.dono, acessos:r.acessos||{}}; guardaV(); keep();
   ["lSenha","cSenha","cSenha2","eSenha","eSenha2","eCod"].forEach(id => $(id).value = "");
-  toast(msg); await syncNow(false); G = null; aplicaConcurso(); aplicaMetas(); render(); fechaInicio(); if (!S.perfil) abrirDiagnostico(); else if (cursoLinkPendente()) perguntaTrocaPlano(); else { limpaCursoLink(); paywall(); }
+  toast(msg); await syncNow(false); if (g && mesmoAluno(g, S)){ await juntaGuardado(g); g = null; }
+  G = null; aplicaConcurso(); aplicaMetas(); render(); fechaInicio();
+  const segue = () => { if (!S.perfil) abrirDiagnostico(); else if (cursoLinkPendente()) perguntaTrocaPlano(); else { limpaCursoLink(); paywall(); } };
+  if (g) perguntaDono(g, segue); else segue();
 }
 function initAuth(){
   $("t_login").onclick = () => authPane("login"); $("t_cad").onclick = () => authPane("cad");
@@ -3441,7 +3643,7 @@ function loja(){
       <div class="arow"><button type="button" class="alink" id="paySair">Sair da conta</button></div>
     </div></div></div>`;
   w.classList.add("on");
-  $("payChk").onclick = async () => { $("payChk").textContent = "Verificando…"; await carregaAcesso(); if (precisaComprar()) $("payChk").textContent = "Ainda não encontrei a compra. Tente em 1 minuto"; };
+  $("payChk").onclick = async () => { $("payChk").textContent = "Verificando…"; await carregaAcesso(); if (precisaComprar()) $("payChk").textContent = "Ainda não encontrei a compra. Tente de novo em 1 minuto"; };
   $("paySair").onclick = () => { w.classList.remove("on"); sair(); };
 }
 function paywall(){
@@ -3467,7 +3669,7 @@ function paywall(){
       <div class="muted" style="font-size:13px">Use na compra o mesmo e-mail da sua conta: ${esc((syncCfg()||{}).email || (syncCfg()||{}).u || "")}.</div>
     </div></div></div>`;
   w.classList.add("on");
-  $("payChk").onclick = async () => { $("payChk").textContent = "Verificando…"; await carregaAcesso(); if (!temAcesso(k)){ $("payChk").textContent = "Ainda não encontrei a compra. Tente em 1 minuto"; } else toast("Acesso liberado. Bons estudos!"); };
+  $("payChk").onclick = async () => { $("payChk").textContent = "Verificando…"; await carregaAcesso(); if (!temAcesso(k)){ $("payChk").textContent = "Ainda não encontrei a compra. Tente de novo em 1 minuto"; } else toast("Acesso liberado. Bons estudos!"); };
   $("payTroca").onclick = () => { w.classList.remove("on"); abrirDiagnostico(); };
   if ($("payTeste")) $("payTeste").onclick = async () => {
     const bt = $("payTeste"); bt.disabled = true; bt.textContent = "Liberando…";
@@ -3490,7 +3692,7 @@ async function abrirPainelAlunos(){ // acompanhamento dos alunos: só o administ
   const c = syncCfg(); if (!c || !ACC.dono) return;
   const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">Painel dos alunos</h2><div class="muted">Carregando…</div>`; $("dlg").classList.add("open"); sh.scrollTop = 0;
   let r; try { r = await api({acao:"admin_usuarios", t:c.t}); } catch(e){ sh.innerHTML = `<h2>Painel dos alunos</h2><div class="alert on bad">Sem conexão.</div>`; return; }
-  if (!r.ok){ sh.innerHTML = `<h2>Painel dos alunos</h2><div class="alert on bad">${esc(r.erro || "Erro")}</div>`; return; }
+  if (!r.ok){ sh.innerHTML = `<h2>Painel dos alunos</h2><div class="alert on bad">${esc(r.erro || "Não foi possível carregar. Feche e tente de novo.")}</div>`; return; }
   const dt = n => n ? new Date(n).toLocaleDateString("pt-BR") : "—", hj = today(), dDias = d => d ? Math.max(0, Math.round((Date.parse(hj) - Date.parse(d)) / 864e5)) : null;
   const ativo = x => Object.values(x.acessos || {}).some(v => v.ativo);
   const nomeCg = k => (CONC[k] && (CONC[k].curto || CONC[k].nome) || k || "—").replace(/^Plano /, "");
@@ -3519,7 +3721,7 @@ async function abrirPainelAlunos(){ // acompanhamento dos alunos: só o administ
     sh.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Painel dos alunos</h2><button class="btn small ghost" id="paFecha">Fechar</button></div>
       <div class="muted" style="font-size:13px">Os números chegam quando cada aluno abre o app. Quem ainda não abriu a versão nova aparece só com o resumo da semana.</div>
       <div class="paResumo">
-        <div><b>${alunos.length}</b><span>contas</span></div><div><b>${alunos.filter(a => a.ativo).length}</b><span>com acesso ativo</span></div>
+        <div><b>${alunos.length}</b><span>conta${alunos.length === 1 ? "" : "s"}</span></div><div><b>${alunos.filter(a => a.ativo).length}</b><span>com acesso ativo</span></div>
         <div><b>${alunos.filter(a => a.m.ult === hj || (a.m.hoje || 0) > 0).length}</b><span>estudaram hoje</span></div><div><b>${estudaram7.length}</b><span>estudaram na semana</span></div>
         <div><b>${String(Math.round(hMed * 10) / 10).replace(".", ",")}h</b><span>média semanal de quem estuda</span></div><div><b>${qs[0] ? pc(qs[1], qs[0]) + "%" : "—"}</b><span>acerto em questões (30 dias)</span></div>
         <div class="paAlerta"><b>${alunos.filter(FIL.atencao[1]).length}</b><span>precisam de atenção</span></div>
@@ -3558,7 +3760,7 @@ async function abrirAdminVendas(){
   const c = syncCfg(); if (!c || !ACC.dono) return;
   const sh = $("sheet"); sh.innerHTML = `<h2 style="margin:0">Painel de vendas</h2><div class="muted">Carregando…</div>`; $("dlg").classList.add("open");
   let r; try { r = await api({acao:"admin_cfg", t:c.t}); } catch(e){ sh.innerHTML = `<h2>Painel de vendas</h2><div class="alert on bad">Sem conexão.</div>`; return; }
-  if (!r.ok){ sh.innerHTML = `<h2>Painel de vendas</h2><div class="alert on bad">${esc(r.erro||"Erro")}</div>`; return; }
+  if (!r.ok){ sh.innerHTML = `<h2>Painel de vendas</h2><div class="alert on bad">${esc(r.erro||"Não foi possível carregar. Feche e tente de novo.")}</div>`; return; }
   const cfg = r.cfg || {ativa:false, cursos:{}}, wh = SYNC_URL + "?wh=" + r.wh;
   const linha = k => { const v = cfg.cursos[k] || {}; return `<details class="adm"><summary><b>${esc(CONC[k].nome)}</b> <span class="pill">${v.checkout ? (v.visivel === false ? "oculto" : "à venda") : "sem link"}</span></summary>
     <label class="f">Preço mensal (como aparece)<input type="text" data-k="${k}" data-f="preco" value="${esc(v.preco||"")}" placeholder="R$ 39,90"></label>
@@ -3676,7 +3878,7 @@ async function abrirAdminVendas(){
     try { const x = await api({acao:"admin_liberar", t:c.t, email:em, curso:$("vCurso").value, dias:d}); toast(x.ok ? (d > 0 ? "Acesso liberado por " + d + " dias" : "Acesso retirado") : x.erro); } catch(e){ toast("Sem conexão"); }
   };
 }
-function closeDlgQuiet(){ tmVolta(); $("dlg").classList.remove("open"); }
+function closeDlgQuiet(){ dlgFim(); tmVolta(); $("dlg").classList.remove("open"); }
 function openConta(){
   const c = syncCfg(); if (!c) return;
   const sh = $("sheet");
@@ -3699,6 +3901,7 @@ function openConta(){
     <div class="row"><button class="btn small" id="pAgenda">${S.ag && S.ag.on ? "Plano no Google Agenda: ligado" : "Ligar ao Google Agenda"}</button></div>
     <div class="row"><button class="btn small" id="pLembrete">${pushSuportado() && Notification.permission === "denied" ? "Instrutor no celular: bloqueado, veja como liberar" : S.push && S.push.on ? "Instrutor no celular: ligado" : "Instrutor no celular"}</button></div>
     <div class="row"><button class="btn small" id="pIndica">Indique um amigo e ganhe 30 dias</button></div>
+    <div class="row"><button class="btn small ghost" data-tecv="c">TEC Concursos: ${tecTem() ? "cadernos vinculados" : "vincular cadernos"}</button></div>
     <div class="row"><button class="btn small ghost" id="pDiag">${S.perfil ? "Refazer diagnóstico" : "Fazer diagnóstico"}</button><button class="btn small ghost" id="pTour">Ver tutorial do app</button><button class="btn small ghost" id="pNov">Ver novidades</button></div>
     <div class="row"><button class="btn small danger" id="pSair">Sair da conta</button><button class="btn small ghost" id="pFechar">Fechar</button></div>
     <div class="muted">Ao sair, o progresso continua salvo na conta e neste aparelho.</div>`;
@@ -3817,7 +4020,7 @@ async function ligarPush(h, hn){
   let r; try { r = await api({acao: "push", t: c.t, sub: sub.toJSON(), hu: horaUTC(h), hn: horaUTC(hn), testar: true}); } catch(e){ r = {erro: "Sem conexão. Tente de novo"}; }
   if (!r.ok){ if (antes) S.push = antes; else delete S.push; save(); return r.erro || "Não foi possível ligar"; }
   lsPoe(".pushk", pushChave(sub.endpoint, h, hn));
-  const e = (r.enviados || [])[0]; return e && e.st >= 200 && e.st < 300 ? "" : "Ligado, mas o aviso de teste não chegou ao serviço de notificações (código " + (e ? e.st : "?") + ")";
+  const e = (r.enviados || [])[0]; return e && e.st >= 200 && e.st < 300 ? "" : "Ligado, mas o aviso de teste falhou" + (e && e.st ? " (código " + e.st + ")" : "") + ". Desligue e ligue de novo";
 }
 async function pushConfere(){ // a inscrição do aparelho muda ou some sozinha: regrava em silêncio, no máximo 1 vez por dia
   const c = syncCfg(), p = S.push; if (!c || !p || !p.on || !navigator.onLine || !pushSuportado() || Notification.permission !== "granted" || lsLe(".pushd") === today()) return;
@@ -3856,7 +4059,7 @@ function abrirLembrete(){
   $("dlg").classList.add("open"); sh.scrollTop = 0;
   $("lmFechar").onclick = closeDlg;
   $("lmPop").onchange = e => { S.instOff = !e.target.checked; save(); toast(S.instOff ? "O instrutor não abre mais sozinho no app" : "O instrutor volta a abrir 1 vez por dia"); };
-  const liga = async bt => { bt.disabled = true; bt.textContent = "Ligando…"; let e = ""; try { e = await ligarPush($("lmH").value, $("lmN").value); } catch(x){ e = "Não foi possível ligar: " + (x && x.message || x); } toast(e || "Instrutor ligado. Veja o aviso de teste"); abrirLembrete(); };
+  const liga = async bt => { bt.disabled = true; bt.textContent = "Ligando…"; let e = ""; try { e = await ligarPush($("lmH").value, $("lmN").value); } catch(x){ e = "Não foi possível ligar. Confira a internet e tente de novo"; } toast(e || "Instrutor ligado. Veja o aviso de teste"); abrirLembrete(); };
   if ($("lmLiga")) $("lmLiga").onclick = e => liga(e.target);
   if ($("lmSalva")) $("lmSalva").onclick = e => liga(e.target);
   if ($("lmDesl")) $("lmDesl").onclick = async () => { await desligarPush(); toast("Notificações desligadas"); abrirLembrete(); };
@@ -3934,7 +4137,7 @@ function subHtml(x){
   if (!SUBT) return `<div class="subBox muted" id="subBox">Carregando os subtítulos…</div>`;
   const n = l.filter((_, i) => ok[i]).length, pc = l.length ? Math.round(100 * n / l.length) : 0;
   return `<div class="subBox" id="subBox"><div class="subTop"><b>Subtítulos da aula</b><span class="muted">${l.length ? n + "/" + l.length + " · " + pc + "%" : ""}</span></div>
-    ${l.length ? `<div class="subBar"><i style="width:${pc}%"></i></div>` + l.map((t, i) => `<label class="subIt"><input type="checkbox" data-sub="${i}"${ok[i] ? " checked" : ""}> <span>${esc(t)}</span></label>`).join("") : `<div class="muted">Esta aula ainda não tem subtítulos. Toque em Editar e cole o sumário da aula (um por linha).</div>`}
+    ${l.length ? `<div class="subBar"><i style="width:${pc}%"></i></div>` + l.map((t, i) => `<label class="subIt"><input type="checkbox" data-sub="${i}"${ok[i] ? " checked" : ""}> <span>${esc(t)}</span></label>`).join("") : `<div class="muted">Esta aula ainda não tem subtítulos. Toque em Editar subtítulos e cole o sumário da aula (um por linha).</div>`}
     <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><button class="btn small ghost" id="subEd">Editar subtítulos</button>${fonte ? `<span class="muted" style="font-size:12px">Fonte: ${fonte}</span>` : ""}</div>
     ${l.length && n === l.length && !st(x[I_ID]).f ? `<div class="alert on" style="margin-top:6px">Você passou por todos os subtítulos. Se terminou a aula, marque "Terminei esta aula hoje".</div>` : ""}</div>`;
 }
@@ -3962,18 +4165,190 @@ setInterval(() => { const w = $("pay"); if (w && w.classList.contains("on") && s
 if (syncCfg() && !S.perfil) setTimeout(abrirDiagnostico, 300); else if (syncCfg() && cursoLinkPendente()) setTimeout(perguntaTrocaPlano, 300); else if (syncCfg() && CURSO_LINK) limpaCursoLink();
 if (!syncCfg()) paginaInicial();
 
+{ const c = syncCfg(); if (c) lsPoe(".de", c.u); }
 syncNow(false);
+setTimeout(() => { let g = null; try { g = syncCfg() && JSON.parse(lsLe(".sem-dono") || "null"); } catch(e){} if (g && !telaOcupada()) perguntaDono(g, () => render()); }, 2000);
 setTimeout(() => { if (syncCfg() && S.perfil && (!S.met || S.met.em !== today() || (((S.ag && S.ag.on) || (S.push && S.push.on)) && (!S.agd || S.agd.em !== today())))) save(); }, 6000); // agenda do dia renovada
 setTimeout(pushConfere, 9000);
+setTimeout(tmLembra, 1200); document.addEventListener("visibilitychange", () => setTimeout(tmLembra, 800));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ if (!instVisto()) INST_SES = false; talvezInst(); } }); // app aberto desde ontem: vale o dia novo
+/* ==================== TEC CONCURSOS (tecconcursos.com.br) ====================
+   O aluno cola o link dos cadernos dele e, quando quiser, o texto da aba Gabarito. Nada aqui acessa o TEC nem pede senha:
+   só ficam salvos os links, a contagem de acertos e erros por dia e os códigos das questões já lançadas.
+   S.tecv = { c:{MAT:url}, u:{MAT:quando o vínculo mudou}, q:{idDoLançamento:[quando, "códigos certos|códigos errados"]}, z:quando o progresso foi apagado }
+   S.q[dia] recebe {id:"tec:"+caderno+":"+dia, m, a:"", ac, er, src:"tec"}, o mesmo id da automação do dono: vale sempre o registro mais completo.
+   Encaixes fora deste bloco: hasData, mergeFirst, adopt, bkRestore/bkReset, cardQuestoes, vHoje, openAula, revComFlash, fcRevisar e openConta. */
+function tecS(){ const v = (S.tecv = S.tecv || {}); v.c = v.c || {}; v.u = v.u || {}; v.q = v.q || {}; return v; }
+function tecZera(){ const v = S.tecv || {}; return {c: v.c || {}, u: v.u || {}, q: {}, z: Date.now()}; } // apagar o progresso não apaga os vínculos
+/* --- links --- */
+function tecUrl(s){ // link de caderno ou pasta, sem parâmetros; "" se não servir
+  s = String(s || "").trim(); if (/^(www\.)?tecconcursos\.com\.br\//i.test(s)) s = "https://" + s;
+  try { const u = new URL(s), p = u.pathname.match(/^\/questoes\/(cadernos|pastas)\/(\d{1,15})(?:\/|$)/i);
+    return u.protocol === "https:" && !u.port && /^(www\.)?tecconcursos\.com\.br$/i.test(u.hostname) && p ? "https://www.tecconcursos.com.br/questoes/" + p[1].toLowerCase() + "/" + p[2] : ""; } catch(e){ return ""; } }
+function tecErro(s){ s = String(s || "").trim();
+  if (/^http:/i.test(s)) return "O link precisa começar com https://.";
+  if (!/^(https:\/\/)?(www\.)?tecconcursos\.com\.br(\/|$)/i.test(s)) return "Este link não é do TEC Concursos (www.tecconcursos.com.br).";
+  return "Este link não é de um caderno nem de uma pasta. Abra o caderno no TEC e copie o endereço, como www.tecconcursos.com.br/questoes/cadernos/123456."; }
+function tecDe(m){ return tecUrl(((S.tecv || {}).c || {})[m]); }
+function tecTem(){ return Object.keys(MAT).some(tecDe); }
+function tecCad(url){ const p = String(url || "").match(/\/(cadernos|pastas)\/(\d+)$/); return p ? (p[1] === "pastas" ? "p" : "") + p[2] : ""; }
+function tecLink(m, cls){ const u = tecDe(m); return u ? `<a class="${cls || "btn small ghost"}" href="${esc(u)}" target="_blank" rel="noopener">Resolver no TEC</a>` : ""; }
+function tecConvite(){ return `<button class="lnk tecConv" data-tecv="${tecTem() ? "r" : "c"}">${tecTem() ? "Trazer resultados do TEC Concursos" : "Resolve questões no TEC Concursos? Vincule seus cadernos"}</button>`; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tecv]"); if (b) abrirTec(b.dataset.tecv); });
+function tecVincula(m, url){ const v = tecS(); if ((v.c[m] || "") === url) return false; if (url) v.c[m] = url; else delete v.c[m]; v.u[m] = Date.now(); return true; }
+/* --- reconhecer a matéria --- */
+function tecMatNome(txt){ // nome da matéria dentro de um texto; "" se nenhuma ou mais de uma
+  let t = " " + fcNorm(txt) + " "; const nomes = [], todos = Object.values(MAT).map(fcNorm);
+  for (const k of Object.keys(MAT)) for (const n0 of [MAT[k], SHORT[k] || ""]){ const n = fcNorm(n0); if (!n) continue;
+    if (n.includes(" ") || n === fcNorm(MAT[k]) || !todos.some(x => x !== fcNorm(MAT[k]) && (" " + x + " ").includes(" " + n + " "))) nomes.push([n, k]); }
+  nomes.sort((a, b) => b[0].length - a[0].length); const achou = new Set();
+  for (const [n, k] of nomes) if (t.includes(" " + n + " ")){ achou.add(k); t = t.split(" " + n + " ").join(" | "); }
+  return achou.size === 1 ? [...achou][0] : ""; }
+function tecMatCad(cad){ // matéria de um caderno: vínculo, lançamentos anteriores ou S.tec (só leitura)
+  if (!cad) return ""; const ms = Object.keys(MAT), v = ms.filter(m => tecCad(tecDe(m)) === cad); if (v.length) return v.length === 1 ? v[0] : "";
+  for (const d in (S.q || {})) for (const r of S.q[d]) if (String(r.id).startsWith("tec:" + cad + ":") && MAT[r.m]) return r.m;
+  let m = ""; const num = x => (typeof x === "string" || typeof x === "number") && (String(x) === cad || tecCad(tecUrl(x)) === cad);
+  const anda = (o, n) => { if (m || !o || typeof o !== "object" || n > 5) return; const vs = Object.values(o);
+    for (const k in o){ if (MAT[k] && num(o[k])) m = k; else if (k === cad && MAT[o[k]]) m = o[k]; else if (k === cad && o[k] && MAT[o[k].m]) m = o[k].m; }
+    if (!m && !Array.isArray(o) && vs.some(num)) m = vs.find(x => typeof x === "string" && MAT[x]) || ""; vs.forEach(x => anda(x, n + 1)); };
+  try { anda(S.tec, 0); } catch(e){} return m; }
+/* --- leitor do texto colado --- */
+function tecLe(txt){ // [{cad, topo, itens:[{c, ok, d}], fut, inv, sem}], um bloco por caderno
+  txt = String(txt || "").slice(0, 600000).replace(/[\u200b-\u200d\u2060\ufeff]/g, "").replace(/\r\n?/g, "\n");
+  const marcos = []; for (const x of txt.matchAll(/(?:https?:\/\/)?(?:www\.)?tecconcursos\.com\.br\/questoes\/cadernos\/(\d+)/gi)) if (!marcos.length || marcos[marcos.length-1].cad !== x[1]) marcos.push({cad: x[1], i: x.index});
+  const partes = marcos.length < 2 ? [{cad: marcos.length ? marcos[0].cad : "", t: txt}] : marcos.map((x, i) => ({cad: x.cad, t: txt.slice(i ? x.i : 0, (marcos[i+1] || {i: txt.length}).i)}));
+  const out = []; for (const p of partes){ const r = tecLeParte(p.t), ja = p.cad && out.find(o => o.cad === p.cad);
+    if (ja){ ja.itens.push(...r.itens); for (const k of ["fut","inv","sem"]) ja[k] += r[k]; } else out.push(Object.assign({cad: p.cad}, r)); }
+  const vis = new Set(); for (const o of out){ o.itens = o.itens.filter(x => { const k = x.d + x.c; return vis.has(k) ? false : vis.add(k); }); }
+  return out; }
+function tecLeParte(t){
+  const tk = [], pega = (re, tp, f) => { for (const x of t.matchAll(re)) tk.push({tp, v: f(x), i: x.index}); };
+  pega(/#\s?(\d{1,3}(?:\.\d{3})+|\d{3,12})(?!\d)/g, "C", x => x[1].replace(/\D/g, "").replace(/^0+(?=\d)/, ""));
+  pega(/\b(acertou|errou)\b(?![ \t]*[:(][ \t]*\d)/gi, "R", x => x[1].toLowerCase() === "acertou");
+  const dt = x => { const a = +x[3] < 100 ? 2000 + +x[3] : +x[3], z = n => String(n).padStart(2, "0"), d = a + "-" + z(+x[2]) + "-" + z(+x[1]), j = new Date(a, x[2] - 1, +x[1]); return x[3].length !== 3 && a >= 2000 && iso(j) === d ? d : ""; };
+  pega(/\bresolvid[ao]\s*(?:em|no dia|dia)?\s*:?\s*(\d{1,2})\s?[\/.\-]\s?(\d{1,2})\s?[\/.\-]\s?(\d{2,4})(?!\d)/gi, "D", dt);
+  if (!tk.some(x => x.tp === "D")) pega(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})(?!\d)/g, "D", dt); // tabela: "Resolvida em" só no cabeçalho
+  pega(/^[ \t]*(\d{1,5})[ \t]*[ºª.)|:\-]?[ \t]*(?=$|[A-Za-z#|])/gm, "N", x => +x[1]);
+  tk.sort((a, b) => a.i - b.i); const uteis = tk.filter(x => x.tp !== "N").length;
+  // cada questão é um grupo com código, resultado e data: testa linha, parágrafo e "começa por..." e fica com a divisão que mais fecha
+  const corta = re => { const lim = [...t.matchAll(re)].map(x => x.index), g = []; let j = 0, a = []; for (const x of tk){ while (j < lim.length && lim[j] <= x.i){ j++; if (a.length) g.push(a); a = []; } a.push(x); } if (a.length) g.push(a); return g; };
+  const lider = tp => { const g = []; for (const x of tk){ if (x.tp === tp) g.push([x]); else if (g.length) g[g.length-1].push(x); } return g; };
+  let mel = null;
+  for (const [g, bloco] of [[corta(/\n/g), 1], [corta(/\n[^\S\n]*\n/g), 1], [lider("N")], [lider("C")], [lider("R")], [lider("D")]]){
+    const r = []; let limpos = 0, sobra = uteis, cauda = 0;
+    for (const s of g){ const a = {}; let fim = 0; for (const tp of "CRD"){ const k = s.findIndex(x => x.tp === tp); if (k < 0) break; a[tp] = s[k].v; fim = Math.max(fim, k); }
+      if (!("D" in a) || bloco && s.filter(x => x.tp === "C").length > 1){ cauda += s.length; continue; }
+      r.push(a); sobra -= 3; cauda = s.slice(fim + 1).filter(x => x.tp !== "N").length; if (!s.some((x, k) => x.tp === "N" && k > 0 && k < fim) || bloco) limpos++; }
+    const nota = [r.length && !sobra ? 1 : 0, limpos, r.length, -cauda, -sobra]; // resto no fim é sinal de que as questões ficaram deslocadas
+    if (!mel || (nota.map((n, i) => n - mel.nota[i]).find(Boolean) || 0) > 0) mel = {r, nota}; }
+  const o = {topo: t.slice(0, tk.length ? Math.max(tk[0].i, 400) : 400), itens: [], fut: 0, inv: 0, sem: 0, falta: [["C","o código (#123456)"],["R","Acertou ou Errou"],["D","Resolvida em dd/mm/aaaa"]].filter(([k]) => !tk.some(x => x.tp === k)).map(x => x[1])};
+  for (const a of mel.r){ if (!a.D) o.inv++; else if (a.D > today()) o.fut++; else o.itens.push({c: a.C, ok: a.R, d: a.D}); }
+  o.sem = Math.max(0, new Set(tk.filter(x => x.tp === "C").map(x => x.v)).size - new Set(mel.r.map(a => a.C)).size);
+  return o; }
+/* --- códigos já lançados: base 36, em ordem, só a diferença para o anterior --- */
+function tecPack(K){ const f = ok => { let a = 0; return [...K].filter(x => x[1] === ok).map(x => +x[0]).sort((x, y) => x - y).map(n => { const r = (n - a).toString(36); a = n; return r; }).join(","); }; return f(true) + "|" + f(false); }
+function tecUnpack(s){ const K = new Map(); String(s || "").split("|").slice(0, 2).forEach((p, i) => { let a = 0; if (p) p.split(",").forEach(x => { a += parseInt(x, 36) || 0; K.set(String(a), !i); }); }); return K; }
+function tecConta(K){ let ac = 0; K.forEach(v => { if (v) ac++; }); return {ac, er: K.size - ac, n: K.size}; }
+function tecPoda(v){ // guarda no máximo 3000 códigos (os dias mais recentes); sem os códigos, a contagem do dia continua protegida pelo total
+  const ord = Object.keys(v.q || {}).sort((a, b) => a.slice(-10) < b.slice(-10) ? 1 : a.slice(-10) > b.slice(-10) ? -1 : a < b ? -1 : 1), q = {}; let n = 0;
+  for (const id of ord){ const k = String((v.q[id] || [])[1] || "").split(/[|,]/).filter(Boolean).length; if (n && n + k > 3000) break; n += k; q[id] = v.q[id]; } v.q = q; }
+function tecEnt(s, id){ return (((s.q || {})[id.slice(-10)]) || []).find(r => r.id === id); }
+/* --- prévia e gravação --- */
+function tecPlano(itens, m, cad){ // por dia: o que o texto traz e o que muda em S.q, sem gravar
+  const q = (S.tecv || {}).q || {}, dias = {}; for (const x of itens) (dias[x.d] = dias[x.d] || []).push(x);
+  return Object.keys(dias).sort().map(d => { const xs = dias[d], id = "tec:" + (cad || m) + ":" + d, e = tecEnt(S, id), K = e && q[id] ? tecUnpack(q[id][1]) : new Map(), fora = new Set();
+    for (const k in q) if (k !== id && k.slice(-10) === d && tecEnt(S, k)) tecUnpack(q[k][1]).forEach((_, c) => fora.add(c)); // mesma questão em outro caderno, no mesmo dia
+    for (const x of xs) if (!K.has(x.c) && !fora.has(x.c)) K.set(x.c, x.ok);
+    const u = tecConta(K), tot = e ? (e.ac || 0) + (e.er || 0) : 0, outros = ((S.q || {})[d] || []).filter(r => r.m === m && r !== e);
+    const auto = !/^\d+$/.test(cad || "") && outros.some(r => String(r.id).startsWith("tec:") && !q[r.id]); // sem o número do caderno não dá para saber se é o mesmo
+    const novas = auto ? 0 : Math.min(xs.length, Math.max(0, u.n - tot)), ac = xs.filter(x => x.ok).length;
+    return {d, id, e, K, ac, er: xs.length - ac, novas, ja: xs.length - novas, auto, mao: outros.filter(r => !String(r.id).startsWith("tec:")).reduce((a, r) => a + (r.ac || 0) + (r.er || 0), 0), fim: novas ? {ac: u.ac, er: u.er} : null}; }); }
+function tecGrava(itens, m, cad){ // devolve quantas questões novas entraram; não salva
+  let n = 0; for (const p of tecPlano(itens, m, cad)){ if (p.auto || !p.novas && !p.e) continue; const v = tecS(); S.q = S.q || {};
+    if (p.fim){ if (p.e) Object.assign(p.e, p.fim); else (S.q[p.d] = S.q[p.d] || []).push({id: p.id, m, a: "", ac: p.fim.ac, er: p.fim.er, src: "tec"}); }
+    v.q[p.id] = [Date.now(), tecPack(p.K)]; n += p.novas; }
+  if (S.tecv) tecPoda(S.tecv); return n; }
+/* --- sincronização: junta o que é do TEC em "m" (estado que fica) com o do outro aparelho; true se algo entrou --- */
+function tecvMescla(m, l, primeira){
+  const a = l && l.tecv; if (!a) return false; const b = m.tecv = m.tecv || {}, foto = () => JSON.stringify([b.c, b.u, b.q, b.z || 0]); b.c = b.c || {}; b.u = b.u || {}; b.q = b.q || {}; tecPoda(b);
+  const antes = foto(); let mudou = false; b.z = Math.max(b.z || 0, a.z || 0);
+  for (const k of new Set([...Object.keys(a.c || {}), ...Object.keys(a.u || {})])) if (((a.u || {})[k] || 0) > (b.u[k] || 0) || !(k in b.u) && !(k in b.c)){ if ((a.c || {})[k]) b.c[k] = a.c[k]; else delete b.c[k]; b.u[k] = (a.u || {})[k] || 0; }
+  for (const id in (a.q || {})){ const la = a.q[id], lb = b.q[id], ea = tecEnt(l, id), eb = tecEnt(m, id); if (!ea || (la[0] || 0) < b.z) continue;
+    if (!eb){ if (!primeira && lb && lb[0] >= la[0]) continue; m.q = m.q || {}; const d = id.slice(-10); (m.q[d] = m.q[d] || []).push(Object.assign({}, ea)); b.q[id] = la; mudou = true; continue; } // só entra se o outro aparelho ainda não conhecia: o que foi apagado lá continua apagado
+    const K = lb ? tecUnpack(lb[1]) : new Map(); tecUnpack(la[1]).forEach((ok, c) => { if (!K.has(c)) K.set(c, ok); });
+    const u = tecConta(K), t = r => (r.ac || 0) + (r.er || 0), mel = [eb, ea, u].reduce((x, y) => t(y) > t(x) ? y : x); if (mel !== eb){ eb.ac = mel.ac; eb.er = mel.er; mudou = true; }
+    const pk = tecPack(K); if (!lb || pk !== lb[1]) b.q[id] = [Math.max(la[0], lb ? lb[0] : 0), pk]; }
+  tecPoda(b); return mudou || foto() !== antes; }
+/* --- janela --- */
+let TEC_D = {c: {}, txt: "", bl: null}; // rascunho: fechar sem querer não perde o que foi colado
+function abrirTec(aba){
+  const sh = $("sheet"); aba = aba === "r" ? "r" : "c"; sh.onkeydown = null;
+  sh.innerHTML = `<h2 style="margin:0">Vincular TEC</h2>
+    <div class="muted">Use os seus cadernos do TEC Concursos junto com o plano. Não pedimos seu login nem sua senha do TEC.</div>
+    <div class="seg" role="tablist" style="margin:0"><button role="tab" data-tecab="c" aria-selected="${aba === "c"}">Cadernos</button><button role="tab" data-tecab="r" aria-selected="${aba === "r"}">Trazer resultados</button></div>
+    <div id="tecCorpo" class="tecCorpo"></div><button class="btn small ghost" id="tecFechar">Fechar</button>`;
+  sh.querySelectorAll("[data-tecab]").forEach(b => b.onclick = () => abrirTec(b.dataset.tecab)); $("tecFechar").onclick = closeDlg;
+  if (aba === "c") tecAbaCadernos($("tecCorpo")); else tecAbaResultados($("tecCorpo"));
+  $("dlg").classList.add("open"); sh.scrollTop = 0; }
+function tecAbaCadernos(el){
+  const ms = Object.keys(MAT), val = m => TEC_D.c[m] !== undefined ? TEC_D.c[m] : tecDe(m);
+  el.innerHTML = `<div class="muted">Abra o caderno no TEC, copie o endereço da página e cole na matéria. Depois, o botão <b>Resolver no TEC</b> aparece nas aulas e revisões dela.</div>
+    <details class="adm"><summary>Colar vários links de uma vez</summary><label class="f" for="tecVar">Uma linha por matéria: nome e link<textarea id="tecVar" rows="4" autocapitalize="none" spellcheck="false" placeholder="${esc(ms.slice(0, 2).map((m, i) => MAT[m] + " https://www.tecconcursos.com.br/questoes/cadernos/" + (i ? "654321" : "123456")).join("\n"))}"></textarea></label>
+      <button class="btn small ghost" id="tecVarOk" style="margin-top:8px">Preencher as matérias</button><div id="tecVarMsg" class="tecMsg" role="status"></div></details>
+    ${ms.map(m => `<div class="tecLin"><label class="f" for="tecL_${m}">${esc(MAT[m])}<input type="url" id="tecL_${m}" data-tecm="${m}" value="${esc(val(m))}" autocapitalize="none" spellcheck="false" placeholder="Link do caderno ou da pasta"></label><div class="tecMsg bad" id="tecE_${m}" role="alert"></div>${tecLink(m, "lnk")}</div>`).join("")}
+    <button class="btn" id="tecSalva">Salvar vínculos</button><div class="muted" style="font-size:13px">Para desvincular, apague o link e salve.</div>`;
+  const ins = [...el.querySelectorAll("[data-tecm]")]; ins.forEach(i => i.oninput = () => { TEC_D.c[i.dataset.tecm] = i.value; $("tecE_" + i.dataset.tecm).textContent = ""; });
+  $("tecVarOk").onclick = () => { let n = 0; const ruim = [];
+    for (const l of $("tecVar").value.split("\n").map(x => x.trim()).filter(Boolean)){ const a = l.match(/(?:https?:\/\/|www\.|tecconcursos\.)\S+/i), url = a && tecUrl(a[0].replace(/[),;.]+$/, "")), nome = a ? l.replace(a[0], " ").replace(/[\s:;=|,–-]+$/, "").trim() : l, m = ms.find(k => k === nome.toUpperCase()) || tecMatNome(nome);
+      if (!a) ruim.push(`"${l.slice(0, 50)}": faltou o link.`); else if (!url) ruim.push(`"${(nome || l).slice(0, 50)}": ${tecErro(a[0])}`); else if (!m) ruim.push(`"${(nome || l).slice(0, 50)}": não reconheci a matéria. Use o nome como está na lista abaixo.`);
+      else { $("tecL_" + m).value = TEC_D.c[m] = url; $("tecE_" + m).textContent = ""; n++; } }
+    $("tecVarMsg").innerHTML = (n ? `<div>${n} link${n > 1 ? "s preenchidos" : " preenchido"}. Confira abaixo e toque em Salvar vínculos.</div>` : ruim.length ? "" : "<div>Cole ao menos uma linha com matéria e link.</div>") + ruim.map(x => `<div class="bad">${esc(x)}</div>`).join(""); };
+  $("tecSalva").onclick = () => { let mal = null, n = 0; for (const i of ins){ const s = i.value.trim(), e = s && !tecUrl(s) ? tecErro(s) : ""; $("tecE_" + i.dataset.tecm).textContent = e; if (e && !mal) mal = i; }
+    if (mal){ mal.focus(); mal.scrollIntoView({block: "center"}); toast("Nada foi salvo: confira o link marcado"); return; }
+    for (const i of ins) if (tecVincula(i.dataset.tecm, tecUrl(i.value))) n++;
+    TEC_D.c = {}; if (n) save(); toast(n ? "Vínculos salvos" : "Nada mudou nos vínculos"); abrirTec("c"); }; }
+function tecAbaResultados(el){
+  el.innerHTML = `<div class="muted"><b>Não é automático em tempo real.</b> O TEC não envia seus resultados para cá: quando terminar um caderno, copie a página e cole aqui.</div>
+    <details class="adm"${tecTem() && (S.tecv.q && Object.keys(S.tecv.q).length) ? "" : " open"}><summary>Como copiar do TEC</summary>
+      <ol class="tecPassos"><li>Abra o caderno no TEC e entre na aba <b>Gabarito</b>.</li><li>Ligue <b>Exibir Resolvidas</b>. Precisam aparecer Acertou ou Errou, a data e o código de cada questão.</li>
+      <li><b>No computador:</b> aperte Ctrl+A e depois Ctrl+C (no Mac, Cmd).<br><b>No celular:</b> segure o dedo em um texto da página, toque em Selecionar tudo e em Copiar.</li><li>Volte aqui, cole na caixa e confira a prévia. Se o caderno tiver mais de uma página, repita em cada uma.</li></ol></details>
+    <label class="f" for="tecTxt">Texto copiado da aba Gabarito<textarea id="tecTxt" rows="5" autocapitalize="none" spellcheck="false" placeholder="Cole aqui">${esc(TEC_D.txt)}</textarea></label>
+    <button class="btn" id="tecLer">Ver prévia</button><div class="muted" style="font-size:13px">Só guardamos a contagem por dia e os códigos das questões. O texto colado não é salvo.</div><div id="tecPrev" class="tecCorpo" aria-live="polite"></div>`;
+  $("tecTxt").oninput = e => { TEC_D.txt = e.target.value; TEC_D.bl = null; $("tecPrev").innerHTML = ""; };
+  $("tecLer").onclick = () => { const bl = tecLe($("tecTxt").value);
+    TEC_D.bl = bl.filter(b => b.itens.length || b.fut || b.inv).map(b => { const nome = tecMatNome(b.topo); let m = tecMatCad(b.cad), como = m ? "caderno" : ""; if (!m && nome){ m = nome; como = "nome"; } const u = b.cad ? "https://www.tecconcursos.com.br/questoes/cadernos/" + b.cad : ""; return Object.assign(b, {m, como, url: u, fixo: !!u}); });
+    TEC_D.falta = bl.length ? bl[0].falta : []; tecPrevia(); $("tecPrev").scrollIntoView({block: "nearest"}); };
+  if (TEC_D.bl) tecPrevia(); }
+function tecPrevia(){
+  const el = $("tecPrev"), bl = TEC_D.bl, pl = (n, a, b) => n + " " + (n === 1 ? a : b);
+  if (!bl.length){ el.innerHTML = `<div class="alert bad on"><b>Não reconheci questões resolvidas neste texto. Nada foi gravado.</b><br>Copie a página do caderno na aba Gabarito, com Exibir Resolvidas ligado. Cada questão precisa trazer o código (#123456), Acertou ou Errou e "Resolvida em dd/mm/aaaa".${$("tecTxt").value.trim() && TEC_D.falta.length ? `<br>Não encontrei: ${esc(TEC_D.falta.join("; "))}.` : ""}</div>`; return; }
+  const cad = b => tecCad(b.url || tecDe(b.m)); let novas = 0, semMat = false;
+  el.innerHTML = bl.map((b, i) => { const P = b.m ? tecPlano(b.itens, b.m, cad(b)) : [], ig = []; if (b.pula === undefined && P.some(p => p.mao && p.novas)) b.pula = true; P.forEach(p => { p.novas0 = p.novas; if (b.pula && p.mao) p.novas = 0; }); novas += P.reduce((a, p) => a + p.novas, 0); if (!b.m && b.itens.length) semMat = true;
+    if (b.fut) ig.push(pl(b.fut, "questão com data futura", "questões com data futura")); if (b.inv) ig.push(pl(b.inv, "questão com data inválida", "questões com data inválida")); if (b.sem) ig.push(pl(b.sem, "questão sem resultado ou data", "questões sem resultado ou data"));
+    const dias = P.length ? P : Object.values(b.itens.reduce((o, x) => { const y = o[x.d] = o[x.d] || {d: x.d, ac: 0, er: 0}; y[x.ok ? "ac" : "er"]++; return o; }, {})).sort((x, y) => x.d < y.d ? -1 : 1), mao = P.filter(p => p.mao && p.novas0), auto = P.filter(p => p.auto), dd = xs => xs.map(p => br(p.d)).join(", ");
+    return `<div class="qform tecBl"><b>${b.cad ? "Caderno " + esc(b.cad) : "Caderno colado"} · ${pl(b.itens.length, "questão", "questões")}</b>
+      ${b.itens.length ? `<label class="f" for="tecM${i}">Matéria<select id="tecM${i}" class="tmSel"><option value="">Escolha a matéria</option>${Object.keys(MAT).map(m => `<option value="${m}"${m === b.m ? " selected" : ""}>${esc(MAT[m])}</option>`).join("")}</select></label>
+      <div class="muted" style="font-size:13px">${b.como === "caderno" ? "Reconhecida pelo caderno vinculado." : b.como === "nome" ? "Reconhecida pelo nome no texto. Confira." : b.m ? "" : "Não reconheci a matéria: escolha para ver o que é novo."}</div>
+      ${b.fixo ? "" : `<label class="f" for="tecU${i}">Link deste caderno (evita contar em dobro)<input type="url" id="tecU${i}" value="${esc(b.url || tecDe(b.m))}" autocapitalize="none" spellcheck="false" placeholder="https://www.tecconcursos.com.br/questoes/cadernos/..."></label><div class="tecMsg bad" id="tecUE${i}" role="alert">${esc(b.erro || "")}</div>`}
+      <table class="tecTab"><thead><tr><th>Dia</th><th>Certas</th><th>Erradas</th><th>Novas</th><th>Já lançadas</th></tr></thead><tbody>${dias.map(p => `<tr><td>${br(p.d)}/${p.d.slice(2, 4)}</td><td class="qok">${p.ac}</td><td class="qerr">${p.er}</td><td><b>${b.m ? p.novas : "–"}</b></td><td>${b.m ? p.ja : "–"}</td></tr>`).join("")}</tbody></table>` : ""}
+      ${auto.length ? `<div class="tecMsg">Em ${dd(auto)} já existe um lançamento automático do TEC nesta matéria. Para não contar em dobro, informe acima o link do caderno.</div>` : ""}
+      ${mao.length ? `<div class="tecMsg">Em ${dd(mao)} você já registrou questões desta matéria à mão. Se forem as mesmas, deixe marcado para não contar em dobro.<label class="tecPula"><input type="checkbox" id="tecP${i}"${b.pula ? " checked" : ""}> Não lançar ${mao.length > 1 ? "esses dias" : "esse dia"}</label></div>` : ""}
+      ${ig.length ? `<div class="tecMsg">Ignorei ${esc(ig.join(", "))}.</div>` : ""}</div>`; }).join("") + (semMat ? `<div class="tecMsg">Escolha a matéria para continuar.</div>` : novas ? `<button class="btn" id="tecOk">Lançar ${pl(novas, "questão nova", "questões novas")}</button>` : bl.some(b => b.itens.length) ? `<div class="tecMsg">Nenhuma questão nova para lançar.</div>` : `<div class="tecMsg">Nada para lançar.</div>`);
+  bl.forEach((b, i) => { const s = $("tecM" + i), u = $("tecU" + i), pu = $("tecP" + i); if (pu) pu.onchange = () => { b.pula = pu.checked; tecPrevia(); }; if (s) s.onchange = () => { b.m = s.value; b.como = ""; delete b.pula; tecPrevia(); };
+    if (u) u.onchange = () => { const x = u.value.trim(), ok = tecUrl(x); b.erro = x && !ok ? tecErro(x) : ""; if (!b.erro){ b.url = ok; const m = tecMatCad(tecCad(ok)); if (m && !b.m){ b.m = m; b.como = "caderno"; } } tecPrevia(); }; });
+  if ($("tecOk")) $("tecOk").onclick = () => { if (bl.some(b => b.erro)){ toast("Confira o link do caderno"); return; }
+    let n = 0; for (const b of bl){ if (!b.itens.length) continue; if (b.url && !tecDe(b.m)) tecVincula(b.m, b.url); const pula = new Set(b.pula ? tecPlano(b.itens, b.m, cad(b)).filter(p => p.mao).map(p => p.d) : []); n += tecGrava(b.itens.filter(x => !pula.has(x.d)), b.m, cad(b)); } // refaz a conta com o estado de agora: a sincronização pode ter trazido lançamentos
+    save(); TEC_D.txt = ""; TEC_D.bl = null; toast(n ? pl(n, "questão lançada", "questões lançadas") : "Nada novo para lançar"); abrirTec("r");
+    $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Horas.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
+/* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 93, PAGES = "https://planotatico.github.io/";
+const APP_V = 94, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
-  if (!navigator.onLine) return;
+  if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
     try { const r = await (await fetch(PAGES + "version.json?_=" + Date.now(), {cache:"no-store"})).json();
       let tent = ""; try { tent = sessionStorage.getItem("ptUpd") || ""; } catch(e){}
-      if (r && r.v > APP_V && tent !== String(r.v)){ try { sessionStorage.setItem("ptUpd", String(r.v)); } catch(e){} clearTimeout(syncT); await syncNow(true); const u = new URL(location.href); u.searchParams.set("v", r.v); location.replace(u.toString()); }
+      if (r && r.v > APP_V && tent !== String(r.v) && !QZ && !document.querySelector("#dlg.open, #leiseca.on")){ try { sessionStorage.setItem("ptUpd", String(r.v)); } catch(e){} clearTimeout(syncT); await syncNow(true); const u = new URL(location.href); u.searchParams.set("v", r.v); vConfere(); if (V_IG) await new Promise(f => setTimeout(f, 500)); V_IG = true; location.replace(u.toString()); } // espera o histórico assentar: um "voltar" pendente cancelaria a recarga
     } catch(e){}
     return;
   }

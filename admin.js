@@ -21,7 +21,7 @@
   const tagNome = k => (TAGS.find(t => t[0] === k) || ["", k])[1];
   const SIT = {dia: ["Em dia", "ok"], aten: ["Atenção", "warn"], parado: ["Parado", "bad"], novo: ["Não começou", "mut"], semacesso: ["Sem acesso", "mut"]};
 
-  let D = null, HOJE = iso(new Date()), VIS = "geral", FILT = {q: "", conc: "", sit: "", tag: ""}, ORD = {k: "risco", d: -1}, CT = {}, BOX = null;
+  let D = null, HOJE = iso(new Date()), VIS = "geral", FILT = {q: "", conc: "", sit: "", tag: ""}, ORD = {k: "risco", d: -1}, CT = {}, BOX = null, FI = "";
 
   /* ---------- cálculo ---------- */
   function calcula(us, es){
@@ -107,7 +107,7 @@
         ${tile("Estudaram na semana", at7, `${pct(at7, n) ?? 0}% da turma (30 min ou mais)`)}
         ${tile("Horas da turma (7 dias)", hh(h7), delta(h7, h7a))}
         ${tile("Aulas concluídas (7 dias)", a7, `média de ${(n ? a7 / n : 0).toFixed(1).replace(".", ",")} por aluno`)}
-        ${tile("Acerto em questões (30 dias)", q30 ? Math.round(100 * q30a / q30) + "%" : "—", q30 ? `${q30} questões resolvidas` : "nenhuma questão lançada")}
+        ${tile("Acerto em questões (30 dias)", q30 ? Math.round(100 * q30a / q30) + "%" : "—", q30 ? `${q30} ${q30 === 1 ? "questão resolvida" : "questões resolvidas"}` : "nenhuma questão lançada")}
         ${tile("Precisam de atenção", aten.length, aten.length ? "veja a lista abaixo" : "ninguém agora", aten.length ? "alerta" : "")}
       </div>
       <div class="cpGrid">
@@ -156,21 +156,21 @@
         <td class="${x.late >= 5 ? "cpRuim" : ""}">${x.late}</td>
         <td>${x.acerto == null ? "—" : x.acerto + "%<small>" + x.q30 + " questões</small>"}</td>
         <td>${x.seq ? x.seq + " dia" + (x.seq === 1 ? "" : "s") : "—"}</td>
-        <td>${x.temAcesso ? (x.venceEm > 3650 ? "vitalício" : `${x.venceEm} dias<small>até ${new Date(x.ac.ate).toLocaleDateString("pt-BR")}</small>`) : `<span class="cpRuim">sem acesso</span>`}</td></tr>`).join("") || `<tr><td colspan="${COLS.length}" class="cpVazio">Nenhum aluno com esses filtros.</td></tr>`}
+        <td>${x.temAcesso ? (x.venceEm > 3650 ? "vitalício" : `${x.venceEm} dia${x.venceEm === 1 ? "" : "s"}<small>até ${new Date(x.ac.ate).toLocaleDateString("pt-BR")}</small>`) : `<span class="cpRuim">sem acesso</span>`}</td></tr>`).join("") || `<tr><td colspan="${COLS.length}" class="cpVazio">Nenhum aluno com esses filtros.</td></tr>`}
       </tbody></table></div>`;
   }
 
   /* ---------- ficha do aluno ---------- */
   async function aulasDe(cargo){
     if (CT[cargo]) return CT[cargo];
-    const c = syncCfg(); CT[cargo] = {};
-    try { const r = await api({acao: "conteudo", t: c.t, c: cargo}); if (r.ok && r.x){ for (const row of (r.x.T || [])) CT[cargo][row[0]] = row; for (const row of (r.x.TE || [])) CT[cargo][row[0]] = CT[cargo][row[0]] || row; } } catch(e){}
-    return CT[cargo];
+    const c = syncCfg(), R = {};
+    try { const r = await api({acao: "conteudo", t: c.t, c: cargo}); if (r.ok && r.x){ CT[cargo] = R; for (const row of (r.x.T || [])) R[row[0]] = row; for (const row of (r.x.TE || [])) R[row[0]] = R[row[0]] || row; } } catch(e){}
+    return R;
   }
   async function ficha(u){
     const x = D.L.find(y => y.u === u); if (!x) return;
     const ov = BOX.querySelector("#cpFicha"); ov.classList.add("on"); ov.scrollTop = 0;
-    const T = await aulasDe(x.cargo);
+    FI = u; const T = await aulasDe(x.cargo); if (FI !== u || !ov.classList.contains("on")) return; // fechou ou abriu outro aluno enquanto carregava
     const dias = [], rot = []; for (let i = 59; i >= 0; i--){ const d = mais(HOJE, -i); rot.push(ddmm(d)); dias.push(Math.round(((x.e.days || {})[d] || 0) / 360) / 10); }
     const metaDia = (x.pf.horas || x.met.hd || 4);
     const sa = [], rs = [], w0 = semana(HOJE);
@@ -187,7 +187,7 @@
     ov.innerHTML = `<div class="cpFi">
       <div class="cpFiTop"><button class="btn small ghost" id="cpVolta">← Voltar</button><span class="cpConta">${pill(x.sit)}</span></div>
       <h2>${E(x.nome)}</h2>
-      <p class="cpSub">${E(nomeConc(x.cargo))}${x.pf.plat ? " · plataforma " + E(x.pf.plat) : ""}${diasProva != null ? ` · prova em ${dmy(x.pf.prova)}${diasProva >= 0 ? ` (faltam ${diasProva} dias)` : ""}` : ""}</p>
+      <p class="cpSub">${E(nomeConc(x.cargo))}${x.pf.plat ? " · plataforma " + E(PLATS[x.pf.plat] || x.pf.plat) : ""}${diasProva != null ? ` · prova em ${dmy(x.pf.prova)}${diasProva >= 0 ? ` (${diasProva === 0 ? "é hoje" : diasProva === 1 ? "falta 1 dia" : `faltam ${diasProva} dias`})` : ""}` : ""}</p>
       <p class="cpSub">${E(x.email)}${x.wa ? " · WhatsApp " + E(x.wa) : ""} · cadastrado em ${x.criado ? new Date(x.criado).toLocaleDateString("pt-BR") : "—"} · ${x.sessoes} aparelho${x.sessoes === 1 ? "" : "s"} conectado${x.sessoes === 1 ? "" : "s"}</p>
       ${x.motivos.length ? `<div class="cpAlerta">${E(x.motivos.join(" · "))}</div>` : ""}
       <div class="row cpAc">
@@ -199,7 +199,7 @@
         ${tile("Horas 30 dias", hh(x.s30), `total no plano: ${hh(x.tot)}`)}
         ${tile("Aulas concluídas", x.feitas + (x.total ? "/" + x.total : ""), `${x.a7} nos últimos 7 dias${x.ja ? ` · ${x.ja} já estudadas antes` : ""}`)}
         ${tile("Revisões atrasadas", x.late, x.revHoje ? `${x.revHoje} para hoje` : "nenhuma para hoje", x.late >= 5 ? "alerta" : "")}
-        ${tile("Acerto em questões", x.acerto == null ? "—" : x.acerto + "%", x.q30 ? `${x.q30} questões em 30 dias` : "nenhuma lançada")}
+        ${tile("Acerto em questões", x.acerto == null ? "—" : x.acerto + "%", x.q30 ? `${x.q30} ${x.q30 === 1 ? "questão" : "questões"} em 30 dias` : "nenhuma lançada")}
         ${tile("Sequência", x.seq + " dia" + (x.seq === 1 ? "" : "s"), x.ult ? "último estudo " + dmy(x.ult) : "ainda não estudou")}
       </div>
       <section class="cpCard"><h3>Horas por dia</h3><p class="cpSub">Últimos 60 dias · linha = meta diária de ${metaDia}h</p>${barras(dias, rot, {meta: metaDia, metaRot: "meta " + metaDia + "h", aria: "Horas estudadas por dia", fmt: v => String(v).replace(".", ",") + "h", cor: (i, v) => v >= metaDia ? "bom" : ""})}</section>
@@ -226,7 +226,7 @@
     ov.querySelector("#cpVolta").onclick = () => { ov.classList.remove("on"); ov.innerHTML = ""; };
     ov.querySelector("#cpSalva").onclick = async ev => { const b = ev.target; b.disabled = true;
       try { const r = await api({acao: "admin_nota", t: syncCfg().t, u: x.u, txt: ov.querySelector("#cpNota").value, tag: ov.querySelector("#cpTag").value});
-        if (r.ok){ x.nota = r.nota.txt || r.nota.tag ? r.nota : null; x.e.nota = x.nota; toast("Anotação salva"); pinta(); } else toast(r.erro || "Não salvou"); } catch(e){ toast("Sem conexão"); }
+        if (r.ok){ x.nota = r.nota.txt || r.nota.tag ? r.nota : null; x.e.nota = x.nota; toast("Anotação salva"); pinta(); } else toast(r.erro || "Não foi possível salvar. Tente de novo"); } catch(e){ toast("Sem conexão"); }
       b.disabled = false; };
     ov.querySelectorAll("[data-lib]").forEach(b => b.onclick = async () => {
       const dd = Number(b.dataset.lib); if (!confirm(`${x.temAcesso ? "Estender" : "Liberar"} ${curtoConc(x.cargo)} para ${x.nome} por ${dd} dias?`)) return; b.disabled = true;
