@@ -405,15 +405,15 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .lsAt{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:#f59e0b}.lsAt .ex{fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}
 .lsCai{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:12px;font-weight:800;border-radius:99px;padding:1px 9px 1px 6px;background:color-mix(in srgb,#f59e0b 22%,transparent)}
 .lsCaiF{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px 6px;padding:7px 10px;font-size:13px;line-height:1.45;border-radius:6px;border:1px solid #f59e0b;background:color-mix(in srgb,#f59e0b 10%,transparent)}.lsCaiF .lsAt{margin-top:2px}
-.lsMn{margin-left:0}.lsSig{display:block;font-size:19px;line-height:1.25;letter-spacing:.03em;margin:2px 0 4px;overflow-wrap:anywhere}
-.lsVai{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;text-align:left}.lsVai small{font-weight:400;color:var(--muted)}.lsMn .lsVai{display:block;margin-top:8px}
-.lsTop{border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.45}.lsTopT{display:flex;align-items:center;gap:6px;margin-bottom:6px}.lsTopL{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.lsTop>small{display:block;color:var(--muted)}
-.lsMais{margin:0 0 10px 6px}.lsMais summary{cursor:pointer;font-size:13px;font-weight:700;padding:9px 0;min-height:36px}.lsMais .lsBox{margin-left:0}
+.lsPil{margin:6px 0 8px 6px;font-size:14px;line-height:1.45}.lsSig{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1.5px dashed #a855f7;border-radius:12px;padding:3px 12px 3px 8px;font-size:15px;letter-spacing:.03em;overflow-wrap:anywhere;background:color-mix(in srgb,#a855f7 12%,transparent)}.lsIc{width:18px;height:18px;flex:none;fill:none;stroke:#a855f7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lsEx{display:block;margin-top:4px}
+.lsL{color:color-mix(in srgb,#a855f7 72%,var(--ink));font-weight:800}.lsU{font-weight:700}
+.lsJu ol{margin:0;padding-left:20px}.lsJu li{margin:3px 0}.lsJu.um ol{padding:0;list-style:none}.lsMais summary{cursor:pointer;font-size:13px;font-weight:700;padding:8px 0;min-height:36px;box-sizing:border-box}
 #leiseca mark{background:#facc15;color:#111;border-radius:3px;padding:0 1px}
 .lsBox{border-width:0 0 0 4px;border-radius:6px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .lsBox.t-stf,.lsBox.t-stj,.lsBox.t-sumula,.lsBox.t-jurisprudencia,.lsBox.t-informativo{border-color:#3b82f6;background:color-mix(in srgb,#3b82f6 16%,transparent)}.lsBox.t-stf .lsTag,.lsBox.t-stj .lsTag{color:inherit}
 .lsBox.t-doutrina,.lsBox.t-macete,.lsBox.t-principio{border-style:solid;border-color:#eab308;background:color-mix(in srgb,#eab308 18%,transparent)}.lsBox.t-macete .lsTag{color:inherit}
 .lsBox.t-atencao,.lsBox.t-pegadinha{border-color:#ea6a3a;background:color-mix(in srgb,#ea6a3a 16%,transparent)}.lsBox.t-atencao .lsTag{color:inherit}.lsBox .lsTag{color:inherit}
+#leiseca .lsJu,#leiseca .lsDi{padding:6px 10px;margin:5px 0 8px 6px;line-height:1.42}
 .lsNota{margin:8px 0 14px 6px;border:1px dashed var(--muted);border-radius:8px;padding:4px 10px 10px}.lsNotaB{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;padding:4px 0}
 .lsNota textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}.lsNota.vazia{border:0;padding:0;margin:0 0 6px 6px}.lsNota.vazia textarea{display:none}
 .lsMats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}.lsMat{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.lsMat.on{background:var(--gold);border-color:var(--gold);color:#111}
@@ -2317,6 +2317,28 @@ function lsJuris(j, an){
   const ja = an && an.ns ? an.ns.map(n => n.join(" ")).join(" ").replace(/(\d)\.(?=\d{3})/g, "$1") : "", tem = n => new RegExp("(?<!\\d|arts?\\.\\s)" + n + "(?!\\d)", "i").test(ja);
   return (j || []).filter(([tag, , outro]) => { const n = [(tag.match(/(\d[\d.]*)$/) || [])[1], outro].filter(Boolean).map(x => x.replace(/\./g, "")); return !n.some(tem); });
 }
+/* mnemônico dentro do artigo: acha no texto as letras de cada pedaço em **negrito** da explicação. Só vale se achar todos */
+function lsLetras(pars, exp){
+  const plano = pars.map(([i, t]) => [i, [...t].map(lsSemAc).join("")]), out = {}; let k = 0, pos = 0;
+  const frag = [...exp.matchAll(/\*\*([^*]+)\*\*([\p{L}-]*)/gu)].map(m => [m[1].length, [...(m[1] + m[2])].map(lsSemAc).join("")]);
+  if (!frag.length || frag.some(f => f[1].length < 4 || /[^\p{L}-]/u.test(f[1]))) return null;
+  for (const [n, pal] of frag){ let achou = false;
+    for (; k < plano.length; k++, pos = 0){ const re = new RegExp("(?<![\\p{L}])" + pal + "(?![\\p{L}])", "gu"); re.lastIndex = pos; const m = re.exec(plano[k][1]);
+      if (m){ (out[plano[k][0]] = out[plano[k][0]] || []).push([m.index, m.index + n]); pos = m.index + pal.length; achou = true; break; } }
+    if (!achou) return null; }
+  return out;
+}
+const lsPinta = (t, ls) => { const c = [...t]; for (const [a, b] of (ls || []).slice().reverse()){ c.splice(b, 0, "\u0004"); c.splice(a, 0, "\u0003"); } return c.join(""); };
+const LS_IC = '<svg class="lsIc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 17.5h4M12 3a6.2 6.2 0 0 0-3.6 11.2c.9.7 1.4 1.5 1.6 2.6h4c.2-1.1.7-1.9 1.6-2.6A6.2 6.2 0 0 0 12 3z"/></svg>';
+const lsTxt = t => lsNeg(t).replace(LS_RED, m => `<b class="lsR">${m}</b>`);
+/* uma caixa só de jurisprudência: até 3 itens à vista, numerados quando há mais de um */
+function lsCxJuris(js){
+  if (!js.length) return "";
+  const li = js.map(([tag, h]) => `<li><b>${esc(tag.replace(" · ", ", "))}:</b> ${h}</li>`), v = js.length > 3 ? 2 : 3, n = js.length - v;
+  return `<div class="lsBox t-stf lsJu${js.length > 1 ? "" : " um"}"><span class="lsTag">Jurisprudência</span><ol>${li.slice(0, v).join("")}</ol>${n > 0 ? `<details class="lsMais"><summary>Ver mais ${n}</summary><ol start="3">${li.slice(v).join("")}</ol></details>` : ""}</div>`;
+}
+const lsCxDica = (tag, txt) => `<div class="lsBox ${/^Doutrina/.test(tag) ? "t-doutrina" : "t-macete"} lsDi"><b>${esc(tag)}:</b> ${lsTxt(txt)}</div>`;
+const lsEhJuris = tag => /^(stf|stj|sumula|sumulas|jurisprudencia|informativo|informativos)$/.test(fcNorm(tag).split(" ")[0]);
 async function lsCarregaNotas(){
   if (LS_NOTAS_OK) return; LS_NOTAS_OK = true;
   try { const cf = syncCfg(); if (cf && !robo()){ const r = await api({acao: "baralho", t: cf.t, id: "lsnotas"}); if (r && r.ok) for (const [l, a, tag, subs, ns] of r.deck.c) (LS_ANOT[l] = LS_ANOT[l] || {})[a] = {tag, subs, ns}; } } catch(e){}
@@ -2325,12 +2347,12 @@ async function lsCarregaNotas(){
   try { const lst = await fcIndice(); for (const d of lst.filter(d => /^mc/.test(d.id))){ try { const dk = await fcCarrega(d.id); for (const c of dk.c){ const m = String(c.v || "").match(/\n\n([^\n]*(?:art|Art)[^\n]*)$/); if (m) add(m[1], "Mais cobrado · " + c.t, String(c.v).replace(/\n\n[^\n]*$/, "")); } } catch(e){} } } catch(e){}
 }
 /* marcações automáticas do Plano Tático (o texto da lei nunca é alterado, só realçado) */
-const LS_RED = /(?<![\p{L}\d])(\d+(?:[.,]\d+)?\s*\([^)]{2,40}\)\s*(?:dias?|meses|mês|anos?|horas?|semanas?|vezes)|\d+\s*(?:dias?|meses|anos?|horas?)|\d+\/\d+|um\s+(?:sexto|terço|quinto|quarto)|dois\s+terços|metade|não|nunca|salvo|exceto|vedad[ao]s?|proibid[ao]s?|somente|apenas|exclusivamente|privativ[ao](?:mente)?|inafiançáve(?:l|is)|imprescritíve(?:l|is)|insuscetíve(?:l|is)|indispensáve(?:l|is)|obrigatóri[ao]s?|independentemente|ainda que|em qualquer caso)(?![\p{L}])/giu;
+const LS_RED = /(?<![\p{L}\d])(\d+(?:[.,]\d+)?\s*\([^)]{2,40}\)\s*(?:dias?|meses|mês|anos?|horas?|semanas?|vezes)|\d+\s*(?:dias?|meses|anos?|horas?)|\d+\/\d+|um\s+(?:sexto|terço|quinto|quarto)|dois\s+terços|metade|não|nunca|salvo|exceto|vedad[ao]s?|proibid[ao]s?|somente|apenas|exclusivamente|privativ[ao](?:mente)?|inafiançáve(?:l|is)|imprescritíve(?:l|is)|insuscetíve(?:l|is)|invioláve(?:l|is)|ninguém|indispensáve(?:l|is)|obrigatóri[ao]s?|independentemente|ainda que|em qualquer caso)(?![\p{L}])/giu;
 const LS_NEG = /^(Pena\s*[-–—]|Parágrafo único|§\s*\d+º?)/;
-function lsMarca(t, subs){
-  let h = esc(t);
-  for (const sb of (subs || [])){ const e = esc(sb); if (e && h.includes(e)) h = h.split(e).join(`\u0001${e}\u0002`); }
-  h = h.replace(LS_RED, m => `<b class="lsR">${m}</b>`).replace(/\u0001/g, '<u class="lsU">').replace(/\u0002/g, "</u>");
+function lsMarca(t, subs, letras){
+  let h = esc(lsPinta(t, letras));
+  for (const sb of (subs || [])){ const e = esc(sb); if (e) h = letras ? h.replace(new RegExp("\u0003?" + [...e].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\u0003\u0004]?"), "g"), m => `\u0001${m}\u0002`) : h.split(e).join(`\u0001${e}\u0002`); }
+  h = h.replace(LS_RED, m => `<b class="lsR">${m}</b>`).replace(/\u0001/g, '<u class="lsU">').replace(/\u0002/g, "</u>").replace(/\u0003/g, '<b class="lsL">').replace(/\u0004/g, "</b>");
   h = h.replace(/^(Art\.?\s*\d+(?:\.\d+)?(?:º|°|o)?(?:-[A-Z])?)/, '<b class="lsA">$1</b>').replace(LS_NEG, '<b>$1</b>');
   return h.replace(/\((?:(?:Incluíd|Redação dada|Alterad|Acrescid|Renumerad|Vide)[^()]*|(?:19|20)\d\d)\)/g, m => `<span class="lsAno">${m.replace(/<[^>]+>/g, "")}</span>`).replace(/\((?:Revogad|Vetad)[^()]*\)/gi, m => `<span class="lsRev">${m.replace(/<[^>]+>/g, "")}</span>`);
 }
@@ -2378,6 +2400,20 @@ async function abrirLeiSeca(lei, art, aoLer){
   const notas = LS_NOTAS[lei] || {}, est = k => { const o = lsS()[k]; return (o[lei] = o[lei] || {}); }; // lê sempre do estado atual: a sincronização pode trocar o objeto com a lei aberta
   const ult = {}; L.c.forEach((p, i) => { if (p[2]) ult[p[2]] = i; });
   const notaHtml = (a, t) => `<div class="lsNota${t ? "" : " vazia"}" data-nota="${esc(a)}"><button type="button" class="lsNotaB">✎ ${t ? "Anotações" : "Anotar"}</button><textarea rows="3" aria-label="Anotações do art. ${esc(a)}" placeholder="Sua anotação sobre o art. ${esc(a)}">${esc(t || "")}</textarea></div>`;
+  /* onde entra cada caixa: depois do bloco do inciso ou parágrafo citado, ou no fim do artigo */
+  const nv = t => /^(§|Parágrafo único)/i.test(t) ? 1 : ({" n2": 2, " n3": 3, " pena": 4})[lsNivel(t)] || 0, porArt = {};
+  L.c.forEach((p, i) => { if (p[0] === "t") (porArt[p[2] || "pre"] = porArt[p[2] || "pre"] || []).push([i, p[1]]); });
+  const lugar = (a, anc) => { const ps = porArt[a]; if (!ps) return -1; if (a === "pre") return ps[0][0]; if (!anc) return ult[a];
+    let k = ps.findIndex(([, t]) => t.startsWith(anc) && !/[\p{L}\d-]/u.test(t[anc.length] || " ")); if (k < 0) return ult[a]; const n = nv(ps[k][1]); while (ps[k + 1] && nv(ps[k + 1][1]) > n) k++; return ps[k][0]; };
+  const cxJ = {}, cxD = {}, letras = {}, pil = {}, semEt = {}, anot = LS_ANOT[lei] || {}, pl = x => fcNorm(x).replace(/[^a-z0-9]/g, "");
+  for (const [a, js] of Object.entries(pub.j || {})) for (const j of lsJuris(js, anot[a])){ const k = lugar(a, j[3]); (cxJ[k] = cxJ[k] || []).push([j[0], lsTxt(j[1])]); }
+  for (const [a, an] of Object.entries(anot)) if (ult[a] != null) for (const [tag, txt] of (an.ns || []).filter(n => lsEhJuris(n[0]))) (cxJ[ult[a]] = cxJ[ult[a]] || []).push([tag, qsTxt(txt).replace(/\*([^*]+)\*/g, "<i>$1</i>")]);
+  for (const [a, ds] of Object.entries(pub.d || {})) for (const [tag, txt, anc] of ds){ if (((anot[a] || {}).ns || []).some(n => fcNorm(n[0]).split(" ")[0] === fcNorm(tag).split(" ")[0])) continue; const k = lugar(a, anc); (cxD[k] = cxD[k] || []).push([tag, txt]); }
+  for (const [s, t, a] of pub.mn || []) if (a && porArt[a]){ const ps = porArt[a], ls = lsLetras(ps, t), k = ls ? Math.max(ps[0][0], Math.min(...Object.keys(ls)) - 1) : ps[0][0];
+    if (ls) for (const [i, x] of Object.entries(ls)) letras[i] = (letras[i] || []).concat(x).sort((x, y) => x[0] - y[0]).filter((x, n, l) => !n || x[0] >= l[n - 1][1]);
+    const so = ls && pl((t.match(/\*\*[^*]+\*\*/g) || []).join("")) === pl(s); // as letras destacadas já explicam a sigla inteira
+    (pil[k] = pil[k] || []).push(`<div class="lsPil"><span class="lsSig">${LS_IC}<b>${esc(s)}</b></span>${so ? "" : `<span class="lsEx">${lsNeg(t)}</span>`}</div>`);
+    if (anot[a] && anot[a].tag && pl(anot[a].tag).slice(0, 4) === pl(s).slice(0, 4)) semEt[a] = 1; }
   const pinta = filtro => {
     const q = lsNorm(filtro), r = est("r"), g = est("h"), nt = est("n"); let h = "", artAt = null, vistos = new Set();
     L.c.forEach((p, i) => {
@@ -2386,15 +2422,16 @@ async function abrirLeiSeca(lei, art, aoLer){
       if (q && !lsNorm(t).includes(q)) return;
       if (a && a !== artAt){ if (artAt !== null) h += `</div>`; artAt = a; const primeiro = !vistos.has(a); vistos.add(a);
         const an = (LS_ANOT[lei] || {})[a];
-        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>${an && an.tag ? `<span class="lsEt">${esc(an.tag)}</span>` : ""}${caiArt[a] ? `<span class="lsCai">${LS_AT}Cai muito</span>` : ""}` : "");
-        if (primeiro && !q && caiIni[a]) h += caiIni[a].map(c => `<div class="lsCaiF">${LS_AT}<span><b>${esc(c.n)}</b> (${lsFaixa(c)}) está entre os assuntos que mais caem. Provas: ${esc(lsLista(c.p))}.</span></div>`).join(""); }
+        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>${an && an.tag && !semEt[a] ? `<span class="lsEt">${esc(an.tag)}</span>` : ""}${caiArt[a] ? `<span class="lsCai">${LS_AT}Cai muito</span>` : ""}` : "");
+        if (primeiro && !q && caiIni[a]) h += caiIni[a].filter(c => !c.a).map(c => `<div class="lsCaiF">${LS_AT}<span><b>${esc(c.n)}</b>, ${lsFaixa(c)}: cai muito.</span></div>`).join(""); }
       else if (!a && artAt !== null && tp === "h"){ h += `</div>`; artAt = null; }
       const an2 = a && (LS_ANOT[lei] || {})[a];
-      h += tp === "h" ? `<h4 class="${lsCap(t) ? "lsH" : "lsRub"}" id="lsh-${i}">${esc(t)}</h4>` : `<p class="lsP${lsNivel(t)}${g[lsChave(p)] ? " grifo" : ""}" data-gi="${i}">${lsMarca(t, an2 ? an2.subs : null)}</p>`;
+      h += tp === "h" ? `<h4 class="${lsCap(t) ? "lsH" : "lsRub"}" id="lsh-${i}">${esc(t)}</h4>` : `<p class="lsP${lsNivel(t)}${g[lsChave(p)] ? " grifo" : ""}" data-gi="${i}">${lsMarca(t, [...((an2 && an2.subs) || []), ...((pub.sub || {})[a || (i === 2 ? "pre" : "")] || [])], q ? null : letras[i])}</p>`;
+      if (!q && pil[i]) h += pil[i].join("");
+      if (cxJ[i] && (!q || a)) h += lsCxJuris(cxJ[i]);
+      if (cxD[i]) h += cxD[i].map(d => lsCxDica(...d)).join("");
       const prox = L.c[i + 1], an3 = a && (LS_ANOT[lei] || {})[a];
-      if (an3 && an3.ns && an3.ns.length && (!prox || prox[2] !== a)) h += an3.ns.map(([tag, txt]) => `<div class="lsBox t-${esc(fcNorm(tag).split(" ")[0])}"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt).replace(/\*([^*]+)\*/g, "<i>$1</i>")}</div>`).join("");
-      if (a && pub.j && pub.j[a] && ult[a] === i){ const js = lsJuris(pub.j[a], an3).map(([tag, txt]) => `<div class="lsBox t-${esc(fcNorm(tag).split(" ")[0])}"><span class="lsTag">${esc(tag)}</span>${esc(txt)}</div>`);
-        h += js.slice(0, 3).join("") + (js.length > 3 ? `<details class="lsMais"><summary>Ver mais ${js.length - 3} ${js.length === 4 ? "entendimento" : "entendimentos"} do art. ${esc(lsArtN(a))}</summary>${js.slice(3).join("")}</details>` : ""); }
+      if (an3 && an3.ns && an3.ns.length && (!prox || prox[2] !== a)) h += an3.ns.filter(n => !lsEhJuris(n[0])).map(([tag, txt]) => `<div class="lsBox t-${esc(fcNorm(tag).split(" ")[0])}"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt).replace(/\*([^*]+)\*/g, "<i>$1</i>")}</div>`).join("");
       if (a && notas[a] && (!prox || prox[2] !== a)) h += (notas[a].some(n => n[0].startsWith("Pegadinha")) ? notas[a].filter(n => n[0].startsWith("Pegadinha")) : notas[a].slice(0, 1)).map(([tag, txt]) => `<div class="lsBox t-pegadinha"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt)}</div>`).join("");
       if (a && !q && ult[a] === i) h += notaHtml(a, nt[a]);
     });
@@ -2404,8 +2441,8 @@ async function abrirLeiSeca(lei, art, aoLer){
   const pg = lsProg(lei, L);
   const sum = L.c.map((p, i) => [p, i]).filter(([p, i]) => i && p[0] === "h");
   const temCx = Object.keys(notas).length || Object.keys(LS_ANOT[lei] || {}).length || pub.j;
-  const topo = (pub.mn || []).map(([s, t, a]) => `<div class="lsBox t-macete lsMn"><span class="lsTag">Mnemônico</span><b class="lsSig">${esc(s)}</b><span>${lsNeg(t)}</span>${a ? ` <button type="button" class="lsVai" data-vai="${esc(a)}">Ver art. ${esc(lsArtN(a))}</button>` : ""}</div>`).join("")
-    + (cai.length ? `<div class="lsTop"><b class="lsTopT">${LS_AT}O que mais cai</b>${cai[0].de ? `<div class="lsTopL">${cai.map(c => `<button type="button" class="lsVai" data-vai="${esc(c.de)}">${esc(c.n)} <small>${lsFaixa(c)}</small></button>`).join("")}</div><small>Por assunto, em provas anteriores de PMDF, PMGO, PRF e PCDF.</small>` : `<span>Esta lei está entre as mais cobradas. Provas: ${esc(lsLista(cai[0].p))}.</span> <small>A análise das provas não separa esta lei por artigo.</small>`}</div>` : "");
+  const topo = (pub.mn || []).filter(m => !m[2]).map(([s, t]) => `<div class="lsPil"><span class="lsSig">${LS_IC}<b>${esc(s)}</b></span><span class="lsEx">${lsNeg(t)}</span></div>`).join("")
+    + (cai.length && !cai[0].de ? `<div class="lsCaiF">${LS_AT}<span>Esta lei cai muito.</span></div>` : "");
   box.innerHTML = `<div class="lsW"><div class="lsTopo lsTopoLei"><div class="lsCab"><div class="lsFaixa"><span class="lsKick">${esc(L.sig)}</span><h2>${esc(L.nome)}</h2></div><div class="row" style="gap:6px"><button class="btn small ghost" id="lsVolta">Leis</button><button class="btn small" id="lsFecha">Fechar</button></div></div>
       <div class="lsBar"><input type="search" id="lsBusca" placeholder="Buscar no texto" aria-label="Buscar no texto da lei"><input type="text" id="lsIr" placeholder="Ir ao art." aria-label="Ir ao artigo" enterkeyhint="go">${sum.length ? `<button class="btn small ghost" id="lsSumB" aria-expanded="false" aria-controls="lsSum">Sumário</button>` : ""}</div>
       <nav class="lsSum" id="lsSum" aria-label="Sumário da lei" hidden>${sum.map(([p, i]) => `<button type="button" class="${lsCap(p[1]) ? "cap" : ""}" data-sum="${i}">${esc(p[1])}</button>`).join("")}</nav></div>
@@ -2436,7 +2473,6 @@ async function abrirLeiSeca(lei, art, aoLer){
   if (sumB) sumB.onclick = () => abreSum(sumN.hidden);
   sumN.querySelectorAll("[data-sum]").forEach(b => b.onclick = () => { abreSum(false); limpa(); const el = tx.querySelector("#lsh-" + b.dataset.sum); if (el) vai(el); });
   const ir = a => { const k = String(a).toUpperCase().replace(/[^\dA-Z-]/g, "").replace(/^ART/, ""); if (!k) return; limpa(); abreSum(false); const el = tx.querySelector("#lsa-" + CSS.escape(k)); if (el){ vai(el); el.classList.add("pisca"); setTimeout(() => el.classList.remove("pisca"), 1600); } else toast("Artigo não encontrado neste compilado"); };
-  box.querySelectorAll("[data-vai]").forEach(b => b.onclick = () => ir(b.dataset.vai));
   box.querySelector("#lsIr").onkeydown = ev => { if (ev.key === "Enter") ir(ev.target.value.trim()); };
   if (art) setTimeout(() => ir(art), 60); else box.scrollTop = 0;
 }
@@ -4434,7 +4470,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Horas.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 97, PAGES = "https://planotatico.github.io/";
+const APP_V = 98, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
