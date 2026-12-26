@@ -402,6 +402,13 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 .lsRub{margin:18px 0 6px;padding:5px 10px;font-size:15px;line-height:1.35;font-weight:800;border-radius:6px;background:color-mix(in srgb,#3b6fc4 16%,transparent);color:color-mix(in srgb,#2f6fe0 35%,var(--ink));text-transform:none;letter-spacing:0}
 .lsP.n1{padding-left:18px}.lsP.n2{padding-left:32px}.lsP.n3{padding-left:46px}.lsP.pena{font-weight:600}
 .lsAno{font-size:.82em;font-weight:700;color:color-mix(in srgb,#2f7bff 65%,var(--ink))}.lsRev{color:var(--muted);font-style:italic}
+.lsAt{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;fill:#f59e0b}.lsAt .ex{fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}
+.lsCai{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:12px;font-weight:800;border-radius:99px;padding:1px 9px 1px 6px;background:color-mix(in srgb,#f59e0b 22%,transparent)}
+.lsCaiF{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px 6px;padding:7px 10px;font-size:13px;line-height:1.45;border-radius:6px;border:1px solid #f59e0b;background:color-mix(in srgb,#f59e0b 10%,transparent)}.lsCaiF .lsAt{margin-top:2px}
+.lsMn{margin-left:0}.lsSig{display:block;font-size:19px;line-height:1.25;letter-spacing:.03em;margin:2px 0 4px;overflow-wrap:anywhere}
+.lsVai{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;text-align:left}.lsVai small{font-weight:400;color:var(--muted)}.lsMn .lsVai{display:block;margin-top:8px}
+.lsTop{border:1px solid #f59e0b;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.45}.lsTopT{display:flex;align-items:center;gap:6px;margin-bottom:6px}.lsTopL{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.lsTop>small{display:block;color:var(--muted)}
+.lsMais{margin:0 0 10px 6px}.lsMais summary{cursor:pointer;font-size:13px;font-weight:700;padding:9px 0;min-height:36px}.lsMais .lsBox{margin-left:0}
 #leiseca mark{background:#facc15;color:#111;border-radius:3px;padding:0 1px}
 .lsBox{border-width:0 0 0 4px;border-radius:6px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .lsBox.t-stf,.lsBox.t-stj,.lsBox.t-sumula,.lsBox.t-jurisprudencia,.lsBox.t-informativo{border-color:#3b82f6;background:color-mix(in srgb,#3b82f6 16%,transparent)}.lsBox.t-stf .lsTag,.lsBox.t-stj .lsTag{color:inherit}
@@ -2276,7 +2283,8 @@ function lsS(){ const l = (S.ls = S.ls || {}); l.r = l.r || {}; l.g = l.g || {};
 const lsChave = p => { let x = 5381; const t = (p[2] || "") + "|" + String(p[1]).replace(/\([^()]*\)/g, "").toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim(); for (let i = 0; i < t.length; i++) x = ((x * 33) ^ t.charCodeAt(i)) >>> 0; return (p[2] || "0") + "." + x.toString(36); };
 /* grifos antigos guardavam a posição do parágrafo no texto de 2025: passa para o trecho correspondente do texto atual */
 function lsMigraGrifos(L){
-  const l = lsS(), g = l.g[L.id]; if (!g || !Object.keys(g).length) return;
+  const l = lsS(), hv = l.h[L.id]; if (L.hk && hv){ let m = 0; for (const k of Object.keys(hv)) if (L.hk[k]){ hv[L.hk[k]] = 1; delete hv[k]; m = 1; } if (m) save(); } // hk: trechos que só tiveram a grafia corrigida
+  const g = l.g[L.id]; if (!g || !Object.keys(g).length) return;
   const h = (l.h[L.id] = l.h[L.id] || {});
   for (const i of Object.keys(g)){ const j = L.m ? L.m[i] : +i; if (g[i] && j >= 0 && L.c[j]) h[lsChave(L.c[j])] = 1; delete g[i]; }
   save();
@@ -2296,6 +2304,19 @@ function lsRefs(ref){
   return out;
 }
 /* caixas de destaque: dicas dos baralhos "Mais cobrados" e das questões táticas, presas ao artigo citado */
+/* conteúdo público do vade mecum: mnemônico de cada lei, jurisprudência por artigo e assuntos que mais caem */
+let LS_PUB = null;
+async function lsPublico(){ if (LS_PUB) return LS_PUB; try { const r = await fetch(LS_BASE() + "notas.json?v=" + APP_V); if (r.ok) LS_PUB = (await r.json()).leis; } catch(e){} return LS_PUB || {}; }
+const LS_AT = '<svg class="lsAt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.4 21.4h21.2z"/><path class="ex" d="M12 9.2v5.6M12 18.2v.1"/></svg>';
+const lsArtN = a => String(a).replace(/^(\d)(?!\d)/, "$1º");
+const lsNeg = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const lsFaixa = c => c.de === c.ate ? `art. ${lsArtN(c.de)}` : `arts. ${lsArtN(c.de)} a ${lsArtN(c.ate)}`;
+const lsLista = l => l.length > 1 ? l.slice(0, -1).join(", ") + " e " + l[l.length - 1] : l[0];
+/* a mesma súmula pode já estar nas anotações do artigo: não repete */
+function lsJuris(j, an){
+  const ja = an && an.ns ? an.ns.map(n => n.join(" ")).join(" ").replace(/(\d)\.(?=\d{3})/g, "$1") : "", tem = n => new RegExp("(?<!\\d|arts?\\.\\s)" + n + "(?!\\d)", "i").test(ja);
+  return (j || []).filter(([tag, , outro]) => { const n = [(tag.match(/(\d[\d.]*)$/) || [])[1], outro].filter(Boolean).map(x => x.replace(/\./g, "")); return !n.some(tem); });
+}
 async function lsCarregaNotas(){
   if (LS_NOTAS_OK) return; LS_NOTAS_OK = true;
   try { const cf = syncCfg(); if (cf && !robo()){ const r = await api({acao: "baralho", t: cf.t, id: "lsnotas"}); if (r && r.ok) for (const [l, a, tag, subs, ns] of r.deck.c) (LS_ANOT[l] = LS_ANOT[l] || {})[a] = {tag, subs, ns}; } } catch(e){}
@@ -2336,12 +2357,13 @@ async function abrirLeiSeca(lei, art, aoLer){
   box.innerHTML = `<div class="lsW"><p class="muted">Carregando…</p></div>`;
   const idx = await lsIndice();
   if (!lei){
+    const pubs = await lsPublico();
     const prog = id => { const r = lsS().r[id] || {}; return Object.keys(r).length; };
     box.innerHTML = `<div class="lsW"><div class="lsTopo"><div><span class="lsKick">Vade Mecum do Plano Tático</span><h2>Lei seca</h2></div><button class="btn small" id="lsFecha">Fechar</button></div>
-      <p class="muted">Texto oficial da lei. Em <b class="lsR">vermelho</b>: prazos, números e palavras que a banca troca. Nas caixas, as dicas dos artigos mais cobrados. Marque cada artigo como lido e toque num parágrafo para grifar.</p>
+      <p class="muted">Texto oficial da lei. Em <b class="lsR">vermelho</b>: prazos, números e palavras que a banca troca. Nas caixas, mnemônicos, súmulas e dicas. ${LS_AT} marca o que mais cai. Marque cada artigo como lido e toque num parágrafo para grifar.</p>
       <div class="lsMats" role="group" aria-label="Filtrar por matéria"><button class="lsMat${LS_FMAT ? "" : " on"}" data-lsmat="">Todas</button>${LS_MATS.filter(m => idx.some(l => l.mat === m)).map(m => `<button class="lsMat${LS_FMAT === m ? " on" : ""}" data-lsmat="${esc(m)}">${esc(m)}</button>`).join("")}</div>
       <input type="search" id="lsBuscaL" placeholder="Buscar lei" aria-label="Buscar lei">
-      <div class="lsLista">${(() => { let h = "", ult = null; for (const l of idx.filter(l => !LS_FMAT || l.mat === LS_FMAT)){ if (l.mat !== ult){ ult = l.mat; h += `<h3 class="lsGrp">${esc(l.mat || "Outras leis")}</h3>`; } h += `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}</b><small>${l.arts ? l.arts + (l.arts === 1 ? " artigo" : " artigos") : l.n + (l.n === 1 ? " trecho" : " trechos")}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + (prog(l.id) === 1 ? " lido" : " lidos") : ""}</span></button>`; } return h; })()}</div></div>`;
+      <div class="lsLista">${(() => { let h = "", ult = null; for (const l of idx.filter(l => !LS_FMAT || l.mat === LS_FMAT)){ if (l.mat !== ult){ ult = l.mat; h += `<h3 class="lsGrp">${esc(l.mat || "Outras leis")}</h3>`; } h += `<button class="lsLi" data-lei="${l.id}"><span><b>${esc(l.nome)}${(pubs[l.id] || {}).cai ? ` <span role="img" aria-label="Entre as mais cobradas">${LS_AT}</span>` : ""}</b><small>${l.arts ? l.arts + (l.arts === 1 ? " artigo" : " artigos") : l.n + (l.n === 1 ? " trecho" : " trechos")}</small></span><span class="lsPg">${prog(l.id) ? prog(l.id) + (prog(l.id) === 1 ? " lido" : " lidos") : ""}</span></button>`; } return h; })()}</div></div>`;
     box.scrollTop = 0; box.querySelector("#lsFecha").onclick = fechaLs;
     box.querySelectorAll("[data-lei]").forEach(b => b.onclick = () => abrirLeiSeca(b.dataset.lei, null, aoLer));
     box.querySelectorAll("[data-lsmat]").forEach(b => b.onclick = () => { LS_FMAT = b.dataset.lsmat; abrirLeiSeca(null, null, aoLer); });
@@ -2351,6 +2373,8 @@ async function abrirLeiSeca(lei, art, aoLer){
   }
   let L; try { L = await lsLei(lei); } catch(e){ box.innerHTML = `<div class="lsW"><p>Não consegui abrir esta lei. Verifique a conexão.</p><button class="btn" id="lsFecha">Fechar</button></div>`; box.querySelector("#lsFecha").onclick = fechaLs; return; }
   await lsCarregaNotas(); lsMigraGrifos(L);
+  const pub = (await lsPublico())[lei] || {}, cai = pub.cai || [], caiArt = {}, caiIni = {};
+  for (const c of cai) if (c.de){ (caiIni[c.de] = caiIni[c.de] || []).push(c); for (const a of c.a || []) caiArt[a] = 1; }
   const notas = LS_NOTAS[lei] || {}, est = k => { const o = lsS()[k]; return (o[lei] = o[lei] || {}); }; // lê sempre do estado atual: a sincronização pode trocar o objeto com a lei aberta
   const ult = {}; L.c.forEach((p, i) => { if (p[2]) ult[p[2]] = i; });
   const notaHtml = (a, t) => `<div class="lsNota${t ? "" : " vazia"}" data-nota="${esc(a)}"><button type="button" class="lsNotaB">✎ ${t ? "Anotações" : "Anotar"}</button><textarea rows="3" aria-label="Anotações do art. ${esc(a)}" placeholder="Sua anotação sobre o art. ${esc(a)}">${esc(t || "")}</textarea></div>`;
@@ -2362,12 +2386,15 @@ async function abrirLeiSeca(lei, art, aoLer){
       if (q && !lsNorm(t).includes(q)) return;
       if (a && a !== artAt){ if (artAt !== null) h += `</div>`; artAt = a; const primeiro = !vistos.has(a); vistos.add(a);
         const an = (LS_ANOT[lei] || {})[a];
-        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>${an && an.tag ? `<span class="lsEt">${esc(an.tag)}</span>` : ""}` : ""); }
+        h += `<div class="lsArt${r[a] ? " lido" : ""}" id="lsa-${esc(a)}">` + (primeiro ? `<label class="lsLido"><input type="checkbox" data-lido="${esc(a)}" ${r[a] ? "checked" : ""}> Li o art. ${esc(a)}</label>${an && an.tag ? `<span class="lsEt">${esc(an.tag)}</span>` : ""}${caiArt[a] ? `<span class="lsCai">${LS_AT}Cai muito</span>` : ""}` : "");
+        if (primeiro && !q && caiIni[a]) h += caiIni[a].map(c => `<div class="lsCaiF">${LS_AT}<span><b>${esc(c.n)}</b> (${lsFaixa(c)}) está entre os assuntos que mais caem. Provas: ${esc(lsLista(c.p))}.</span></div>`).join(""); }
       else if (!a && artAt !== null && tp === "h"){ h += `</div>`; artAt = null; }
       const an2 = a && (LS_ANOT[lei] || {})[a];
       h += tp === "h" ? `<h4 class="${lsCap(t) ? "lsH" : "lsRub"}" id="lsh-${i}">${esc(t)}</h4>` : `<p class="lsP${lsNivel(t)}${g[lsChave(p)] ? " grifo" : ""}" data-gi="${i}">${lsMarca(t, an2 ? an2.subs : null)}</p>`;
       const prox = L.c[i + 1], an3 = a && (LS_ANOT[lei] || {})[a];
       if (an3 && an3.ns && an3.ns.length && (!prox || prox[2] !== a)) h += an3.ns.map(([tag, txt]) => `<div class="lsBox t-${esc(fcNorm(tag).split(" ")[0])}"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt).replace(/\*([^*]+)\*/g, "<i>$1</i>")}</div>`).join("");
+      if (a && pub.j && pub.j[a] && ult[a] === i){ const js = lsJuris(pub.j[a], an3).map(([tag, txt]) => `<div class="lsBox t-${esc(fcNorm(tag).split(" ")[0])}"><span class="lsTag">${esc(tag)}</span>${esc(txt)}</div>`);
+        h += js.slice(0, 3).join("") + (js.length > 3 ? `<details class="lsMais"><summary>Ver mais ${js.length - 3} ${js.length === 4 ? "entendimento" : "entendimentos"} do art. ${esc(lsArtN(a))}</summary>${js.slice(3).join("")}</details>` : ""); }
       if (a && notas[a] && (!prox || prox[2] !== a)) h += (notas[a].some(n => n[0].startsWith("Pegadinha")) ? notas[a].filter(n => n[0].startsWith("Pegadinha")) : notas[a].slice(0, 1)).map(([tag, txt]) => `<div class="lsBox t-pegadinha"><span class="lsTag">${esc(tag)}</span>${qsTxt(txt)}</div>`).join("");
       if (a && !q && ult[a] === i) h += notaHtml(a, nt[a]);
     });
@@ -2376,12 +2403,15 @@ async function abrirLeiSeca(lei, art, aoLer){
   };
   const pg = lsProg(lei, L);
   const sum = L.c.map((p, i) => [p, i]).filter(([p, i]) => i && p[0] === "h");
-  const temCx = Object.keys(notas).length || Object.keys(LS_ANOT[lei] || {}).length;
+  const temCx = Object.keys(notas).length || Object.keys(LS_ANOT[lei] || {}).length || pub.j;
+  const topo = (pub.mn || []).map(([s, t, a]) => `<div class="lsBox t-macete lsMn"><span class="lsTag">Mnemônico</span><b class="lsSig">${esc(s)}</b><span>${lsNeg(t)}</span>${a ? ` <button type="button" class="lsVai" data-vai="${esc(a)}">Ver art. ${esc(lsArtN(a))}</button>` : ""}</div>`).join("")
+    + (cai.length ? `<div class="lsTop"><b class="lsTopT">${LS_AT}O que mais cai</b>${cai[0].de ? `<div class="lsTopL">${cai.map(c => `<button type="button" class="lsVai" data-vai="${esc(c.de)}">${esc(c.n)} <small>${lsFaixa(c)}</small></button>`).join("")}</div><small>Por assunto, em provas anteriores de PMDF, PMGO, PRF e PCDF.</small>` : `<span>Esta lei está entre as mais cobradas. Provas: ${esc(lsLista(cai[0].p))}.</span> <small>A análise das provas não separa esta lei por artigo.</small>`}</div>` : "");
   box.innerHTML = `<div class="lsW"><div class="lsTopo lsTopoLei"><div class="lsCab"><div class="lsFaixa"><span class="lsKick">${esc(L.sig)}</span><h2>${esc(L.nome)}</h2></div><div class="row" style="gap:6px"><button class="btn small ghost" id="lsVolta">Leis</button><button class="btn small" id="lsFecha">Fechar</button></div></div>
       <div class="lsBar"><input type="search" id="lsBusca" placeholder="Buscar no texto" aria-label="Buscar no texto da lei"><input type="text" id="lsIr" placeholder="Ir ao art." aria-label="Ir ao artigo" enterkeyhint="go">${sum.length ? `<button class="btn small ghost" id="lsSumB" aria-expanded="false" aria-controls="lsSum">Sumário</button>` : ""}</div>
       <nav class="lsSum" id="lsSum" aria-label="Sumário da lei" hidden>${sum.map(([p, i]) => `<button type="button" class="${lsCap(p[1]) ? "cap" : ""}" data-sum="${i}">${esc(p[1])}</button>`).join("")}</nav></div>
-    <div class="lsLeg"><span><b class="lsR">Vermelho</b> prazo, número ou palavra que a banca troca</span><span><span class="lsAno">Azul</span> ano ou lei da alteração</span>${temCx ? "<span><b>Caixas</b> dicas e entendimentos</span>" : ""}</div>
+    <div class="lsLeg"><span><b class="lsR">Vermelho</b> prazo, número ou palavra que a banca troca</span><span><span class="lsAno">Azul</span> ano ou lei da alteração</span>${temCx ? "<span><b>Caixas</b> dicas, súmulas e decisões</span>" : ""}${cai.length ? `<span>${LS_AT} assunto que mais cai</span>` : ""}</div>
     <p class="lsFonte">${L.conf ? `Texto atualizado, conferido em ${esc(L.conf.split("-").reverse().join("/"))}.${L.ult ? ` Última alteração: ${esc(L.ult)}.` : ""}` : "Texto do compilado de 2025, ainda sem nova conferência."}</p>${L.aviso ? `<div class="lsBox t-atencao"><span class="lsTag">Mudança recente</span>${esc(L.aviso)}</div>` : ""}
+    ${topo}
     <div class="muted" id="lsPg" aria-live="polite">${pg.lidos} de ${pg.total} artigos lidos</div>
     <div class="lsTexto" id="lsTexto">${pinta("")}</div></div>`;
   const tx = box.querySelector("#lsTexto");
@@ -2406,6 +2436,7 @@ async function abrirLeiSeca(lei, art, aoLer){
   if (sumB) sumB.onclick = () => abreSum(sumN.hidden);
   sumN.querySelectorAll("[data-sum]").forEach(b => b.onclick = () => { abreSum(false); limpa(); const el = tx.querySelector("#lsh-" + b.dataset.sum); if (el) vai(el); });
   const ir = a => { const k = String(a).toUpperCase().replace(/[^\dA-Z-]/g, "").replace(/^ART/, ""); if (!k) return; limpa(); abreSum(false); const el = tx.querySelector("#lsa-" + CSS.escape(k)); if (el){ vai(el); el.classList.add("pisca"); setTimeout(() => el.classList.remove("pisca"), 1600); } else toast("Artigo não encontrado neste compilado"); };
+  box.querySelectorAll("[data-vai]").forEach(b => b.onclick = () => ir(b.dataset.vai));
   box.querySelector("#lsIr").onkeydown = ev => { if (ev.key === "Enter") ir(ev.target.value.trim()); };
   if (art) setTimeout(() => ir(art), 60); else box.scrollTop = 0;
 }
@@ -4403,7 +4434,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Horas.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 95, PAGES = "https://planotatico.github.io/";
+const APP_V = 96, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
