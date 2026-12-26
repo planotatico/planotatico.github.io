@@ -2307,7 +2307,7 @@ async function abrirLeiSeca(lei, art, aoLer){
     box.querySelectorAll("[data-lei]").forEach(b => b.onclick = () => abrirLeiSeca(b.dataset.lei, null, aoLer));
     box.querySelectorAll("[data-lsmat]").forEach(b => b.onclick = () => { LS_FMAT = b.dataset.lsmat; abrirLeiSeca(null, null, aoLer); });
     const mOn = box.querySelector(".lsMat.on"); if (mOn && LS_FMAT) mOn.scrollIntoView({inline: "center", block: "nearest"});
-    const bl = box.querySelector("#lsBuscaL"); bl.oninput = () => { const q = fcNorm(bl.value); box.querySelectorAll("[data-lei]").forEach(b => b.hidden = q && !fcNorm(b.textContent).includes(q)); box.querySelectorAll(".lsGrp").forEach(g => { let e = g.nextElementSibling, vis = false; while (e && !e.classList.contains("lsGrp")){ if (!e.hidden) vis = true; e = e.nextElementSibling; } g.hidden = !vis; }); };
+    const bl = box.querySelector("#lsBuscaL"); const nLei = t => fcNorm(String(t).replace(/[()]/g, " ").replace(/(\d)\.(?=\d)/g, "$1")); /* apelido da lei fica entre parênteses, e o número vale com ou sem ponto */ bl.oninput = () => { const q = nLei(bl.value); box.querySelectorAll("[data-lei]").forEach(b => { const l = idx.find(x => x.id === b.dataset.lei) || {}; b.hidden = !!q && !nLei(b.textContent + " " + (l.sig || "")).includes(q); }); box.querySelectorAll(".lsGrp").forEach(g => { let e = g.nextElementSibling, vis = false; while (e && !e.classList.contains("lsGrp")){ if (!e.hidden) vis = true; e = e.nextElementSibling; } g.hidden = !vis; }); };
     return;
   }
   let L; try { L = await lsLei(lei); } catch(e){ box.innerHTML = `<div class="lsW"><p>Não consegui abrir esta lei. Verifique a conexão.</p><button class="btn" id="lsFecha">Fechar</button></div>`; box.querySelector("#lsFecha").onclick = fechaLs; return; }
