@@ -1,5 +1,5 @@
 {
-"fonte": "Texto da Câmara dos Deputados (Legislação Informatizada, norma atualizada), conferido em 26/12/2026. As leis sem data de conferência vieram do compilado do edital PMDF CFO 2025.",
+"fonte": "Texto da Câmara dos Deputados (Legislação Informatizada, norma atualizada) e, na Lei Orgânica do DF, do SINJ-DF, conferidos em 26/12/2026. As leis sem data de conferência vieram do compilado do edital PMDF CFO 2025.",
 "leis": [
 {
 "id": "cf",
@@ -284,10 +284,10 @@
 "id": "lodf",
 "nome": "Lei Orgânica do Distrito Federal",
 "sig": "LODF",
-"arts": 108,
-"n": 494,
+"arts": 380,
+"n": 1870,
 "mat": "Legislação Institucional (PMDF e DF)",
-"conf": null
+"conf": "2026-12-26"
 },
 {
 "id": "lc94",
