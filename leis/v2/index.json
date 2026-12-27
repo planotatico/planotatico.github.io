@@ -1,5 +1,5 @@
 {
-"fonte": "Texto da Câmara dos Deputados (Legislação Informatizada), do SINJ-DF na Lei Orgânica do DF e do Transferegov na Portaria 33/2023, conferidos em 26 e 27/12/2026.",
+"fonte": "Texto da Câmara dos Deputados (Legislação Informatizada), do SINJ-DF na Lei Orgânica do DF e do Transferegov na Portaria 33/2023, conferidos em 26 e 27/12/2026. A Declaração Universal dos Direitos Humanos segue a tradução tradicional em português.",
 "leis": [
 {
 "id": "cf",
@@ -240,7 +240,7 @@
 "nome": "Portaria Conjunta MGI/MF/CGU nº 33/2023",
 "sig": "Portaria 33/2023",
 "arts": 125,
-"n": 1124,
+"n": 1117,
 "mat": "Direito Administrativo",
 "conf": "2026-12-27"
 },
