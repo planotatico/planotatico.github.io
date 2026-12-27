@@ -701,7 +701,7 @@ html[data-modo="facil"] nav.tabs button{font-size:14px;min-height:60px}html[data
 .mfTopo{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}.mfN{font-weight:700;color:var(--gold);font-size:16px}
 .mfOuv{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--gold);background:none;color:var(--gold);font-weight:700;font-size:16px}.mfOuv svg{width:22px;height:22px;flex:none}.mfOuv.so{padding:0}.mfOuv.on{background:var(--gold);color:#0a0a0a}
 .mfAss{background:var(--accent-soft);border-radius:12px;padding:12px 14px;display:grid;gap:2px}.mfAss small{font-size:15px;color:var(--muted)}.mfAss b{font-size:20px;line-height:1.25}
-main .mfGo.btn{min-height:58px;font-size:20px;font-weight:700;border-radius:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;white-space:normal}
+:is(main,#sheet) .mfGo.btn{min-height:58px;font-size:20px;font-weight:700;border-radius:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;white-space:normal}
 .mfFim.btn{background:#15803d;color:#fff}.mfFim svg{width:24px;height:24px}.mfPausa.lnk{font-size:16px;align-self:center;min-height:44px}
 .mfRel{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mfRel small{font-size:16px;color:var(--muted)}.mfSub summary{font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--gold)}.mfSub .subIt{font-size:17px}
 .mfTr{gap:0}.mfTr h2{margin-bottom:6px}.mfP{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}.mfP>svg{width:24px;height:24px;flex:none;color:var(--muted)}
@@ -713,6 +713,21 @@ main .mfGo.btn{min-height:58px;font-size:20px;font-weight:700;border-radius:14px
 .mfPal{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}.mfPal b{font-size:18px}.mfPal p{margin:2px 0 0;font-size:16px}
 .mfAviso{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:1px dashed var(--gold);border-radius:12px;background:none;color:var(--ink);text-align:left;font-size:15px}.mfAviso b{color:var(--gold);white-space:nowrap}
 .fcNotas.dois{grid-template-columns:1fr 1fr}.fcNotas.dois .btn{font-size:18px;min-height:58px}.ouvL{display:flex;justify-content:flex-end}
+.mfHud{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;padding:12px 6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:center}.mfHud>span{display:grid;justify-items:center;gap:2px;min-width:0}
+.mfAnel{position:relative;width:72px;height:72px}.mfAnel svg{width:100%;height:100%;transform:rotate(-90deg)}.mfAnel circle{fill:none;stroke-width:8;stroke:var(--line)}.mfAnel .v{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray .5s}.mfAnel b{position:absolute;inset:0;display:grid;place-items:center;font:700 21px var(--display)}
+.mfHud em{font-style:normal;font-weight:700;font-size:15px;line-height:1.2}.mfHud small{font-size:13px;color:var(--muted);line-height:1.2}
+.mfGo svg{width:24px;height:24px;flex:none}.mfOq{border-left:4px solid var(--gold);padding-left:12px}.mfCard .mfPeq,.mfPeq{margin:0;font-size:16px;color:var(--muted);line-height:1.35}
+.mfPts{display:flex;align-items:center;gap:8px}.mfPts i{flex:1;height:12px;border-radius:99px;background:var(--line)}.mfPts i.on{background:var(--ok)}.mfPts span{font-weight:700;font-size:15px}
+#mfQ{display:grid;gap:12px}.mfQt{display:flex;align-items:center;justify-content:space-between;gap:10px}.mfQt small{font-size:15px;color:var(--muted)}.mfQe{font-size:20px!important;font-weight:600}
+.mfQb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mfQb .btn{min-height:64px;font-size:20px;font-weight:700;border-radius:14px;color:#fff}.mfQb .c{background:#15803d}.mfQb .e{background:#b91c1c}
+html[data-modo="facil"] .qsRes{font-size:20px;font-weight:600}html[data-modo="facil"] .qsEnun p{font-size:19px}
+.mfPq{display:grid;gap:12px}.mfPq>div{border-left:4px solid var(--gold);padding-left:12px}.mfPq b.t{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:16px}.mfPq b.t svg{width:20px;height:20px}.mfPq p{margin:2px 0 0;font-size:18px;line-height:1.4}.mfPq .qsRef{font-size:14px}
+.mfDet{border:1px solid var(--line);border-radius:12px;padding:0 12px}.mfDet summary{min-height:48px;display:flex;align-items:center;font-weight:700;font-size:16px}.mfDet p{margin:0 0 12px;font-size:17px;line-height:1.4}
+.mfPct{font:700 22px var(--display);color:var(--gold)}
+.mfLin{display:grid;gap:6px;border-top:1px solid var(--line);padding:12px 0}.mfLin>div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:17px}.mfLin small{font-size:15px;color:var(--muted)}.mfLin .mfBarra{height:10px}.mfLin .mfBarra i{background:var(--gold)}
+.mfPas{display:flex;gap:6px}.mfPas i{flex:1;height:8px;border-radius:99px;background:var(--line)}.mfPas i.on{background:var(--gold)}
+.mfExC{display:grid;gap:12px;min-height:230px;align-content:start}.mfExC h3{display:flex;align-items:center;gap:10px;margin:0;font-size:24px;color:var(--gold)}.mfExC h3 svg{width:32px;height:32px;flex:none}.mfExC p{margin:0;font-size:21px;line-height:1.45}
+.mfNav{display:grid;grid-template-columns:auto 1fr;gap:10px}.mfNav .btn{min-height:58px;font-size:18px}
 .qini{display:grid;gap:10px}.qini .qchip{border-radius:14px;padding:16px;font-size:17px;font-weight:600}
 .qcurto .qchip{font-size:16px;padding:12px 16px}.qcurto .fld label{font-size:16px}.qcurto p.lead{font-size:16px}
 </style>
@@ -748,7 +763,7 @@ main .mfGo.btn{min-height:58px;font-size:20px;font-weight:700;border-radius:14px
   <div class="sbProva soDesk" id="sbProva" hidden></div>
   <button role="tab" data-tab="hoje" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hoje</button>
   <button role="tab" data-tab="aulas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Aulas</button>
-  <button role="tab" class="soFacil" data-tab="treinar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Treinar</button>
+  <button role="tab" class="soFacil" data-tab="treinar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Questões</button>
   <button role="tab" class="soFacil" data-tab="mais" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</button>
   <button role="tab" data-tab="horas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Horas</button>
   <button role="tab" data-tab="crono" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 14l3-3 3 2 5-6"/></svg>Plano</button>
@@ -2210,7 +2225,9 @@ function qsCarrega(id){
     return r.deck;
   }).catch(e => { delete QS_ESP[id]; throw e; });
 }
-async function qsTodas(){ const out = []; for (const b of qsBancos()){ try { const dk = await qsCarrega(b.id); for (const q of dk.c) out.push(Object.assign({b: b.id, m: qsMat(b)}, q)); } catch(e){} } return out; }
+/* correção de texto enquanto o banco do servidor não é atualizado (CPP, art. 206: o item tinha perdido o "não" e ficava certo com gabarito errado) */
+const QS_CORR = {"qtpp:005": {e: "A testemunha não poderá eximir-se da obrigação de depor, podendo, entretanto, recusar-se a fazê-lo o ascendente, o descendente, o cônjuge e o irmão do acusado, ainda que não seja possível, por outro modo, obter a prova do fato."}};
+async function qsTodas(){ const out = []; for (const b of qsBancos()){ try { const dk = await qsCarrega(b.id); for (const q of dk.c) out.push(Object.assign({b: b.id, m: qsMat(b)}, q, QS_CORR[b.id + ":" + q.id])); } catch(e){} } return out; }
 const qsKey = q => q.b + ":" + q.id, qsTop = q => q.m + "|" + q.t;
 /* assuntos mais difíceis: taxa de erro com no mínimo 2 tentativas, desempate pelo número de erros */
 function qsFracos(n){
@@ -2220,7 +2237,7 @@ function qsFracos(n){
 }
 function qsDevidas(){ const r = qsS().r, t = today(); return Object.keys(r).filter(k => r[k].p && r[k].p <= t); }
 async function qsMonta(modo, arg){
-  const todas = await qsTodas(), r = qsS().r, t = today(), mapa = {}; for (const q of todas) mapa[qsKey(q)] = q;
+  const todas = (await qsTodas()).concat(await mfPerguntas()), r = qsS().r, t = today(), mapa = {}; for (const q of todas) mapa[qsKey(q)] = q;
   const novas = l => l.filter(q => !r[qsKey(q)]), emb = l => l.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
   let fila = [];
   if (modo === "reforco"){
@@ -2232,8 +2249,8 @@ async function qsMonta(modo, arg){
   } else if (modo === "top"){
     const l = todas.filter(q => qsTop(q) === arg); fila = emb(novas(l)).concat(emb(l.filter(q => r[qsKey(q)] && !r[qsKey(q)].ok)));
   } else if (modo === "aula"){
-    const x = byId(arg); if (x){ const l = todas.filter(q => q.m === x[I_MAT]), nota = fcNotaTopicos([...new Set(l.map(q => q.t))], x[I_TIT]);
-      fila = emb(l.filter(q => nota[q.t] > 0)).sort((a, b) => (r[qsKey(a)] ? 1 : 0) - (r[qsKey(b)] ? 1 : 0)); }
+    const x = byId(arg); if (x){ const l = todas.filter(q => q.m === x[I_MAT]), nota = fcNotaTopicos([...new Set(l.filter(q => !q.mf).map(q => q.t))], x[I_TIT]), ex = (mfExp(x) || {}).id;
+      fila = emb(l.filter(q => q.mf ? q.mf === ex : nota[q.t] > 0)).sort((a, b) => (r[qsKey(a)] ? 2 : 0) + (a.mf ? 0 : 1) - (r[qsKey(b)] ? 2 : 0) - (b.mf ? 0 : 1)); }
   }
   return [...new Set(fila)].slice(0, QS_SESSAO_MAX);
 }
@@ -2245,7 +2262,7 @@ function qsResp(q, certo){
   else { o.e++; tp[1]++; o.ok = 0; o.c = 0; o.p = add(t, QS_VOLTA[0]); }
 }
 function qsTxt(s){ return esc(s || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
-function qsDica(q, errou){ const d = q.d || {};
+function qsDica(q, errou){ const d = q.d || {}; if (facil()) return mfPorque(q, errou);
   return `<div class="qsDica${errou ? " err" : ""}" role="note">
     <div class="qsDl"><span class="qsDi">📌</span><div><b class="qsDt">Ponto da lei</b><p>${qsTxt(d.p)}${q.ref ? ` <span class="qsRef">${esc(q.ref)}</span>` : ""}</p></div></div>
     <div class="qsDl"><span class="qsDi">⚠️</span><div><b class="qsDt">Pegadinha</b><p>${qsTxt(d.pg)}</p></div></div>
@@ -2275,7 +2292,7 @@ async function qsSessao(modo, arg, titulo){
     sh.innerHTML = `<div class="fcTopo"><span class="muted">${esc(nomeAtiv(q.m))} · ${esc(q.t)}</span><span class="pill">${i + 1} de ${fila.length}</span></div>
       ${volta ? `<div class="qsVolta">Você errou esta antes. Agora vai!</div>` : ""}
       <div class="qsEnun"><small>${facil() ? "Esta frase está certa ou errada?" : "Julgue o item."}</small><p>${qsTxt(q.e)}</p></div><div class="ouvL">${btOuvir(q.e)}</div>
-      <div class="qsBtns" role="group" aria-label="Sua resposta"><button class="btn qsC" data-qr="C">Certo</button><button class="btn qsE" data-qr="E">Errado</button></div>
+      <div class="qsBtns" role="group" aria-label="Sua resposta"><button class="btn qsC" data-qr="C">${facil() ? "✓ " : ""}Certo</button><button class="btn qsE" data-qr="E">${facil() ? "✗ " : ""}Errado</button></div>
       <div class="row" style="justify-content:flex-end"><button class="btn small ghost" id="qsSai">Encerrar</button></div>`;
     sh.querySelectorAll("[data-qr]").forEach(b => b.onclick = () => {
       const certo = b.dataset.qr === q.g; qsResp(q, certo); save();
@@ -2283,7 +2300,7 @@ async function qsSessao(modo, arg, titulo){
       sh.innerHTML = `<div class="fcTopo"><span class="muted">${esc(nomeAtiv(q.m))} · ${esc(q.t)}</span><span class="pill">${i + 1} de ${fila.length}</span></div>
         ${facil() ? `<div class="qsEnun"><p>${qsTxt(q.e)}</p></div>` : `<div class="qsEnun"><small>Julgue o item.</small><p>${qsTxt(q.e)}</p></div>`}
         <div class="qsRes ${certo ? "ok" : "err"}" aria-live="polite"><b>${certo ? "Acertou!" : "Errou."}</b> ${facil() ? "A resposta é" : "Gabarito"}: <b>${q.g === "C" ? "Certo" : "Errado"}</b></div>
-        ${certo ? `<details class="qsVer"><summary>Ver a dica de reforço</summary>${qsDica(q, false)}</details>` : `<div class="qsRefTit">Reforço</div>${qsDica(q, true)}`}
+        ${certo && !facil() ? `<details class="qsVer"><summary>Ver a dica de reforço</summary>${qsDica(q, false)}</details>` : `${facil() ? "" : `<div class="qsRefTit">Reforço</div>`}${qsDica(q, !certo)}`}
         <div class="ouvL">${btOuvir((certo ? "Acertou. " : "Errou. A resposta é " + (q.g === "C" ? "certo" : "errado") + ". ") + (q.d ? [q.d.p, q.d.pg, q.d.mc].filter(Boolean).join(". ") : ""))}</div>
         <div class="row"><button class="btn" id="qsProx">${i + 1 < fila.length ? "Próxima" : "Ver resultado"}</button></div>`;
       sh.querySelector("#qsProx").onclick = () => { i++; mostra(); sh.scrollTop = 0; };
@@ -2857,7 +2874,7 @@ function mascBind(v){
   });
 }
 function vHoje(){
-  if (facil()) try { return vFacil(); } catch(e){ console.warn("modo fácil", e); } // qualquer falha: mostra a tela completa
+  if (facil()) try { mfCarrega(); return vFacil(); } catch(e){ console.warn("modo fácil", e); } // qualquer falha: mostra a tela completa
   const t = today(), dt = new Date();
   const due = T.map(x => ({x, n: nextRev(x[I_ID])})).filter(o => o.n && o.n.d <= t).sort((a,b)=> a.n.d < b.n.d ? -1 : 1);
   let h = (S.perfil && S.modo !== "completo" ? `<button class="mfAviso" id="mfLiga"><span>Muita coisa na tela? Veja um passo por vez.</span><b>Modo fácil</b></button>` : "") + missoes() + testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + provaCard() + waCard() + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
@@ -3195,6 +3212,7 @@ function openAula(id){
   let h = `<div class="code">${esc(MAT[m])} · ${esc(x[I_AULA])} · Bloco ${blocoDe(x)}</div><h2 style="text-transform:none;letter-spacing:0">${esc(x[I_TIT])}</h2>
     <div class="muted">Edital: ${esc(x[I_ED])}</div>`;
   if (x[I_OBS]) h += `<div class="muted">${esc(x[I_OBS])}</div>`;
+  if (facil() && mfExp(x)) h += `<button class="btn ghost mfGo mfEx" data-mfex="${esc(id)}">${mfIc("dica")}${mfExp(x).k ? "Me explica este assunto" : "Me explica esta matéria"}</button>`;
   h += `<div class="row" style="flex-wrap:wrap">${isPJ(x) || !linkAula(x) ? "" : `<a class="btn small ghost" href="${linkAula(x)}" target="_blank" rel="noopener">${nomeLinkAula(x).replace(/^./, c => c.toUpperCase())}</a>`}${plat() === "estrategia" && CONC[cargoAtual()].links && PASSO[m]?`<a class="btn small ghost" href="${EC+PASSO[m]}/aulas" target="_blank" rel="noopener">Passo Estratégico</a>`:""}${tecLink(m)}</div>
     ${isPJ(x) ? pjList(x) : ""}
     <label class="switch"><input type="checkbox" id="dNd" ${s.nd?"checked":""}> Não domino (marcar em vermelho)</label>
@@ -3315,7 +3333,9 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") ouvirPara(); });
 
 let MF_SEL = "", MF_EXTRA = false; // passo escolhido pelo aluno; aula opcional pedida em dia livre
-const mfTreinou = () => { const t = today(); return ((S.q || {})[t] || []).length > 0 || (!qsBancos().length && ((fcS().l || {})[t] || {n:0}).n > 0); };
+const MF_META_Q = 5, mfQHoje = () => ((S.q || {})[today()] || []).reduce((a, r) => a + (r.ac || 0) + (r.er || 0), 0);
+const mfTemQ = () => qsBancos().length > 0 || mfAssuntos().some(e => e.q.length);
+const mfTreinou = () => mfQHoje() >= MF_META_Q || (!mfTemQ() && ((fcS().l || {})[today()] || {n:0}).n > 0);
 function mfPassos(){
   const t = today(), d = instDados(), L = [], nome = x => ({mat: nomeAtiv(x[I_MAT]), ass: x[I_TIT]});
   for (const x of T){ const s = S.t[x[I_ID]] || {}; if (["d48","d7","d30"].some(k => s[k] === t)) L.push({k:"rv", id:x[I_ID], ok:1, ...nome(x)}); }
@@ -3323,20 +3343,21 @@ function mfPassos(){
   for (const x of T) if ((S.t[x[I_ID]] || {}).f === t) L.push({k:"au", id:x[I_ID], ok:1, ...nome(x)});
   const livre = d.folga && !MF_EXTRA && !feitasHoje() && T.some(x => (S.t[x[I_ID]] || {}).f); // quem ainda não fez nenhuma aula começa no dia em que entrou, mesmo que seja dia livre
   if (!livre) for (const x of d.aulas) L.push({k:"au", id:x[I_ID], ...nome(x)});
-  if (T.length && !livre && (qsBancos().length || Object.keys(fcS().pend || {}).some(byId))) L.push({k:"tr", id:"", ok: mfTreinou() ? 1 : 0, mat:"Perguntas rápidas", ass:"Certo ou errado"});
+  if (T.length && !livre && (mfTemQ() || Object.keys(fcS().pend || {}).some(byId))) L.push({k:"tr", id:"", ok: mfTreinou() ? 1 : 0, mat:"Questões", ass:"Certo ou errado"});
   L.forEach(p => p.key = p.k + p.id);
   return {L, resto: Math.max(0, d.rv.length - 3), folga: livre};
 }
-const MF_TIPO = {rv:["Relembrar", "volta"], au:["Estudar", "livro"], tr:["Treinar", "alvo"]};
+const MF_TIPO = {rv:["Relembrar", "volta"], au:["Estudar", "livro"], tr:["Responder questões", "alvo"]};
 function mfCartao(p, n, tot){
   const topo = (tit, fala) => `<div class="mfTopo"><span class="mfN">Passo ${n} de ${tot}</span>${btOuvir(tit + ". " + (p.k === "tr" ? "" : p.mat + ": " + p.ass + ". ") + fala)}</div><h2>${esc(tit)}</h2>`;
-  const ass = `<div class="mfAss"><small>${esc(p.mat)}</small><b>${esc(p.ass)}</b></div>`;
-  if (p.k === "rv"){ const tx = "Você já estudou este assunto. Relembre agora para não esquecer."; return topo("Relembre este assunto", tx) + ass + `<p>${tx}</p><button class="btn mfGo" data-revfc="${p.id}">Relembrar agora</button>`; }
-  if (p.k === "tr"){ const tx = "Responda se cada frase está certa ou errada. Se errar, eu explico na hora."; return topo("Treine com perguntas", tx) + `<p>${tx}</p><button class="btn mfGo" id="mfTreina">Começar o treino</button>`; }
+  const ass = `<div class="mfAss"><small>${esc(p.mat)}</small><b>${esc(p.ass)}</b></div>`, ex = p.id ? mfExp(byId(p.id)) : null, oq = ex && ex.k ? ex.o : "";
+  const btEx = ex ? `<button class="btn ghost mfGo mfEx" data-mfex="${esc(p.id)}">${mfIc("dica")}${ex.k ? "Me explica este assunto" : "Me explica esta matéria"}</button>` : "";
+  if (p.k === "rv"){ const tx = "Você já estudou este assunto. Relembre agora para não esquecer."; return topo("Relembre este assunto", tx) + ass + `<p>${tx}</p>${btEx}<button class="btn mfGo" data-revfc="${p.id}">Relembrar agora</button>`; }
+  if (p.k === "tr"){ const n = Math.min(MF_META_Q, mfQHoje()), tx = "Diga se a frase está certa ou errada. Depois eu explico o porquê."; return topo("Responda " + MF_META_Q + " questões", tx) + `<p>${tx}</p>${mfTemQ() ? `<div class="mfPts" aria-label="${n} de ${MF_META_Q} respondidas">${Array.from({length: MF_META_Q}, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}<span>${n} de ${MF_META_Q}</span></div><div id="mfQ">${mfQHtml()}</div>` : `<button class="btn mfGo" id="mfTreina">Começar o treino</button>`}`; }
   const x = byId(p.id), roda = !!S.tm.run && (S.tm.cur || {}).a === p.id, link = linkAula(x), sub = subLista(x).l, ok = ((S.sub || {})[p.id] || {}).ok || [];
-  if (!roda){ const tx = "Toque no botão para ligar o relógio. Depois, estude este assunto."; return topo("Estude este assunto", tx) + ass + `<p>${tx}</p><button class="btn mfGo" data-mfini="${esc(p.id)}">Começar a estudar</button>`; }
+  if (!roda){ const tx = "Toque no botão para ligar o relógio. Depois, estude este assunto."; return topo("Estude este assunto", (oq ? oq + " " : "") + tx) + ass + (oq ? `<p class="mfOq">${esc(oq)}</p>` : "") + btEx + `<button class="btn mfGo" data-mfini="${esc(p.id)}">Começar a estudar</button><p class="mfPeq">${tx}</p>`; }
   const tx = link ? "Abra a aula e assista com calma. Quando acabar, volte aqui e toque em Terminei." : "Use o seu livro, PDF ou vídeo sobre este assunto. Quando acabar, volte aqui e toque em Terminei.";
-  return topo("Estude este assunto", tx) + ass + `<div class="mfRel"><span class="clock" id="tmClock">${hms(tmDay(today()))}</span><small>estudados hoje</small></div><p>${tx}</p>
+  return topo("Estude este assunto", tx) + ass + `<div class="mfRel"><span class="clock" id="tmClock">${hms(tmDay(today()))}</span><small>estudados hoje</small></div>${btEx}<p>${tx}</p>
     ${link ? `<a class="btn ghost mfGo" href="${esc(link)}" target="_blank" rel="noopener">Abrir a aula</a>` : `<a class="btn ghost mfGo" href="https://www.youtube.com/results?search_query=${encodeURIComponent("aula " + p.mat + " " + p.ass)}" target="_blank" rel="noopener">Procurar vídeo no YouTube</a>`}
     ${sub.length ? `<details class="mfSub"><summary>O que tem nesta aula (${sub.filter((_, i) => ok[i]).length} de ${sub.length})</summary>${sub.map((s, i) => `<label class="subIt"><input type="checkbox" data-esub="${esc(p.id)}|${i}"${ok[i] ? " checked" : ""}> <span>${esc(s)}</span></label>`).join("")}</details>` : ""}
     <button class="btn mfGo mfFim" data-mffim="${esc(p.id)}">${mfIc("ok")}Terminei</button><button class="lnk mfPausa" id="mfPausa">Dar uma pausa</button>`;
@@ -3350,22 +3371,26 @@ function vFacil(){
     corpo = `<section class="card mfCard" aria-live="polite">${mfCartao(at, L.indexOf(at) + 1, tot)}</section>`; }
   else if (!currentBlock()){ pose = "continencia8"; fala = "Você estudou todas as aulas do plano. Parabéns!"; corpo = `<section class="card mfCard"><h2>Plano completo</h2><p>Agora é treinar e relembrar até a prova.</p><button class="btn mfGo" id="mfTreina">Treinar com perguntas</button></section>`; }
   else if (folga && !feitos){ pose = "respira8"; fala = "Hoje é seu dia de descanso. Você não está atrasado por isso."; corpo = `<section class="card mfCard"><h2>Dia de descanso</h2><p>Descanse sem culpa. Se quiser, dá para adiantar uma aula.</p><button class="btn ghost mfGo" id="mfExtra">Quero estudar hoje</button></section>`; }
-  else { pose = "continencia8"; fala = "Missão do dia cumprida! Descanse. Amanhã tem mais."; corpo = `<section class="card mfCard mfFesta"><div class="mfEstr" aria-hidden="true">★ ★ ★</div><h2>Você fez tudo hoje</h2><p>${plr(feitos, "passo feito", "passos feitos")}${tmDay(today()) >= 60 ? ` e ${hm(tmDay(today()))} de estudo` : ""}.</p><button class="btn ghost mfGo" id="mfTreina">Treinar mais um pouco</button></section>`; }
+  else { pose = "continencia8"; fala = "Missão do dia cumprida! Descanse. Amanhã tem mais."; corpo = `<section class="card mfCard mfFesta"><div class="mfEstr" aria-hidden="true">★ ★ ★</div><h2>Você fez tudo hoje</h2><p>${plr(feitos, "passo feito", "passos feitos")}${tmDay(today()) >= 60 ? ` e ${hm(tmDay(today()))} de estudo` : ""}.</p></section>`; }
+  const qCard = mfTemQ() && !(at && at.k === "tr") ? `<section class="card mfCard mfQc"><div class="mfTopo"><h2>Questão rápida</h2><span class="pill">${mfQHoje()} hoje</span></div><div id="mfQ">${mfQHtml()}</div></section>` : "";
   const pf = S.perfil, dias = pf.prova ? Math.round((parse(pf.prova) - parse(today())) / 864e5) : -1;
-  return `<section class="masc mfMasc"><div class="mimg" id="mfMasc" data-cic="${pose}"></div><div class="bal"><p>${esc(fala)}</p>${btOuvir(fala, true)}</div></section>
+  return `${mfHud()}<section class="masc mfMasc"><div class="mimg" id="mfMasc" data-cic="${pose}"></div><div class="bal"><p>${esc(fala)}</p>${btOuvir(fala, true)}</div></section>
     ${tot ? `<div class="mfBarra" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${feitos}" aria-label="Passos de hoje"><i style="width:${Math.round(100 * feitos / tot)}%"></i></div>` : ""}
     ${corpo}
-    ${tot ? `<section class="card mfTr"><h2>Seu dia</h2>${L.map((p, i) => `<button class="mfP${p.ok ? " ok" : p === at ? " at" : ""}" data-mfp="${esc(p.key)}"${p === at ? ' aria-current="step"' : ""}><span class="mfB">${p.ok ? mfIc("ok") : i + 1}</span><span class="mfPt"><b>${MF_TIPO[p.k][0]}</b><small>${esc(p.k === "tr" ? "Perguntas de certo ou errado" : p.mat + " · " + p.ass)}</small></span>${mfIc(MF_TIPO[p.k][1])}</button>`).join("")}${resto ? `<div class="muted">Depois destes, ${resto === 1 ? "falta mais 1 assunto" : "faltam mais " + resto + " assuntos"} para relembrar.</div>` : ""}</section>` : ""}
+    ${qCard}
+    ${tot ? `<section class="card mfTr"><h2>Seu dia</h2>${L.map((p, i) => `<button class="mfP${p.ok ? " ok" : p === at ? " at" : ""}" data-mfp="${esc(p.key)}"${p === at ? ' aria-current="step"' : ""}><span class="mfB">${p.ok ? mfIc("ok") : i + 1}</span><span class="mfPt"><b>${MF_TIPO[p.k][0]}</b><small>${esc(p.k === "tr" ? Math.min(MF_META_Q, mfQHoje()) + " de " + MF_META_Q + " respondidas" : p.mat + " · " + p.ass)}</small></span>${mfIc(MF_TIPO[p.k][1])}</button>`).join("")}${resto ? `<div class="muted">Depois destes, ${resto === 1 ? "falta mais 1 assunto" : "faltam mais " + resto + " assuntos"} para relembrar.</div>` : ""}</section>` : ""}
     <div class="mfNums"><div><b>${esc(seq)}</b><span>${seq === "1" ? "dia seguido" : "dias seguidos"}</span></div><div><b>${hm(tmDay(today()))}</b><span>estudo hoje</span></div>${dias >= 0 ? `<div><b>${dias}</b><span>${dias === 1 ? "dia para a prova" : "dias para a prova"}</span></div>` : ""}</div>${testeCard()}`;
 }
 const mfTile = (id, ic, tit, tx) => `<button class="mfTile" data-mft="${id}">${mfIc(ic)}<span><b>${esc(tit)}</b><small>${esc(tx)}</small></span></button>`;
 function vTreinar(){
-  const bs = qsBancos(), dev = qsDevidas().length, fila = fcFila().length; fcCarregaAtivos();
-  return `<section class="card"><div class="mfTopo"><h2>Treinar</h2>${btOuvir("Treinar. Escolha uma opção: perguntas de certo ou errado, cartões de memória, ou ler a lei.")}</div>
-    ${mfTile("qs", "alvo", "Certo ou errado", dev ? plr(dev, "pergunta para refazer hoje", "perguntas para refazer hoje") : "Perguntas rápidas com explicação")}
-    ${mfTile("fc", "cartas", "Cartões de memória", fila ? plr(fila, "cartão para hoje", "cartões para hoje") : "Pergunta de um lado, resposta do outro")}
-    ${mfTile("ls", "lei", "Ler a lei", "O texto da lei com o que mais cai em destaque")}</section>
-    ${bs.length ? `<section class="card"><h2>Escolha a matéria</h2>${bs.map(b => `<button class="mfP" data-qsmat="${qsMat(b)}"><span class="mfPt"><b>${esc(nomeAtiv(qsMat(b)))}</b></span>${mfIc("alvo")}</button>`).join("")}</section>` : ""}`;
+  const dev = qsDevidas().length, fila = fcFila().length, so = somaQuestoes(add(today(), -29), today()).por; fcCarregaAtivos();
+  const ms = Object.keys(MAT).filter(m => QS_BANCOS.some(b => b.mk.includes(m)) || mfAssuntos().some(e => e.q.length && e.m.includes(m)));
+  return `<section class="card"><div class="mfTopo"><h2>Questões</h2>${btOuvir("Questões. A frase está certa ou errada? Você responde e eu explico o porquê. Toque no botão grande para começar, ou escolha uma matéria.")}</div>
+    <p class="mfPeq">A frase está certa ou errada? Você responde e eu explico o porquê.</p>
+    <button class="btn mfGo" data-mft="qs">${mfIc("alvo")}${dev ? "Refazer as que errei (" + dev + ")" : "Começar"}</button></section>
+    ${ms.length ? `<section class="card"><h2>Escolha a matéria</h2>${ms.map(m => { const o = so[m] || {ac:0, er:0}, n = o.ac + o.er; return `<button class="mfP" data-qsmat="${m}"><span class="mfPt"><b>${esc(nomeAtiv(m))}</b><small>${n ? `${o.ac} certas de ${n}` : "Ainda não respondeu"}</small></span><b class="mfPct">${n ? Math.round(100 * o.ac / n) + "%" : "–"}</b></button>`; }).join("")}<div class="muted">Contam os últimos 30 dias.</div></section>` : ""}
+    <section class="card"><h2>Outros jeitos de treinar</h2>${mfTile("fc", "cartas", "Cartões de memória", fila ? plr(fila, "cartão para hoje", "cartões para hoje") : "Pergunta de um lado, resposta do outro")}
+    ${mfTile("ls", "lei", "Ler a lei", "O texto da lei com o que mais cai em destaque")}</section>`;
 }
 function vMais(){
   return `<section class="card"><h2>Mais</h2>${mfTile("horas", "hora", "Minhas horas", "Quanto você já estudou")}${mfTile("crono", "mapa", "Meu plano", "O que estudar em cada semana até a prova")}${mfTile("grupo", "gente", "Ranking", "Quem mais estudou na semana")}${mfTile("medalhas", "medalha", "Minhas medalhas", "Suas conquistas e sua patente")}</section>
@@ -3412,12 +3437,114 @@ function mfBind(v){
   liga("[data-mfini]", b => { if (tmTrava()) return; const x = byId(b.dataset.mfini); if (!x) return; tmTroca(x[I_MAT], x[I_ID]); tmStart(); render(); toast("O relógio está contando"); });
   liga("#mfPausa", () => { if (tmTrava()) return; tmStop(); render(); toast("Pausado: " + hm(tmDay(today())) + " hoje"); });
   liga("[data-mffim]", b => mfTermina(b.dataset.mffim));
-  liga("#mfTreina", mfTreina);
+  liga("#mfTreina", mfTreina); liga("#mfHud", abrirHud); mfQLiga(v);
   liga("#mfLiga", () => setModo("facil"));
   liga("#mfExtra", () => { MF_EXTRA = true; render(); });
   liga("[data-mfp]", b => { const p = mfPassos().L.find(q => q.key === b.dataset.mfp); if (!p) return; if (p.ok){ if (p.id) openAula(p.id); else mfTreina(); return; } MF_SEL = p.key; render(); document.getElementById("main").scrollTop = 0; });
   liga("[data-mft]", b => { const k = b.dataset.mft, f = {ls: () => abrirLeiSeca(), fc: () => fcFila().length ? fcRevisar() : fcBaralhos(), qs: () => qsDevidas().length ? qsSessao("reforco", null, "Treino") : mfTreina(), medalhas: abrirConquistas, palavras: abrirPalavras, tour: abrirTour, conta: openConta, completo: () => setModo("completo")}[k];
     if (f){ f(); return; } tab = k; if (k === "grupo") GR = null; render(); document.getElementById("main").scrollTop = 0; });
+}
+/* ---- explicações por assunto (texto nosso, conferido na lei): facil/explica.json = {x:[{id, m:[matérias], k:"palavras do título", t, o:"o que é", e:"exemplo", p:"como cai", c:"cuidado", q:[[frase, "C"|"E", porquê, fonte]]}]}; k vazio = explicação da matéria toda */
+let MF_X = null, MF_XP = null;
+const mfAssuntos = () => MF_X || [];
+function mfCarrega(){
+  if (MF_X) return Promise.resolve(MF_X); if (MF_XP) return MF_XP;
+  const base = window.CFO || !/^https?:$/.test(location.protocol) ? "https://planotatico.github.io/" : "";
+  return MF_XP = fetch(base + "facil/explica.json?v=" + APP_V).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { MF_X = j.x.map(e => Object.assign(e, {re: e.k ? new RegExp("\\b(?:" + e.k + ")") : null})); if (facil() && !telaOcupada()) render(); return MF_X; })
+    .catch(e => { MF_XP = null; console.warn("explicações", e); return []; });
+}
+function mfExpDe(m, titulo){ // o assunto que aparece primeiro no título; sem assunto próprio, a explicação da matéria
+  const t = fcNorm(titulo), l = mfAssuntos().filter(e => e.m.includes(m)); let bom = null, pos = 1e9;
+  for (const e of l){ const a = e.re && t.match(e.re); if (a && a.index < pos){ bom = e; pos = a.index; } }
+  return bom || l.find(e => !e.k) || null;
+}
+const mfExp = x => x ? mfExpDe(x[I_MAT], x[I_TIT]) : null;
+async function mfPerguntas(){ // perguntas simples, uma ideia por frase. No modo completo entram só as que o aluno já respondeu, para as erradas voltarem
+  const r = qsS().r; if (!facil() && !Object.keys(r).some(k => k.startsWith("mf:"))) return [];
+  await mfCarrega(); const out = [];
+  for (const e of mfAssuntos()){ const m = e.m.find(k => MAT[k]); if (m) e.q.forEach((q, i) => out.push({b:"mf", id:e.id + (i + 1), m, t:e.t, e:q[0], g:q[1], ref:q[3], d:{p:q[2]}, mf:e.id})); }
+  return facil() ? out : out.filter(q => r[qsKey(q)]);
+}
+function abrirExplica(id){
+  const x = byId(id), ex = mfExp(x); if (!ex) return;
+  const P = [["O que é", ex.o, "livro"], ["No dia a dia", ex.e, "gente"], ["Como cai na prova", ex.p, "alvo"], ["Cuidado", ex.c, "duvida"]], sh = $("sheet"); let i = 0;
+  const mostra = () => { ouvirPara(); const [t, tx, ic] = P[i], fim = i === P.length - 1;
+    sh.innerHTML = `<div class="mfTopo"><span class="muted">${esc(nomeAtiv(x[I_MAT]))}</span>${btOuvir(t + ". " + tx)}</div><h2 style="margin:0;text-transform:none;letter-spacing:0">${esc(ex.t)}</h2>
+      <div class="mfPas" aria-label="Parte ${i + 1} de ${P.length}">${P.map((_, k) => `<i${k <= i ? ' class="on"' : ""}></i>`).join("")}</div>
+      <div class="mfExC" aria-live="polite"><h3>${mfIc(ic)}${t}</h3><p>${esc(tx)}</p></div>
+      <div class="mfNav"><button class="btn ghost" id="exV">${i ? "Voltar" : "Fechar"}</button><button class="btn" id="exP">${!fim ? "Próximo" : ex.q.length ? "Testar o que aprendi" : "Entendi"}</button></div>`;
+    sh.scrollTop = 0; $("exV").onclick = () => { if (i){ i--; mostra(); } else closeDlg(); };
+    $("exP").onclick = () => { if (!fim){ i++; mostra(); } else if (ex.q.length) qsSessao("aula", id, ex.t); else closeDlg(); }; };
+  $("dlg").classList.add("open"); mostra();
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mfex]"); if (b) abrirExplica(b.dataset.mfex); });
+/* ---- palavras difíceis que aparecem na própria questão */
+const MF_TERMOS = [
+  [/\bdolos|\bdolo\b/i, "Dolo", "Fazer de propósito ou aceitar o risco."], [/\bculpos/i, "Culposo", "Sem querer, por descuido."], [/\bil[ií]cit/i, "Ilícito", "Contra a lei."],
+  [/tr[âa]nsito em julgado|transitad|irrecorr[ií]vel/i, "Trânsito em julgado", "Quando não cabe mais recurso. A decisão é final."], [/de of[ií]cio/i, "De ofício", "Por conta própria, sem ninguém pedir."],
+  [/representa[çc][ãa]o/i, "Representação", "O pedido ou a autorização para o caso andar."], [/den[úu]ncia/i, "Denúncia", "A acusação feita pelo Ministério Público ao juiz."], [/\bqueixa/i, "Queixa", "A acusação feita pela própria vítima, por advogado."],
+  [/inafian[çc]/i, "Inafiançável", "Não dá para pagar fiança e sair."], [/imprescrit/i, "Imprescritível", "O crime nunca deixa de poder ser punido por causa do tempo."], [/prescri[çc]|\bprescrevem/i, "Prescrição", "Quando passa o prazo para punir."],
+  [/insuscet/i, "Insuscetível", "Que não pode receber."], [/anistia|gra[çc]a|indulto/i, "Anistia, graça e indulto", "Tipos de perdão dado pelo Estado."], [/facultativ/i, "Facultativo", "Faz se quiser."],
+  [/indispens[áa]vel/i, "Indispensável", "Que não pode faltar."], [/inviol[áa]vel/i, "Inviolável", "Que não pode ser desrespeitado."], [/flagrante/i, "Flagrante", "Ser pego na hora do crime ou logo depois."],
+  [/preventiva/i, "Prisão preventiva", "Prisão durante a investigação ou o processo, por ordem do juiz."], [/prorrog/i, "Prorrogável", "Que pode ter o prazo aumentado."], [/vest[ií]gio/i, "Vestígio", "Marca ou sinal deixado pelo crime."],
+  [/corpo de delito/i, "Corpo de delito", "Exame das marcas que o crime deixou."], [/contradit[óo]rio/i, "Contraditório", "O direito de saber o que dizem contra você e responder."], [/cominad|comina\b/i, "Pena cominada", "A pena que está escrita na lei."],
+  [/il[ií]citude/i, "Ilicitude", "O fato ser contra a lei."], [/culpabilidade/i, "Culpabilidade", "Quanto a pessoa merece ser responsabilizada."], [/punibilidade/i, "Punibilidade", "O direito do Estado de punir."],
+  [/retrat/i, "Retratar-se", "Voltar atrás."], [/autarquia/i, "Autarquia", "Órgão com vida própria, criado por lei, como o INSS."], [/er[áa]rio/i, "Erário", "O dinheiro público."], [/objetiva/i, "Responsabilidade objetiva", "Responde pelo dano sem precisar provar culpa."],
+  [/regresso/i, "Direito de regresso", "Quem pagou pode cobrar de quem causou o dano."], [/imperatividade|autoexecutoriedade/i, "Imperatividade e autoexecutoriedade", "O ato obriga as pessoas e o governo pode cumprir sem pedir ao juiz."],
+  [/eivad|v[ií]cio/i, "Vício", "Defeito."], [/ostensiv/i, "Ostensivo", "Que todo mundo vê, com farda e viatura."], [/inquérito/i, "Inquérito", "A investigação da polícia."], [/remi[çc][ãa]o/i, "Remição", "Diminuir a pena com estudo ou trabalho."],
+  [/consumad|consuma\b/i, "Consumado", "Que aconteceu por inteiro."], [/restritivas? de direitos/i, "Pena restritiva de direitos", "Pena sem prisão, como trabalho para a comunidade."], [/impessoal/i, "Impessoal", "Sem mostrar preferência por ninguém. No português, verbo impessoal não tem sujeito."]
+];
+function mfPalavrasDe(q){ const d = q.d || {}, t = [q.e, d.p, d.pg, d.mc].filter(Boolean).join(" "); return MF_TERMOS.filter(x => x[0].test(t)).slice(0, 4); }
+/* a explicação da resposta aparece sempre, para quem acertou e para quem errou */
+function mfPorque(q, errou){
+  const d = q.d || {}, bl = (ic, t, tx, ref) => tx ? `<div><b class="t">${mfIc(ic)}${t}</b><p>${qsTxt(tx)}${ref ? ` <span class="qsRef">${esc(ref)}</span>` : ""}</p></div>` : "";
+  const ex = q.mf ? mfAssuntos().find(e => e.id === q.mf) : mfExpDe(q.m, q.t), pal = mfPalavrasDe(q);
+  return `<div class="mfPq${errou ? " err" : ""}" role="note">${bl("livro", "Por quê?", d.p, q.ref)}${bl("duvida", "Cuidado", d.pg)}${bl("dica", "Para lembrar", d.mc)}</div>
+    ${pal.length ? `<details class="mfDet"><summary>Palavras difíceis desta questão</summary>${pal.map(p => `<p><b>${esc(p[1])}:</b> ${esc(p[2])}</p>`).join("")}</details>` : ""}
+    ${ex && ex.k ? `<details class="mfDet"><summary>Entender melhor este assunto</summary><p>${esc(ex.o)}</p><p><b>Exemplo:</b> ${esc(ex.e)}</p><p><b>Cuidado:</b> ${esc(ex.c)}</p></details>` : ""}`;
+}
+/* ---- questão respondida na própria tela Hoje */
+let MF_Q = null, MF_QB = false; // MF_Q: {q, r: resposta do aluno}; MF_QB: buscando
+async function mfQEscolhe(antes){ // primeiro as erradas que vencem hoje; depois o assunto estudado, o assunto do dia e as novas; por último repete as mais antigas
+  const r = qsS().r, todas = (await mfPerguntas()).concat(await qsTodas()), outra = l => l.find(q => qsKey(q) !== antes), nova = l => outra(l.filter(q => !r[qsKey(q)]));
+  const dev = qsDevidas(), d = outra(todas.filter(q => dev.includes(qsKey(q)))); if (d) return d;
+  const p = mfPassos().L.filter(o => o.id), ids = [...p.filter(o => o.ok), ...p.filter(o => !o.ok)].map(o => o.id).concat(fcEstudadas(3).map(o => o.id));
+  for (const id of ids){ const q = nova(await qsMonta("aula", id)); if (q) return q; }
+  const mats = new Set(ids.map(id => (byId(id) || [])[I_MAT])), mist = l => l.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  return nova(mist(todas.filter(q => mats.has(q.m)))) || nova(mist(todas)) || outra(todas.slice().sort((a, b) => ((r[qsKey(a)] || {}).up || 0) - ((r[qsKey(b)] || {}).up || 0))) || null;
+}
+function mfQHtml(){
+  if (!MF_Q) return `<p class="mfPeq">Procurando uma questão…</p>`;
+  if (!MF_Q.q) return `<p class="mfPeq">Não consegui buscar as questões. Confira a internet e tente de novo.</p><button class="btn ghost mfGo" data-mqn>Tentar de novo</button>`;
+  const q = MF_Q.q, topo = fala => `<div class="mfQt"><small>${esc(nomeAtiv(q.m))} · ${esc(q.t)}</small>${btOuvir(fala, true)}</div><p class="mfQe">${qsTxt(q.e)}</p>`;
+  if (!MF_Q.r) return topo("Esta frase está certa ou errada? " + q.e) + `<div class="mfQb" role="group" aria-label="Sua resposta"><button class="btn c" data-mqr="C">✓ Certo</button><button class="btn e" data-mqr="E">✗ Errado</button></div>`;
+  const certo = MF_Q.r === q.g, d = q.d || {}, res = `${certo ? "Acertou!" : "Não foi dessa vez."} A resposta é: ${q.g === "C" ? "Certo" : "Errado"}.`;
+  return topo(res + " " + [d.p, d.pg, d.mc].filter(Boolean).join(". ")) + `<div class="qsRes ${certo ? "ok" : "err"}" aria-live="polite">${res}</div>${mfPorque(q, !certo)}<button class="btn mfGo" data-mqn>Próxima questão</button>`;
+}
+function mfQLiga(v){
+  const cx = v.querySelector("#mfQ"); if (!cx) return;
+  if (!MF_Q && !MF_QB){ MF_QB = true; mfQEscolhe().catch(() => null).then(q => { MF_QB = false; MF_Q = {q}; const c = document.getElementById("mfQ"); if (c){ c.innerHTML = mfQHtml(); mfQLiga(document); } }); }
+  cx.querySelectorAll("[data-mqr]").forEach(b => b.onclick = () => { const q = MF_Q.q, certo = b.dataset.mqr === q.g; MF_Q.r = b.dataset.mqr; qsResp(q, certo); regQuestoes(q.m, certo ? 1 : 0, certo ? 0 : 1, ""); // o último clique dos 5 fecha o passo: a resposta continua na tela, no cartão da questão rápida
+    render(); const c = document.getElementById("mfQ"); if (c) c.closest(".card").scrollIntoView({block: "start"}); });
+  const n = cx.querySelector("[data-mqn]"); if (n) n.onclick = async () => { const k = MF_Q.q ? qsKey(MF_Q.q) : ""; MF_QB = true; MF_Q = null; const q = await mfQEscolhe(k).catch(() => null); MF_QB = false; MF_Q = {q}; render(); };
+}
+/* ---- painel com as porcentagens (mesmas contas do modo completo) */
+function mfConta(){
+  metaAtualiza(); const m = S.met || {}, q = somaQuestoes(add(today(), -6), today()), v = T.filter(x => (S.t[x[I_ID]] || {}).f).length, pc = (a, b) => b ? Math.min(100, Math.round(100 * a / b)) : 0;
+  return {ed: pc(v, T.length), v, ac: pc(q.ac, q.ac + q.er), q, me: pc(m.aulas7 || 0, m.meta7 || 0), m, pc};
+}
+function mfHud(){
+  const c = mfConta(), n = c.q.ac + c.q.er, anel = (p, t, sub, vazio) => `<span><span class="mfAnel"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/>${p ? `<circle class="v" cx="40" cy="40" r="35" stroke-dasharray="${(2.199 * p).toFixed(1)} 220"/>` : ""}</svg><b>${vazio ? "–" : p + "%"}</b></span><em>${t}</em><small>${sub}</small></span>`;
+  return `<button class="mfHud" id="mfHud" aria-label="Seu painel. Toque para ver por matéria">${anel(c.ed, "Edital", `${c.v} de ${T.length} aulas`)}${anel(c.ac, "Acertos", n ? `${c.q.ac} de ${plr(n, "questão", "questões")}` : "Responda a 1ª", !n)}${anel(c.me, "Semana", c.m.meta7 ? `${c.m.aulas7 || 0} de ${plr(c.m.meta7, "aula", "aulas")}` : "Plano completo", !c.m.meta7)}</button>`;
+}
+function abrirHud(){
+  const c = mfConta(), n = c.q.ac + c.q.er, so = somaQuestoes(add(today(), -29), today()).por, sh = $("sheet");
+  const fr = [["Edital", c.ed + "%", `É tudo o que pode cair na prova. Você estudou ${c.v} de ${plr(T.length, "aula", "aulas")}.`, c.ed], ["Acertos", n ? c.ac + "%" : "–", n ? `Nos últimos 7 dias, você acertou ${c.q.ac} de ${plr(n, "questão", "questões")}.` : "Responda questões para ver quanto você acerta.", c.ac],
+    ["Semana", c.m.meta7 ? c.me + "%" : "–", c.m.meta7 ? `Nos últimos 7 dias, você fez ${c.m.aulas7 || 0} de ${plr(c.m.meta7, "aula planejada", "aulas planejadas")}.` : "Você já estudou todas as aulas do plano.", c.me]];
+  const lin = (t, p, tx, w) => `<div class="mfLin"><div><span>${esc(t)}</span><span>${p}</span></div><div class="mfBarra"><i style="width:${w}%"></i></div><small>${esc(tx)}</small></div>`;
+  sh.innerHTML = `<div class="mfTopo"><h2 style="margin:0">Seu painel</h2>${btOuvir(fr.map(f => f[0] + (f[1] === "–" ? "" : ": " + f[1]) + ". " + f[2]).join(" "))}</div>${fr.map(f => lin(...f)).join("")}
+    <h2 style="margin:8px 0 0">Por matéria</h2>${Object.keys(MAT).map(m => { const l = T.filter(x => x[I_MAT] === m), v = l.filter(x => (S.t[x[I_ID]] || {}).f).length, o = so[m], k = o ? o.ac + o.er : 0; return l.length ? lin(nomeAtiv(m), c.pc(v, l.length) + "%", `${v} de ${plr(l.length, "aula", "aulas")}. ${k ? `Acertos em 30 dias: ${Math.round(100 * o.ac / k)}% (${o.ac} de ${k}).` : "Sem questões respondidas."}`, c.pc(v, l.length)) : ""; }).join("")}<button class="btn" id="hudF">Fechar</button>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0; $("hudF").onclick = closeDlg;
 }
 /* ==================== fim do MODO FÁCIL ==================== */
 
@@ -3455,9 +3582,10 @@ const TOUR_NOVO = [
 ];
 const TOUR_FACIL = [
   {t:"Bem-vindo ao Plano Tático", x:"Vou mostrar o app em 1 minuto."},
-  {sel:".mfCard", tab:"hoje", t:"Um passo por vez", x:"Aqui aparece o que fazer agora. Toque no botão grande e siga."},
+  {sel:".mfHud", tab:"hoje", t:"Seu painel", x:"Quanto você já estudou, quanto acerta e como está a sua semana. Toque para ver por matéria."},
+  {sel:".mfCard", tab:"hoje", t:"Um passo por vez", x:"Aqui aparece o que fazer agora. Não entendeu o assunto? Toque em Me explica."},
   {sel:".mfOuv", tab:"hoje", t:"Prefere ouvir?", x:"Toque aqui e o celular lê para você."},
-  {sel:'nav.tabs [data-tab="treinar"]', tab:"treinar", t:"Treinar", x:"Perguntas, cartões de memória e o texto da lei."},
+  {sel:'nav.tabs [data-tab="treinar"]', tab:"treinar", t:"Questões", x:"Escolha a matéria e responda certo ou errado. Eu explico cada resposta."},
   {sel:'nav.tabs [data-tab="mais"]', tab:"mais", t:"Mais", x:"Suas horas, seu plano, as palavras difíceis e o app completo."},
   {t:"Tudo pronto!", x:"Comece pelo primeiro passo de hoje. Bons estudos!", fim:true}
 ];
@@ -4659,7 +4787,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Horas.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 107, PAGES = "https://planotatico.github.io/";
+const APP_V = 108, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
