@@ -1,5 +1,5 @@
 {
-"fonte": "Texto da Câmara dos Deputados (Legislação Informatizada, norma atualizada) e, na Lei Orgânica do DF, do SINJ-DF, conferidos em 26/12/2026. As leis sem data de conferência vieram do compilado do edital PMDF CFO 2025.",
+"fonte": "Texto da Câmara dos Deputados (Legislação Informatizada), do SINJ-DF na Lei Orgânica do DF e do Transferegov na Portaria 33/2023, conferidos em 26 e 27/12/2026.",
 "leis": [
 {
 "id": "cf",
@@ -215,7 +215,7 @@
 "arts": 30,
 "n": 52,
 "mat": "Direitos Humanos",
-"conf": null
+"conf": "2026-12-27"
 },
 {
 "id": "pndh",
@@ -224,7 +224,7 @@
 "arts": 0,
 "n": 31,
 "mat": "Direitos Humanos",
-"conf": null
+"conf": "2026-12-27"
 },
 {
 "id": "d7037",
@@ -233,16 +233,16 @@
 "arts": 7,
 "n": 685,
 "mat": "Direitos Humanos",
-"conf": null
+"conf": "2026-12-27"
 },
 {
 "id": "port33",
 "nome": "Portaria Conjunta MGI/MF/CGU nº 33/2023",
 "sig": "Portaria 33/2023",
-"arts": 122,
-"n": 1117,
+"arts": 125,
+"n": 1124,
 "mat": "Direito Administrativo",
-"conf": null
+"conf": "2026-12-27"
 },
 {
 "id": "d11531",
@@ -314,7 +314,7 @@
 "arts": 55,
 "n": 310,
 "mat": "Legislação Institucional (PMDF e DF)",
-"conf": null
+"conf": "2026-12-27"
 },
 {
 "id": "d88777",
