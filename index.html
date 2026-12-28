@@ -487,7 +487,7 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 @media (min-width:1000px){
   .soDesk{display:flex!important}.sbProva[hidden]{display:none!important}
   nav.tabs{top:0;bottom:0;right:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:2px;padding:18px 12px 16px;border-top:0;border-right:1px solid var(--line);z-index:5;overflow-y:auto}
-  nav.tabs>*{order:9}nav.tabs .sbTop{order:0}nav.tabs [data-tab="hoje"]{order:1}nav.tabs [data-tab="aulas"]{order:2}nav.tabs [data-tab="horas"]{order:6}nav.tabs [data-tab="crono"]{order:7}nav.tabs [data-tab="rotina"]{order:8}nav.tabs .sbProva{order:20;margin-top:auto}
+  nav.tabs>*{order:9}nav.tabs .sbTop{order:0}nav.tabs [data-tab="hoje"]{order:1}nav.tabs [data-tab="aulas"]{order:2}nav.tabs [data-tab="treinar"]{order:3}nav.tabs [data-tab="horas"]{order:6}nav.tabs [data-tab="crono"]{order:7}nav.tabs [data-tab="rotina"]{order:8}nav.tabs .sbProva{order:20;margin-top:auto}
   .sbTop{flex-direction:column;gap:16px;margin-bottom:14px}
   .sbLogo{display:flex;align-items:center;gap:10px;font:700 22px var(--display);letter-spacing:.5px;color:var(--ink)}.sbLogo svg{width:32px;height:32px;color:var(--gold)}
   .sbPerfil{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,var(--surface))}
@@ -631,7 +631,9 @@ img.mfr{position:absolute;bottom:0;max-width:none!important;max-height:none!impo
 .mascPromo{width:120px;height:118px;margin:4px auto 0;position:relative;z-index:2}
 .masc.calado .mimg{width:72px;height:100px}.masc.calado .bal{padding:8px 10px}.masc.calado .bal p{font-size:14px;color:var(--muted)}
 .masc.in{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 0 0;margin:-2px 0 4px}
-.missoes h2{margin-top:2px}
+.ctDet summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.ctDet[open]{display:flex;flex-direction:column;gap:8px}.ctDet textarea{width:100%;box-sizing:border-box}
+.ctDet>summary::after,.mfFora>summary::after{content:"▾";margin-left:auto;color:var(--muted)}.ctDet[open]>summary::after,.mfFora[open]>summary::after{content:"▴"}
+.missoes h2{margin-top:2px}.misDet summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}.misDet summary::-webkit-details-marker{display:none}.misDet summary h2{margin:0}.misDet summary>.muted{font-size:13px;white-space:nowrap}.misDet summary>.muted::after{content:" ▾"}.misDet[open] summary>.muted::after{content:" ▴"}
 .missao .mgo{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;flex:1;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .missao span.t{flex:1}
 .rkEu{margin:12px 0;padding:12px 14px;border:1px solid var(--accent,#d4a72c);border-radius:12px;display:flex;flex-direction:column;gap:2px}.rkEu b{font-size:20px}.rkEu span{font-size:13px;color:var(--muted,#9a9384)}
@@ -693,6 +695,7 @@ html.lsAberto #dlg~.toast{top:auto;bottom:calc(24px + env(safe-area-inset-bottom
 .tecPassos{margin:8px 0 0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:6px}.tecBl{gap:8px}
 .tecTab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.tecTab th{font-size:12px;font-weight:600;color:var(--muted);text-align:right;padding:4px 2px;vertical-align:bottom}.tecTab td{text-align:right;padding:6px 2px;border-top:1px solid var(--line)}.tecTab th:first-child,.tecTab td:first-child{text-align:left}
 /* modo fácil: letra maior, um passo por vez, botões grandes */
+@media(max-width:400px){html:not([data-modo="facil"]) nav.tabs button{font-size:10px;letter-spacing:-.1px;padding-left:0;padding-right:0;min-width:0}}
 nav.tabs .soFacil{display:none}html[data-modo="facil"] nav.tabs .soFacil{display:flex}html[data-modo="facil"] nav.tabs :is(.sbX,[data-tab="horas"],[data-tab="crono"],[data-tab="rotina"],[data-tab="grupo"]){display:none!important}
 html[data-modo="facil"] nav.tabs button{font-size:14px;min-height:60px}html[data-modo="facil"] nav.tabs svg{width:26px;height:26px}
 .mfMasc{background:none;border:0;padding:0;overflow:visible}.mfMasc .bal{grid-template-columns:1fr auto;align-items:center}.mfMasc .bal p{font-size:18px;line-height:1.35}
@@ -703,7 +706,7 @@ html[data-modo="facil"] nav.tabs button{font-size:14px;min-height:60px}html[data
 .mfAss{background:var(--accent-soft);border-radius:12px;padding:12px 14px;display:grid;gap:2px}.mfAss small{font-size:15px;color:var(--muted)}.mfAss b{font-size:20px;line-height:1.25}
 :is(main,#sheet) .mfGo.btn{min-height:58px;font-size:20px;font-weight:700;border-radius:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;white-space:normal}
 .mfFim.btn{background:#15803d;color:#fff}.mfFim svg{width:24px;height:24px}.mfPausa.lnk{font-size:16px;align-self:center;min-height:44px}
-.mfRel{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mfRel small{font-size:16px;color:var(--muted)}.mfSub summary{font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--gold)}.mfSub .subIt{font-size:17px}
+.mfRel{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mfRel small{font-size:16px;color:var(--muted)}.mfFora summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:18px}.mfSub summary{font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--gold)}.mfSub .subIt{font-size:17px}
 .mfTr{gap:0}.mfTr h2{margin-bottom:6px}.mfP{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}.mfP>svg{width:24px;height:24px;flex:none;color:var(--muted)}
 .mfB{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 20px var(--display);color:var(--muted)}.mfB svg{width:22px;height:22px}.mfP.at .mfB{border-color:var(--gold);background:var(--gold);color:#0a0a0a}.mfP.ok .mfB{border-color:#15803d;background:#15803d;color:#fff}.mfP.at>svg{color:var(--gold)}
 .mfPt{flex:1;min-width:0;display:grid}.mfPt b{font-size:18px}.mfPt small{font-size:15px;color:var(--muted);line-height:1.3}.mfP.ok .mfPt b{color:var(--muted)}
@@ -759,11 +762,10 @@ html[data-modo="facil"] .qsRes{font-size:20px;font-weight:600}html[data-modo="fa
   <a href="#" class="sbX soDesk" data-ir="rev" style="order:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Revisões</a>
   <a href="#" class="sbX soDesk" data-ir="fc" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
   <a href="#" class="sbX soDesk" data-ir="ls" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg>Lei seca</a>
-  <a href="#" class="sbX soDesk" data-ir="qs" style="order:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>Questões</a>
   <div class="sbProva soDesk" id="sbProva" hidden></div>
   <button role="tab" data-tab="hoje" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hoje</button>
   <button role="tab" data-tab="aulas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Aulas</button>
-  <button role="tab" class="soFacil" data-tab="treinar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Questões</button>
+  <button role="tab" data-tab="treinar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Questões</button>
   <button role="tab" class="soFacil" data-tab="mais" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</button>
   <button role="tab" data-tab="horas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Horas</button>
   <button role="tab" data-tab="crono" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 14l3-3 3 2 5-6"/></svg>Plano</button>
@@ -1365,6 +1367,7 @@ function abrirConquistas(){
   $("cFechar").onclick = closeDlg;
   const li = sh.querySelector(".lvhead .ins"); li.style.cursor = "pointer"; li.title = "Ver em 3D"; li.onclick = () => promo3D(meuJogo(), true);
 }
+let MIS_AB = false; // lista de missões aberta
 function missoes(){
   const t = today(), due = T.filter(x => { const n = nextRev(x[I_ID]); return n && n.d <= t; }).length;
   const novas = T.filter(x => (S.t[x[I_ID]]||{}).f === t).length, h = tmDay(t);
@@ -1377,7 +1380,8 @@ function missoes(){
   ];
   const folga = folgaHoje(); if (folga) it.forEach(x => { if (x[4]) x[2] = "opcional · " + x[2]; });
   const conta = it.filter(x => !(folga && x[4])), feitas = conta.filter(x => x[0]).length;
-  return `<section class="card missoes" id="secMissoes">${mascoteCard(feitas, conta.length)}<h2>Missões do dia ${feitas}/${conta.length}${folga ? ` <span class="pill">dia livre</span>` : ""}</h2>${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span>${x[0] || !T.length ? `<span class="t">${esc(x[1])}</span>` : `<button class="t mgo" data-ir="${x[3]}">${esc(x[1])}</button>`}<span class="x">${esc(x[2])}</span></div>`).join("")}</section>`;
+  const lista = `${it.map(x => `<div class="missao${x[0]?" ok":""}"><span class="ck">${x[0]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg>':""}</span>${x[0] || !T.length ? `<span class="t">${esc(x[1])}</span>` : `<button class="t mgo" data-ir="${x[3]}">${esc(x[1])}</button>`}<span class="x">${esc(x[2])}</span></div>`).join("")}`;
+  return `<section class="card missoes" id="secMissoes">${mascoteCard(feitas, conta.length)}${S.perfil ? `<details class="misDet"${MIS_AB ? " open" : ""}><summary><h2>Missões do dia ${feitas}/${conta.length}${folga ? ` <span class="pill">dia livre</span>` : ""}</h2><span class="muted">pontos de XP</span></summary>${lista}</details>` : `<h2>Missões do dia ${feitas}/${conta.length}${folga ? ` <span class="pill">dia livre</span>` : ""}</h2>${lista}`}</section>`;
 }
 
 
@@ -1545,17 +1549,6 @@ function dicaDom(x){
   return d >= 2 ? `<div class="muted" style="color:var(--ok)">Você já tem base nesta matéria: leia seu resumo e vá direto ao caderno de questões.</div>`
                : `<div class="muted" style="color:var(--bad)">Tópico em vermelho: vá à teoria (PDF ou videoaula) e crie seu resumo antes das questões.</div>`;
 }
-function diasUteisAte(fim){ if (!S.perfil) return 0; let n = 0; for (let d = today(); d <= fim; d = add(d,1)) if (S.perfil.dias.includes(parse(d).getDay())) n++; return n; }
-function provaCard(){
-  const pf = S.perfil; if (!pf || !pf.prova) return "";
-  const t = today(), dias = Math.round((parse(pf.prova) - parse(t)) / 86400000);
-  if (dias < 0) return "";
-  const faltam = T.filter(x => !(S.t[x[I_ID]]||{}).f).length, du = Math.max(1, diasUteisAte(pf.prova));
-  const ritmo = faltam / du;
-  return `<section class="card"><h2>${dias === 0 ? "A prova é hoje" : dias === 1 ? "Falta 1 dia para a prova" : `Faltam ${dias} dias para a prova`}</h2>
-    <div class="kv"><b>Prova</b><span>${br(pf.prova)}/${pf.prova.slice(0,4)}${pf.semEdital ? " (previsão)" : ""}</span><b>Aulas a estudar</b><span>${faltam} de ${T.length}</span><b>Ritmo</b><span>${!faltam ? "edital fechado: só revisões, cadernos e simulados" : dias <= 1 ? "só revisões leves, caderno de erros e descanso" : ritmo < .05 ? "menos de 0,1 aula por dia de estudo: dá para fechar o edital com folga para revisar" : ritmo <= 2 ? `${ritmo.toFixed(1).replace(".",",")} aula${ritmo >= 1.95 ? "s" : ""} por dia de estudo: dá para fechar o edital com folga para revisar` : `${ritmo.toFixed(1).replace(".",",")} aulas por dia de estudo: aperte o ritmo ou aumente as horas no diagnóstico`}</span><b>Seu nível</b><span>${NIVEIS[pf.nivel].nome} · ${pf.horas}h por dia, ${pf.dias.length} dia${pf.dias.length === 1 ? "" : "s"} por semana</span></div></section>`;
-}
-
 /* ---------- questionário de diagnóstico ---------- */
 let QZ = null;
 function abrirDiagnostico(){
@@ -1748,7 +1741,7 @@ function formQuestoes(id, m, a){
     ${id === "qx" ? `<label class="f" for="qxM" style="flex:2;min-width:150px">Matéria<select id="qxM" class="tmSel">${Object.keys(MAT).map(k => `<option value="${k}"${m===k?" selected":""}>${esc(nomeAtiv(k))}</option>`).join("")}</select></label>
     <label class="f" for="qxA" style="flex:1 1 100%">Assunto<select id="qxA" class="tmSel"><option value="">Vários assuntos</option>${T.filter(x => x[I_MAT] === m).map(x => `<option value="${x[I_ID]}"${a===x[I_ID]?" selected":""}>${esc(nomeAssunto(x[I_ID], false))}</option>`).join("")}</select></label>` : ""}
     <button class="btn small" data-qreg="${id}" style="height:44px">Registrar</button></div>
-    <div class="muted" style="font-size:13px">Lance o resultado de cada caderno ao terminar. Os acertos e erros aparecem na aba Horas.</div></div>`;
+    <div class="muted" style="font-size:13px">Lance o resultado de cada caderno ao terminar. Os acertos e erros entram no seu desempenho, na aba Questões.</div></div>`;
 }
 function regQuestoes(m, ac, er, a){
   const d = today(), q = (S.q = S.q || {}); (q[d] = q[d] || []).push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), m: m || "_varias", a: a || "", ac, er});
@@ -1768,18 +1761,19 @@ function somaFlash(de, ate){
     for (const k in lm){ if (k.startsWith("dk:")) continue; const o = (por[k] = por[k] || {n:0, ok:0}); o.n += lm[k][0]; o.ok += lm[k][1]; n += lm[k][0]; ok += lm[k][1]; } }
   return {por, n, ok};
 }
+let FC_PER = "30"; // desempenho dos flashcards, dentro de "Meus baralhos"
 function cardFlash(){
-  const [de, ate] = periodoHP(), F = somaFlash(de, ate), todos = fcTodos(), vistos = todos.filter(c => c.rp), dom = vistos.filter(c => (c.iv || 0) >= 21);
+  const de = FC_PER === "tudo" ? "0000-01-01" : add(today(), 1 - Number(FC_PER)), ate = today(), F = somaFlash(de, ate), todos = fcTodos(), vistos = todos.filter(c => c.rp), dom = vistos.filter(c => (c.iv || 0) >= 21);
   const Q = somaQuestoes(de, ate);
   const linhas = Object.keys(F.por).sort((a,b) => F.por[b].n - F.por[a].n).map(k => { const o = F.por[k], p = o.n ? o.ok/o.n*100 : 0, q = Q.por[k], pq = q && (q.ac+q.er) ? Math.round(q.ac/(q.ac+q.er)*100) : null;
     const vm = vistos.filter(c => c.m === k), dm = vm.filter(c => (c.iv||0) >= 21).length;
     return `<div class="qrow"><span class="pz-n">${esc(k === "_g" ? "Geral" : nomeAtiv(k))}</span><span class="pz-v"><b class="qok">${o.ok}</b> certos · <b class="qerr">${o.n - o.ok}</b> errados · <b>${p.toFixed(0)}%</b>${pq !== null ? ` · questões ${pq}%` : ""}</span>
       <span class="qbar" role="img" aria-label="${p.toFixed(0)}% de acerto nos flashcards"><i class="ok" style="width:${p.toFixed(1)}%"></i><i class="er" style="width:${(100-p).toFixed(1)}%"></i></span></div>
       <div class="pz-sub"><span>Cartões dominados (intervalo de 21 dias ou mais)</span><span>${dm} de ${vm.length}</span></div>`; }).join("");
-  return `<section class="card"><h2>Flashcards resolvidos</h2>
-    <div class="muted" style="font-size:13px">${HP.per === "total" ? "Todo o período" : br(de) + (de !== ate ? " a " + br(ate) : "")} · mesmo período do gráfico</div>
+  return `<div id="fbDes"><h3 style="margin:14px 0 4px">Seu desempenho</h3>
+    <div class="chips" role="group" aria-label="Período">${[["7","7 dias"],["30","30 dias"],["tudo","Total"]].map(([v,l]) => `<button class="chip" data-fcper="${v}" aria-pressed="${FC_PER === v}">${l}</button>`).join("")}</div>
     <div class="qtiles"><div><b>${F.n}</b><span>resposta${F.n === 1 ? "" : "s"}</span></div><div><b class="qok">${F.ok}</b><span>acerto${F.ok === 1 ? "" : "s"} · ${F.n ? Math.round(100*F.ok/F.n) : 0}%</span></div><div><b>${dom.length}</b><span>${dom.length === 1 ? "dominado" : "dominados"} de ${vistos.length}</span></div></div>
-    ${linhas || `<div class="empty">Nenhum flashcard resolvido neste período. Ao terminar uma aula, o app oferece uma rodada de fixação do assunto.</div>`}</section>`;
+    ${linhas || `<div class="empty">Nenhum flashcard resolvido neste período. Ao terminar uma aula, o app oferece uma rodada de fixação do assunto.</div>`}</div>`;
 }
 function cardQuestoes(){
   const [de, ate] = periodoHP(), Q = somaQuestoes(de, ate), tot = Q.ac + Q.er, pct = n => tot ? (n/tot*100).toFixed(1).replace(".",",") + "%" : "–";
@@ -1788,15 +1782,37 @@ function cardQuestoes(){
     return `<div class="qrow"><span class="pz-n">${esc(nm(k))}</span><span class="pz-v"><b class="qok">${o.ac}</b> certa${o.ac === 1 ? "" : "s"} · <b class="qerr">${o.er}</b> errada${o.er === 1 ? "" : "s"} · <b>${p.toFixed(0)}%</b></span>
       <span class="qbar" role="img" aria-label="${p.toFixed(0)}% de acerto"><i class="ok" style="width:${p.toFixed(1)}%"></i><i class="er" style="width:${(100-p).toFixed(1)}%"></i></span></div>` +
       Object.keys(o.as).map(ka => { const z = o.as[ka], tz = z.ac + z.er; return `<div class="pz-sub"><span>${esc(ka === "_v" ? "Vários assuntos" : nomeAssunto(ka, false))}</span><span><b class="qok">${z.ac}</b> / <b class="qerr">${z.er}</b> · ${tz ? Math.round(z.ac/tz*100) : 0}%</span></div>`; }).join(""); }).join("");
-  return `<section class="card" id="secQ"><h2>Questões resolvidas</h2>
-    <div class="muted" style="font-size:13px">${HP.per === "total" ? "Todo o período" : br(de) + (de !== ate ? " a " + br(ate) : "")} · mesmo período do gráfico acima</div>
+  return `<section class="card" id="secQd"><h2>Seu desempenho</h2>${perCtl()}
+    <div class="muted" style="font-size:13px">${HP.per === "total" ? "Todo o período" : br(de) + (de !== ate ? " a " + br(ate) : "")}</div>
     <div class="qtiles"><div><b>${tot}</b><span>${tot === 1 ? "questão" : "questões"}</span></div><div><b class="qok">${Q.ac}</b><span>acerto${Q.ac === 1 ? "" : "s"} · ${pct(Q.ac)}</span></div><div><b class="qerr">${Q.er}</b><span>erro${Q.er === 1 ? "" : "s"} · ${pct(Q.er)}</span></div></div>
-    ${linhas || `<div class="empty">Nenhuma questão registrada neste período.</div>`}
-    <h3 style="margin:6px 0 0;font-size:15px">Registrar resultado</h3>${formQuestoes("qx", QXM || (S.tm.cur||{}).qm || matsAulaNova()[0] || Object.keys(MAT)[0], QXA)}${tecConvite()}</section>`;
+    ${linhas || `<div class="empty">Nenhuma questão registrada neste período.</div>`}</section>`;
+}
+
+/* aba Questões: treino, resultado dos cadernos, desempenho e filtros. Nada de horas aqui */
+function filtrosCad(){
+  return `<section class="card"><h2>Filtros do caderno de questões</h2><div class="kv">
+    <b>Assunto</b><span>Os itens do edital da aula (um caderno por aula)</span>
+    <b>Banca</b><span>${esc(CONC[cargoAtual()].banca)}</span>
+    <b>Ano</b><span>Últimos 5 anos; depois, os 5 anteriores</span>
+    <b>Excluir</b><span>Desatualizadas e anuladas, sempre</span>
+    <b>Meta</b><span>90% só ao refazer as erradas, depois da revisão de 30 dias</span></div></section>`;
+}
+const cardRegistra = () => `<section class="card" id="secQ"><h2>Registrar resultado</h2>${formQuestoes("qx", QXM || (S.tm.cur||{}).qm || matsAulaNova()[0] || Object.keys(MAT)[0], QXA)}${tecConvite()}</section>`;
+function vQuestoes(){
+  return qsCardHoje() + cardRegistra() + cardQuestoes() + filtrosCad() + `<section class="card"><h2>Apagar questões registradas</h2><div class="muted">Apaga os acertos e erros registrados no período escolhido. Suas horas não mudam. Não dá para desfazer.</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="f" for="zqP" style="flex:1;min-width:150px">Período<select id="zqP" class="tmSel"><option value="dia">Hoje</option><option value="semana">Esta semana</option><option value="mes">Este mês</option><option value="total">Todas as questões</option></select></label>
+    <button class="btn small danger" id="zqGo" style="height:44px">Apagar questões</button></div></section>`;
+}
+/* escolha do período, igual em Horas e em Questões */
+function perCtl(){
+  const [de, ate] = periodoHP(), pers = [["dia","Dia"],["semana","Semana"],["mes","Mês"],["ano","Ano"],["total","Total"],["custom","Personalizar"]];
+  return `<div class="chips" role="group" aria-label="Período">${pers.map(([v,l]) => `<button class="chip" data-hpp="${v}" aria-pressed="${HP.per===v}">${l}</button>`).join("")}</div>
+    ${HP.per === "custom" ? `<div class="row"><label class="f" for="hpDe" style="flex:1">De<input type="date" id="hpDe" value="${de}"></label><label class="f" for="hpAte" style="flex:1">Até<input type="date" id="hpAte" value="${ate}"></label></div>` : ""}`;
 }
 
 /* ---------- gráfico "Todas as atividades" (aba Horas) ---------- */
 let HP = {modo:"cont", per:"semana", m:"", de:"", ate:""};
+function perZera(per){ const t = today(), x = parse(t); return per === "dia" ? [t, t] : per === "semana" ? [weekStart(t), add(weekStart(t), 6)] : per === "mes" ? [iso(new Date(x.getFullYear(), x.getMonth(), 1)), iso(new Date(x.getFullYear(), x.getMonth()+1, 0))] : ["0000-01-01", "9999-12-31"]; }
 function periodoHP(){
   const t = today(), x = parse(t);
   if (HP.per === "dia") return [t, t];
@@ -1840,12 +1856,10 @@ function grafAtiv(){
   if (outros) fatias.push({k:"_outros", v:outros, nome:"Outros", cor:"var(--s-outros)"});
   if (raw._sem) fatias.push({k:"_sem", v:raw._sem, nome:"Sem matéria definida", cor:"var(--s-sem)"});
   const total = fatias.reduce((a,f) => a + f.v, 0);
-  const pers = [["dia","Dia"],["semana","Semana"],["mes","Mês"],["ano","Ano"],["total","Total"],["custom","Personalizar"]];
   let h = `<section class="card viz"><h2>Todas as atividades</h2>
     <div class="chips" role="group" aria-label="Agrupar por"><button class="chip" data-hpm="mat" aria-pressed="${HP.modo==="mat"}">Matérias</button><button class="chip" data-hpm="cont" aria-pressed="${HP.modo==="cont"}">Matéria e assunto</button></div>
     ${HP.modo === "cont" ? `<label class="f" for="hpMat">Filtrar matéria<select id="hpMat" class="tmSel"><option value="">Todas as matérias</option>${Object.keys(MAT).map(m => `<option value="${m}"${HP.m===m?" selected":""}>${esc(nomeAtiv(m))}</option>`).join("")}</select></label>` : ""}
-    <div class="chips" role="group" aria-label="Período">${pers.map(([v,l]) => `<button class="chip" data-hpp="${v}" aria-pressed="${HP.per===v}">${l}</button>`).join("")}</div>
-    ${HP.per === "custom" ? `<div class="row"><label class="f" for="hpDe" style="flex:1">De<input type="date" id="hpDe" value="${de}"></label><label class="f" for="hpAte" style="flex:1">Até<input type="date" id="hpAte" value="${ate}"></label></div>` : ""}`;
+    ${perCtl()}`;
   if (!total){ return h + `<div class="empty">${HP.modo === "cont" ? "Ainda não há tempo registrado por assunto neste período. No cronômetro, escolha a matéria e o assunto antes de iniciar." : "Nenhum tempo registrado neste período. No cronômetro, escolha a matéria antes de iniciar."}</div></section>`; }
   // rosca: fatias com 2px de folga na cor da superfície
   const R = 80, r = 50, cx = 100, cy = 100; let a0 = -Math.PI/2, arcos = "";
@@ -1884,7 +1898,7 @@ function timerCard(full){
 }
 function vHoras(){
   const t = today();
-  let h = timerCard(true) + grafAtiv() + cardQuestoes() + cardFlash();
+  let h = timerCard(true) + grafAtiv();
   const ws = weekStart(t);
   h += `<section class="card"><h2>Esta semana</h2>`;
   const dn = ["seg","ter","qua","qui","sex","sáb","dom"];
@@ -1903,8 +1917,7 @@ function vHoras(){
     <button class="btn small" id="mhGo" style="align-self:flex-start">Lançar</button></section>
   <section class="card"><h2>Zerar horas</h2><div class="muted">Apaga o tempo registrado no período escolhido (inclusive o cronômetro em andamento). Não dá para desfazer.</div>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="f" for="zrP" style="flex:1;min-width:150px">Período<select id="zrP" class="tmSel"><option value="dia">Hoje</option><option value="semana">Esta semana</option><option value="mes">Este mês</option><option value="total">Todas as horas</option></select></label>
-    <button class="btn small danger" id="zrGo" style="height:44px">Zerar horas</button></div>
-    <label class="chk" style="color:inherit"><input type="checkbox" id="zrQ"> Apagar também as questões registradas no período</label></section>`;
+    <button class="btn small danger" id="zrGo" style="height:44px">Zerar horas</button></div></section>`;
   return h;
 }
 function tickTimer(){
@@ -1980,19 +1993,23 @@ function semanaCard(w, P, agora){
   return `<div class="week${agora?" now":""}"><label class="wkCk"><input type="checkbox" data-week="P${w.ini}" ${S.w["P"+w.ini]?"checked":""} aria-label="Semana ${w.n} feita"></label>
     <div class="txt"><div><span class="wk">S${w.n}</span> <b>${br(w.ini)} a ${br(w.fim)}</b> · ${esc(z.tit)}</div><div>${esc(z.txt)}</div></div></div>`;
 }
+function cardBlocos(){
+  return `<section class="card"><h2>Seus blocos</h2><div class="kv">${blocosOrd().map(b => `<b>Bloco ${b}</b><span>${[...new Set(grupos().filter(g => blocoDe([0,g.m,0,0,g.ob])===b).map(g => esc(gNome(g))))].join(" · ")}</span>`).join("")}</div>
+    <div class="muted">Montados pelo seu diagnóstico (nível ${NIVEIS[S.perfil.nivel].nome}). ${matLivre() ? "As aulas novas vêm das matérias que você escolheu na aba Hoje, sem limite de bloco." : "Nos dias de estudo, o app reveza as matérias do bloco atual."} Refaça o diagnóstico em Minha conta.</div></section>`;
+}
 function vPlano(boasVindas){
   const P = planoSemanal(), pf = S.perfil, C = CONC[cargoAtual()];
   if (!P) return `<section class="card"><h2>Seu plano</h2><div class="muted">${pf ? !pf.prova ? "Falta a data da prova. Informe no diagnóstico a data ou uma previsão para ver o plano semana a semana." : pf.prova === today() ? "A prova é hoje. Confie no que você estudou e boa prova!" : "A data da prova já passou. Atualize a data no diagnóstico." : "Faça o diagnóstico para montar o seu plano até a prova."}</div><div class="row"><button class="btn small" id="plDiag">${pf ? "Refazer diagnóstico" : "Fazer diagnóstico"}</button></div></section>`;
   const sem = P.sem.length, ok = !P.sobra;
   let h = boasVindas ? `<section class="card destaque"><h2>Seu plano está pronto</h2><div>Montado pelo seu diagnóstico para o ${esc(C.nome)}, semana a semana até a prova. Comece hoje pelo Bloco ${esc(currentBlock()||"I")} na aba Hoje.</div><div class="row"><button class="btn small" id="plHoje">Começar hoje</button></div></section>` : "";
   h += `<section class="card"><h2>Seu plano até a prova</h2><div class="kv"><b>Concurso</b><span>${esc(C.nome)}</span><b>Edital</b><span>${esc(C.edital.replace("Edital-base: ",""))}</span>
-    <b>Prova</b><span>${br(pf.prova)}/${pf.prova.slice(0,4)}${pf.semEdital ? " (previsão)" : ""} · ${sem} semana${sem>1?"s":""}</span>
+    <b>Prova</b><span>${br(pf.prova)}/${pf.prova.slice(0,4)}${pf.semEdital ? " (previsão)" : ""} · ${sem} semana${sem>1?"s":""} · ${(d => d === 1 ? "falta 1 dia" : "faltam " + d + " dias")(Math.round((parse(pf.prova) - parse(today())) / 864e5))}</span>
     <b>Ritmo</b><span>${P.pd} aula${P.pd>1?"s":""} nova${P.pd>1?"s":""} por dia de estudo (máximo de ${MAX_DIA}) · ${pf.dias.length} dia${pf.dias.length === 1 ? "" : "s"} por semana</span>
     <b>Aulas</b><span>${P.N} a estudar de ${T.length}${(pf.fora||[]).length ? ` · ${pf.fora.length} tirada${pf.fora.length > 1 ? "s" : ""} por você no edital` : ""}</span></div>${mpdCtl()}
     ${ok && !P.N ? `<div class="muted">Edital fechado. Até a prova: revisão geral, cadernos e simulados.</div>` : ok ? `<div class="muted">O edital fecha por volta de ${br(P.fimEdital)}; o tempo que sobra até a prova fica para revisão geral e simulados.</div>`
          : `<div class="alert on bad">Neste ritmo ${P.sobra === 1 ? "fica 1 aula" : "ficam " + P.sobra + " aulas"} sem estudar até a prova. Fechar o edital pede ${P.precisa.toFixed(1).replace(".",",")} aulas por dia de estudo${P.precisa > MAX_DIA ? ", acima do limite de " + MAX_DIA + ": aumente os dias de estudo ou ajuste a data da prova" : ": aumente as horas ou os dias no diagnóstico"}.</div><div class="row"><button class="btn small ghost" id="plDiag">Ajustar diagnóstico</button></div>`}</section>`;
   const t = today();
-  h += cardCurso();
+  h += cardBlocos();
   h += `<section class="card"><h2>Semana a semana</h2>` + P.sem.map(w => semanaCard(w, P, w.ini <= t && t <= w.fim)).join("") + `</section>`;
   return h;
 }
@@ -2186,7 +2203,7 @@ function fcCardHoje(){
     <div class="muted">${todos.length ? `${fila.length ? `<b>${fila.length}</b> para revisar hoje` : "Nada para revisar agora"} · ${todos.length} cart${todos.length === 1 ? "ão" : "ões"} no total${l.n ? ` · hoje: ${l.n} revisado${l.n === 1 ? "" : "s"}, ${Math.round(100 * l.ok / l.n)}% de acerto` : ""}` : "Crie cartões de pergunta e resposta para fixar o que estudou. O app traz cada cartão de volta no dia certo, como no Anki."}</div>
     ${pend.length ? `<div class="fcAula" style="margin-top:8px"><b>Fixação pendente</b>${pend.map(a => `<div class="row" style="justify-content:space-between;gap:8px"><span class="muted">${esc(byId(a)[I_TIT])}</span><button class="btn small" data-fcpend="${a}">Resolver</button></div>`).join("")}</div>` : ""}
     ${(() => { const e = fcEstudadas(1)[0]; return e ? `<div class="fcAula" style="margin-top:8px"><b>Do assunto que você estudou</b><div class="row" style="justify-content:space-between;gap:8px"><span class="muted">${esc(nomeAtiv(e.x[I_MAT]))} · ${esc(e.x[I_TIT])}</span><button class="btn small" data-fcass="${e.id}">Revisar</button></div></div>` : ""; })()}
-    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${fila.length ? `<button class="btn small" id="fcRev">Revisar agora (${fila.length})</button>` : ""}<button class="btn small ghost" id="fcNovo">Criar cartão</button><button class="btn small ghost" id="fcBar">Meus baralhos</button></div></section>`;
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${fila.length ? `<button class="btn small" id="fcRev">Revisar agora (${fila.length})</button>` : ""}<button class="btn small ghost" id="fcNovo">Criar cartão</button><button class="btn small ghost" id="fcBar">Baralhos e desempenho</button></div></section>`;
 }
 function fcBindHoje(v){
   const r = v.querySelector("#fcRev"); if (r) r.onclick = () => fcRevisar();
@@ -2318,7 +2335,7 @@ function qsCardHoje(){
     <div class="muted">${tot ? `${n} resposta${n === 1 ? "" : "s"} · ${Math.round(100 * ac / Math.max(1, n))}% de acerto${dev ? ` · <b>${dev}</b> para refazer hoje` : ""}` : "Questões de certo ou errado por assunto. Errou, recebe na hora o ponto da lei, a pegadinha e um macete."}</div>
     ${fr.length ? `<div class="qsFr"><b>Seus 3 assuntos mais difíceis</b>${fr.map(f => `<button class="qsFrB" data-qstop="${esc(f.k)}"><span>${esc(nomeAtiv(f.m))} · ${esc(f.t)}</span><small>${Math.round(100 * f.tx)}% de erro em ${f.n}</small></button>`).join("")}</div>` : ""}
     ${e ? `<div class="fcAula" style="margin-top:8px"><b>Do assunto que você estudou</b><div class="row" style="justify-content:space-between;gap:8px"><span class="muted">${esc(nomeAtiv(e.x[I_MAT]))} · ${esc(e.x[I_TIT])}</span><button class="btn small" data-qsaula="${e.id}">Treinar</button></div></div>` : ""}
-    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn small ghost" id="lsAbre">📖 Lei seca</button>${dev || fr.length ? `<button class="btn small" id="qsRef">Reforço${dev ? ` (${dev})` : ""}</button>` : ""}${bs.map(b => `<button class="btn small ghost" data-qsmat="${qsMat(b)}">${esc(nomeAtiv(qsMat(b)))}</button>`).join("")}</div></section>`;
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${dev || fr.length ? `<button class="btn small" id="qsRef">Reforço${dev ? ` (${dev})` : ""}</button>` : ""}${bs.map(b => `<button class="btn small ghost" data-qsmat="${qsMat(b)}">${esc(nomeAtiv(qsMat(b)))}</button>`).join("")}</div></section>`;
 }
 function qsBind(v){
   const r = v.querySelector("#qsRef"); if (r) r.onclick = () => qsSessao("reforco", null, "Reforço");
@@ -2647,6 +2664,7 @@ function fcBaralhos(){
       return `<div class="item"><div class="txt"><div class="tt">${esc(nomeG(k))}</div><div class="muted">${cs.length} cart${cs.length === 1 ? "ão" : "ões"} · ${cs.filter(c => !c.rp).length} novo${cs.filter(c => !c.rp).length === 1 ? "" : "s"} · acerto ${acerto(k)}</div></div>
         <div class="row" style="gap:6px">${due ? `<button class="btn small" data-fbrev="${k}">Revisar ${due}</button>` : `<span class="pill done">em dia</span>`}${k.startsWith("dk:") ? "" : `<button class="btn small ghost" data-fbver="${k}">Ver</button>`}</div></div>`; }).join("")}</div>` : `<div class="empty">Nenhum cartão ainda. Crie o primeiro, ative um baralho pronto ou importe um do Anki.</div>`}
     ${(() => { const es = fcEstudadas(8); return es.length ? `<h3 style="margin:14px 0 4px">Por assunto estudado</h3><div class="muted">Os cartões ligados a cada aula que você estudou nas últimas semanas, mesmo os que ainda não venceram.</div><div class="fcBars">${fcAssuntosHtml(es)}</div>` : ""; })()}
+    ${cardFlash()}
     <h3 style="margin:14px 0 4px">Baralhos prontos</h3><div class="muted">Cartões de lei seca e conceitos, com a fonte de cada um, filtrados pelo edital do seu concurso. Os novos entram aos poucos (até ${FC_NOVOS_DIA} por dia, somando todos).</div>
     <div id="fbProntos" class="fcBars"><div class="muted">Carregando…</div></div>
     <button class="btn ghost" id="fbFecha">Fechar</button>`;
@@ -2657,6 +2675,7 @@ function fcBaralhos(){
     box.querySelectorAll("[data-fbdes]").forEach(b => b.onclick = () => { if (b.dataset.ok !== "1"){ b.dataset.ok = "1"; b.textContent = "Toque de novo"; return; } fcS().dk[b.dataset.fbdes] = 0; save(); toast("Baralho desativado. Seu progresso fica guardado"); fcBaralhos(); });
   });
   $("dlg").classList.add("open");
+  const desLiga = () => sh.querySelectorAll("[data-fcper]").forEach(b => b.onclick = () => { FC_PER = b.dataset.fcper; sh.querySelector("#fbDes").outerHTML = cardFlash(); desLiga(); }); desLiga();
   sh.querySelector("#fbNovo").onclick = () => fcEditar(null, {}, fcBaralhos);
   sh.querySelector("#fbImp").onclick = fcImportar;
   sh.querySelector("#fbFecha").onclick = () => { closeDlgQuiet(); render(); };
@@ -2741,7 +2760,7 @@ function painelHoje(){
     for (const x of revHoje) linhas.push({tipo: "Revisão", cls: "rv", mat: SHORT[x[I_MAT]] || MAT[x[I_MAT]] || x[I_MAT], ass: x[I_AULA] + " · " + x[I_TIT], st: "Feita", stc: "ok", alvo: "secRev"});
     for (const x of novasHoje) linhas.push({tipo: "Teoria", cls: "te", mat: SHORT[x[I_MAT]] || MAT[x[I_MAT]] || x[I_MAT], ass: x[I_AULA] + " · " + x[I_TIT], st: "Feita", stc: "ok", alvo: "secAula"});
     for (const x of prox){ const p = subProg(x); linhas.push({tipo: "Teoria", cls: "te", mat: SHORT[x[I_MAT]] || MAT[x[I_MAT]] || x[I_MAT], ass: x[I_AULA] + " · " + x[I_TIT] + (p ? ` · ${p.n}/${p.t} ${subLista(x).fonte.startsWith("aula do ") ? "vídeos" : "subtítulos"}` : ""), st: p && p.n ? "Em andamento" : "A fazer", stc: p && p.n ? "and" : "", alvo: "secAula"}); }
-    linhas.push({tipo: "Questões", cls: "qs", mat: "Caderno do dia", ass: qN ? `${qN} ${qN === 1 ? "questão registrada" : "questões registradas"} hoje` : "Registre o caderno de questões das aulas", st: qN ? "Feita" : "A fazer", stc: qN ? "ok" : "", alvo: "tab:horas:secQ"});
+    linhas.push({tipo: "Questões", cls: "qs", mat: "Caderno do dia", ass: qN ? `${qN} ${qN === 1 ? "questão registrada" : "questões registradas"} hoje` : "Registre o caderno de questões das aulas", st: qN ? "Feita" : "A fazer", stc: qN ? "ok" : "", alvo: "tab:treinar:secQ"});
     linhas.push({tipo: "Flashcards", cls: "fc", mat: "Todas", ass: fila ? `${fila} ${fila === 1 ? "cartão" : "cartões"} para revisar` : fcFeitos ? `${fcFeitos} revisado${fcFeitos === 1 ? "" : "s"} hoje` : "Nenhum cartão para hoje", st: fila ? "A fazer" : fcFeitos ? "Feita" : "Em dia", stc: fila ? "" : "ok", alvo: "secFc"});
     const feitas = linhas.filter(l => l.stc === "ok").length;
     const hh = tmDay(t);
@@ -2750,12 +2769,6 @@ function painelHoje(){
     const missN = [!due.length, novasHoje.length >= 1, novasHoje.length >= 2, hh >= 1800, hh >= META_DIA].filter(Boolean).length;
     const seq = ($("pStreakN") || {}).textContent || "0", xp = ($("pXp") || {}).textContent || "";
     const nRv = due.length + revHoje.length, resumo = b && folgaHoje() ? `Hoje é dia livre: aulas opcionais, ${nRv ? nRv + (nRv === 1 ? " revisão" : " revisões") + " para fazer" : "nenhuma revisão pendente"}.` : b ? `${matLivre() ? "Suas matérias" : "Bloco " + b} · hoje: ${prox.length + novasHoje.length} aula${prox.length + novasHoje.length === 1 ? "" : "s"} nova${prox.length + novasHoje.length === 1 ? "" : "s"}, ${nRv ? nRv + (nRv === 1 ? " revisão" : " revisões") : "nenhuma revisão"} e o caderno de questões.` : "Edital fechado: revisões, cadernos e simulados.";
-    // edital resumido e próximas revisões
-    let edH = ""; try { const E = edEstrutura(), qa = edQ(), cg = cargoAtual();
-      const ms = E.map(mm => { let f = 0, a = 0; for (const it of mm.its){ const e = edItem(it, cg + "|" + mm.k + "|" + it.n, qa); if (e.pdf || e.vidOk) f++; else if (e.feitas) a++; } return {nome: mm.nome, k: mm.k, f, a, n: mm.its.length}; });
-      ms.sort((x, y) => ((y.f + y.a > 0) - (x.f + x.a > 0)) || ((PESO && PESO[y.k] || 0) - (PESO && PESO[x.k] || 0)));
-      edH = ms.slice(0, 5).map(x => `<div class="pnEd"><div><span>${esc(x.nome)}</span><span class="muted">${x.f}/${x.n}${x.a ? ` · ${x.a} em andamento` : ""}</span></div><div class="pnBar fina"><i style="width:${pc(x.f, x.n)}%;${x.f ? "" : "min-width:" + (x.a ? "4px" : "0")}"></i></div></div>`).join("");
-    } catch(e){}
     const proxRev = []; for (const x of T){ const r = revs(x[I_ID]); if (!r) continue; for (const v of r) if (!v.ok && v.d > t){ proxRev.push({x, v}); break; } }
     proxRev.sort((a, b2) => a.v.d < b2.v.d ? -1 : 1);
     return `<section class="pnl">
@@ -2775,7 +2788,6 @@ function painelHoje(){
         ${linhas.map(l => `<button class="pnL${l.stc === "ok" ? " ok" : ""}" data-pnir="${l.alvo}"><span class="pnCk" aria-hidden="true">${l.stc === "ok" ? "✓" : ""}</span><span class="pnTipo ${l.cls}">${esc(l.tipo)}</span><span class="pnMat">${esc(l.mat)}</span><span class="pnAss">${esc(l.ass)}</span><span class="pnTempo">${l.tempo}</span><span class="pnSt ${l.stc}">${l.st}</span></button>`).join("")}
       </div>
       <div class="pnLado">
-        ${edH ? `<div class="pnCx"><div class="pnLH"><h2>Edital verticalizado</h2><button class="lnk" id="pnEdital">Ver tudo</button></div>${edH}</div>` : ""}
         <div class="pnCx"><div class="pnLH"><h2>Próximas revisões</h2></div>${proxRev.length ? proxRev.slice(0, 4).map(o => `<div class="pnRv"><span>${label(o.x)} · ${o.v.n}</span><span class="muted">${br(o.v.d)}</span></div>`).join("") : `<div class="muted" style="font-size:14px">Conclua uma aula para agendar as revisões.</div>`}</div>
       </div></div></section>`;
   } catch(e){ console.warn("painel", e); return ""; }
@@ -2862,6 +2874,7 @@ function mascoteCard(feitas, total){
     <div class="mbt">${!d && s.bt ? `<button class="btn small" data-masc="${s.bt[1]}">${esc(s.bt[0])}</button>` : ""}${d ? `<button class="btn small ghost" id="mascVolta">Voltar</button>` : `<button class="lk" id="mascOk" data-k="${s.k}">Entendido</button>`}</div></div></div>`;
 }
 function mascBind(v){
+  const md = v.querySelector(".misDet"); if (md) md.ontoggle = () => { MIS_AB = md.open; };
   const im = v.querySelector("#mascImg"); if (im){ im.onclick = () => { MASC_N++; render(); }; if (im.dataset.cic) mascAnim(im, im.dataset.cic, im.closest(".calado") ? 94 : 124); }
   const vb = v.querySelector("#mascVolta"); if (vb) vb.onclick = () => { MASC_N = 0; render(); };
   const ok = v.querySelector("#mascOk"); if (ok) ok.onclick = () => { S.mascOk = {d: today(), k: ok.dataset.k}; save(); render(); };
@@ -2877,7 +2890,7 @@ function vHoje(){
   if (facil()) try { mfCarrega(); return vFacil(); } catch(e){ console.warn("modo fácil", e); } // qualquer falha: mostra a tela completa
   const t = today(), dt = new Date();
   const due = T.map(x => ({x, n: nextRev(x[I_ID])})).filter(o => o.n && o.n.d <= t).sort((a,b)=> a.n.d < b.n.d ? -1 : 1);
-  let h = (S.perfil && S.modo !== "completo" ? `<button class="mfAviso" id="mfLiga"><span>Muita coisa na tela? Veja um passo por vez.</span><b>Modo fácil</b></button>` : "") + missoes() + testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + provaCard() + waCard() + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
+  let h = (S.perfil && S.modo !== "completo" ? `<button class="mfAviso" id="mfLiga"><span>Muita coisa na tela? Veja um passo por vez.</span><b>Modo fácil</b></button>` : "") + missoes() + testeCard() + painelHoje() + `<div id="secTimer">${timerCard(false)}</div>` + `<section class="card" id="secRev"><h2>Revisões de hoje</h2><div class="muted">Faça antes de qualquer aula nova.${due.length ? " "+due.length+" pendente"+(due.length>1?"s":"")+"." : ""}</div>`;
   if (!due.length) h += `<div class="empty">Nenhuma revisão vencida. Pode ir direto para a aula nova.</div>`;
   for (const o of due){
     const late = o.n.d < t;
@@ -2885,7 +2898,7 @@ function vHoje(){
       <div style="margin-top:4px"><span class="pill ${late?"late":"due"}">Rev ${o.n.n}${late?" · desde "+br(o.n.d):""}</span> <span class="muted">${o.n.tipo} + flashcards da aula</span></div>${tecLink(o.x[I_MAT], "lnk")}${subHoje(o.x, true)}</div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:stretch"><button class="btn small" data-revfc="${o.x[I_ID]}">Revisar</button><button class="btn small ghost" data-rev="${o.x[I_ID]}" title="Marcar como feita sem os flashcards">Já fiz</button></div></div>`;
   }
-  h += `</section><div id="secFc">${fcCardHoje()}</div>${qsCardHoje()}`;
+  h += `</section><div id="secFc">${fcCardHoje()}</div>`;
 
   const b = currentBlock(), wd = dt.getDay(), fh = feitasHoje(), cheio = !regraLivre() && fh >= MAX_DIA;
   h += `<section class="card" id="secAula"><h2>Aula nova · ${WD[wd]}</h2>`;
@@ -2907,8 +2920,6 @@ function vHoje(){
   }
   h += `</section>`;
 
-  const P = planoSemanal(), w = P && P.sem.find(w => w.ini <= t && t <= w.fim);
-  if (w){ const z = semanaTxt(w, P); h += `<section class="card"><h2>Semana ${w.n} do plano · <span style="white-space:nowrap">${br(w.ini)} a ${br(w.fim)}</span></h2><div class="muted">${esc(z.tit)}</div><div>${esc(z.txt)}</div></section>`; }
   return h;
 }
 function curWeek(){ const t = today(); let cur = null; for (const w of WEEKS) if (w[1] <= t) cur = w; return cur; }
@@ -2918,7 +2929,7 @@ function vAulas(){
   if (fVis === "edital") return tg + vEdital();
   let h = tg + `<section class="card"><input type="search" id="busca" placeholder="${facil() ? "Buscar uma aula" : "Buscar aula, lei ou item do edital"}" value="${esc(fBusca)}" aria-label="Buscar aula">${facil() ? `<div class="muted" style="font-size:16px">Toque na matéria para ver as aulas dela.</div></section>` : `
     <div class="chips" role="group" aria-label="Filtrar por bloco">${["todos",...blocosOrd()].map(b=>`<button class="chip" data-bloco="${b}" aria-pressed="${fBloco===b}">${b==="todos"?"Todos":"Bloco "+b}</button>`).join("")}</div>
-    <div class="muted">${cargoAtual()==="cfo" ? `${plat() === "estrategia" ? "Aulas dos cursos PM-GO (Cadete) do Estratégia" : "Aulas na ordem do edital (estrutura do curso PM-GO Cadete)"} e, em Português, as unidades do material recomendado, na ordem de estudo. Toque numa aula para ver o material, marcar as revisões, o % de acerto e o "não domino".` : `Uma aula por tópico do edital, na ordem dos seus blocos. Edital: ${esc(CONC[cargoAtual()].edital.replace("Edital-base: ",""))}. Toque numa aula para marcar as revisões, o % de acerto e o "não domino".`}</div></section>`}`;
+    <div class="muted">${cargoAtual()==="cfo" ? `${plat() === "estrategia" ? "Aulas dos cursos PM-GO (Cadete) do Estratégia" : "Aulas na ordem do edital (estrutura do curso PM-GO Cadete)"} e, em Português, as unidades do material recomendado, na ordem de estudo. Toque numa aula para ver o material, marcar as revisões, o % de acerto e o "não domino".` : `Uma aula por tópico do edital, na ordem dos seus blocos. Edital: ${esc(CONC[cargoAtual()].edital.replace("Edital-base: ",""))}. Toque numa aula para marcar as revisões, o % de acerto e o "não domino".`}</div><div class="row"><button class="btn small ghost" id="lsAbre">📖 Ler a lei seca</button></div></section>`}`;
   if (facil()) fBloco = "todos";
   const q = fBusca.trim().toLowerCase();
   const groups = [];
@@ -2939,6 +2950,7 @@ function vAulas(){
     }
     h += `</div></details>`;
   }
+  if (S.perfil && !facil()) h += cardCurso();
   return h;
 }
 
@@ -3045,34 +3057,18 @@ function vCrono(){
 
 function vRotina(){
   return `<section class="card"><h2>O dia de ${META_DIA/3600} hora${META_DIA===3600?"":"s"}</h2><ol class="steps">
-    <li><b>Revisões do dia</b>${META_DIA === 14400 ? " (~1h, cresce até ~2h)" : ""}. Rev 48h: monte o caderno de questões da aula ${plat() === "gran" ? "no Gran Questões (ou no TEC Concursos)" : plat() === "estrategia" ? "no Sistema de Questões do Estratégia (ou no TEC Concursos)" : "no seu sistema de questões (TEC Concursos, QConcursos…)"} e resolva tudo, copiando erros e dúvidas com o comentário para o caderno de erros. Rev 7 e 30 dias: releia o caderno de erros e o resumo${plat() === "estrategia" ? ", ou o Passo Estratégico da matéria" : ""}.</li>
+    <li><b>Revisões do dia</b>${META_DIA === 14400 ? " (~1h, cresce até ~2h)" : ""}. Rev 48h: monte o caderno de questões da aula ${plat() === "gran" ? "no Gran Questões (ou no TEC Concursos)" : plat() === "estrategia" ? "no Sistema de Questões do Estratégia (ou no TEC Concursos)" : "no seu sistema de questões (TEC Concursos, QConcursos…)"} e resolva tudo, copiando erros e dúvidas com o comentário para o caderno de erros (os filtros estão na aba Questões). Rev 7 e 30 dias: releia o caderno de erros e o resumo${plat() === "estrategia" ? ", ou o Passo Estratégico da matéria" : ""}.</li>
     <li><b>Aula nova${porDiaPlano() > 1 ? ", matéria A" : ""}</b>${META_DIA === 14400 ? " (~1h15)" : ""}. PDF ou videoaula acelerada${cargoAtual()==="cfo" ? " (em Português, o material de cada unidade)" : ""}, resumo curto pensando em como cai na prova, lei seca nas matérias jurídicas. Terminou a aula: toque em "Terminei" e as revisões entram na agenda.</li>
     ${porDiaPlano() > 1 ? `<li><b>Aula nova, matéria B</b>${META_DIA === 14400 ? " (~1h15)" : ""}. Mesmo processo.</li>` : ""}
     <li><b>Fechamento</b> (10 min). O que ficou pela metade é a primeira coisa de amanhã.</li>
     <li><b>Sexta</b> (+15 min). Planeje a semana seguinte na aba Plano.</li></ol>
     <div class="muted">Se as revisões tomarem todo o seu tempo, não comece aula nova naquele dia. Pausas não contam como horas líquidas.</div></section>
-  <section class="card"><h2>Filtros do caderno de questões</h2><div class="kv">
-    <b>Assunto</b><span>Os itens do edital da aula (um caderno por aula)</span>
-    <b>Banca</b><span>${esc(CONC[cargoAtual()].banca)}</span>
-    <b>Ano</b><span>Últimos 5 anos; depois, os 5 anteriores</span>
-    <b>Excluir</b><span>Desatualizadas e anuladas, sempre</span>
-    <b>Meta</b><span>90% só ao refazer as erradas, depois da revisão de 30 dias</span></div></section>
-  ${S.perfil ? `<section class="card"><h2>Seus blocos</h2><div class="kv">${blocosOrd().map(b => `<b>Bloco ${b}</b><span>${[...new Set(grupos().filter(g => blocoDe([0,g.m,0,0,g.ob])===b).map(g => esc(gNome(g))))].join(" · ")}</span>`).join("")}</div>
-    <div class="muted">Montados pelo seu diagnóstico (nível ${NIVEIS[S.perfil.nivel].nome}). ${matLivre() ? "As aulas novas vêm das matérias que você escolheu na aba Hoje, sem limite de bloco." : "Nos dias de estudo, o app reveza as matérias do bloco atual."} Refaça o diagnóstico em Minha conta.</div></section>` : `<section class="card"><h2>Rodízio de matérias</h2><div class="kv">
+  ${S.perfil ? `<section class="card"><h2>Sua semana</h2><div class="kv">${[1,2,3,4,5,6,0].map(d => `<b>${["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][d]}</b><span>${S.perfil.dias.includes(d) ? `Estudo · ${META_DIA/3600}h` : `<span class="muted">Descanso</span>`}</span>`).join("")}</div>
+    <div class="muted">Dias e horas do seu diagnóstico. Mudou a sua semana? Refaça o diagnóstico.</div><div class="row"><button class="btn small ghost" id="plDiag">Mudar dias e horas</button></div></section>` : `<section class="card"><h2>Rodízio de matérias</h2><div class="kv">
     <b>Bloco I</b><span>Seg e qua: Português + Constitucional. Ter e qui: Administrativo + Penal. Sex: Português + Administrativo</span>
     <b>Bloco II</b><span>Seg, qua e sex: Processo Penal + Leg. Penal Especial. Ter e qui: Penal Militar + Proc. Penal Militar</span>
     <b>Bloco III</b><span>Realidade de Goiás, Redação Oficial, Constituição de GO e Estatuto dos PMs de GO</span></div>
-    <div class="muted">Quando uma matéria do dia acaba, o app puxa a próxima do mesmo bloco.</div></section>`}
-  <section class="card"><h2>Sincronização celular ↔ PC</h2>
-    <div class="kv"><b>Status</b><span id="syncSt">${esc(syncTxt())}</span><b>Versão do app</b><span>${APP_V}${window.CFO ? " · atualiza sozinho" : ""}</span></div>
-    <div class="muted">Conectado como <b>${esc((syncCfg()||{}).nome||"")}</b>. Seu progresso e suas horas aparecem em qualquer aparelho em que você entrar. Sincroniza ao abrir, a cada alteração e a cada minuto.</div>
-    <div class="row"><button class="btn small" id="syncGo">Sincronizar agora</button><button class="btn small ghost" id="goConta">Minha conta</button></div>
-  </section>
-  <section class="card"><h2>Backup dos seus dados</h2>
-    <div class="muted">${mem ? "Este navegador não está guardando dados: o progresso some ao fechar. " : ""}O progresso fica salvo neste aparelho${syncCfg() ? " e na sincronização" : ""}. Copie o backup de vez em quando e guarde em lugar seguro (por exemplo, mande para você mesmo no WhatsApp).</div>
-    <div class="row"><button class="btn small" id="bkCopy">Copiar backup</button><button class="btn small ghost" id="bkRestore">Restaurar backup</button></div>
-    <textarea id="bkText" rows="4" placeholder="Para restaurar, cole o backup aqui e toque em Restaurar backup" aria-label="Texto do backup"></textarea>
-    <button class="btn small danger" id="bkReset" style="align-self:flex-start">Apagar todo o progresso</button></section>`;
+    <div class="muted">Quando uma matéria do dia acaba, o app puxa a próxima do mesmo bloco.</div></section>`}`;
 }
 
 
@@ -3382,20 +3378,23 @@ function vFacil(){
     <div class="mfNums"><div><b>${esc(seq)}</b><span>${seq === "1" ? "dia seguido" : "dias seguidos"}</span></div><div><b>${hm(tmDay(today()))}</b><span>estudo hoje</span></div>${dias >= 0 ? `<div><b>${dias}</b><span>${dias === 1 ? "dia para a prova" : "dias para a prova"}</span></div>` : ""}</div>${testeCard()}`;
 }
 const mfTile = (id, ic, tit, tx) => `<button class="mfTile" data-mft="${id}">${mfIc(ic)}<span><b>${esc(tit)}</b><small>${esc(tx)}</small></span></button>`;
+let QXAB = false;
 function vTreinar(){
-  const dev = qsDevidas().length, fila = fcFila().length, so = somaQuestoes(add(today(), -29), today()).por; fcCarregaAtivos();
+  if (!facil()) return vQuestoes();
+  const dev = qsDevidas().length, so = somaQuestoes(add(today(), -29), today()).por;
   const ms = Object.keys(MAT).filter(m => QS_BANCOS.some(b => b.mk.includes(m)) || mfAssuntos().some(e => e.q.length && e.m.includes(m)));
   return `<section class="card"><div class="mfTopo"><h2>Questões</h2>${btOuvir("Questões. A frase está certa ou errada? Você responde e eu explico o porquê. Toque no botão grande para começar, ou escolha uma matéria.")}</div>
     <p class="mfPeq">A frase está certa ou errada? Você responde e eu explico o porquê.</p>
     <button class="btn mfGo" data-mft="qs">${mfIc("alvo")}${dev ? "Refazer as que errei (" + dev + ")" : "Começar"}</button></section>
     ${ms.length ? `<section class="card"><h2>Escolha a matéria</h2>${ms.map(m => { const o = so[m] || {ac:0, er:0}, n = o.ac + o.er; return `<button class="mfP" data-qsmat="${m}"><span class="mfPt"><b>${esc(nomeAtiv(m))}</b><small>${n ? `${o.ac} certas de ${n}` : "Ainda não respondeu"}</small></span><b class="mfPct">${n ? Math.round(100 * o.ac / n) + "%" : "–"}</b></button>`; }).join("")}<div class="muted">Contam os últimos 30 dias.</div></section>` : ""}
-    <section class="card"><h2>Outros jeitos de treinar</h2>${mfTile("fc", "cartas", "Cartões de memória", fila ? plr(fila, "cartão para hoje", "cartões para hoje") : "Pergunta de um lado, resposta do outro")}
-    ${mfTile("ls", "lei", "Ler a lei", "O texto da lei com o que mais cai em destaque")}</section>`;
+    <details class="card mfFora"${QXAB ? " open" : ""}><summary>Fiz questões em outro lugar</summary>${formQuestoes("qx", QXM || Object.keys(MAT)[0], QXA)}${tecConvite()}</details>`;
 }
 function vMais(){
-  return `<section class="card"><h2>Mais</h2>${mfTile("horas", "hora", "Minhas horas", "Quanto você já estudou")}${mfTile("crono", "mapa", "Meu plano", "O que estudar em cada semana até a prova")}${mfTile("grupo", "gente", "Ranking", "Quem mais estudou na semana")}${mfTile("medalhas", "medalha", "Minhas medalhas", "Suas conquistas e sua patente")}</section>
-    <section class="card"><h2>Ajuda</h2>${mfTile("palavras", "duvida", "Palavras difíceis", "O que quer dizer edital, banca, revisão…")}${mfTile("tour", "dica", "Como usar o app", "Mostro cada parte em 1 minuto")}${mfTile("rotina", "livro", "Como estudar", "Rotina do dia, cópia dos dados e sincronização")}</section>
-    <section class="card"><h2>Ajustes</h2>${mfTile("conta", "eu", "Minha conta", "Seus dados, senha e avisos")}${mfTile("completo", "tudo", "Mostrar o app completo", "Todos os números e funções na tela")}</section>`;
+  const fila = fcFila().length; fcCarregaAtivos();
+  return `<section class="card"><h2>Para fixar</h2>${mfTile("fc", "cartas", "Cartões de memória", fila ? plr(fila, "cartão para hoje", "cartões para hoje") : "Pergunta de um lado, resposta do outro")}${mfTile("ls", "lei", "Ler a lei", "O texto da lei com o que mais cai em destaque")}</section>
+    <section class="card"><h2>Meu estudo</h2>${mfTile("horas", "hora", "Minhas horas", "Quanto você já estudou")}${mfTile("crono", "mapa", "Meu plano", "O que estudar em cada semana até a prova")}${mfTile("grupo", "gente", "Ranking", "Quem mais estudou na semana")}${mfTile("medalhas", "medalha", "Minhas medalhas", "Suas conquistas e sua patente")}</section>
+    <section class="card"><h2>Ajuda</h2>${mfTile("palavras", "duvida", "Palavras difíceis", "O que quer dizer edital, banca, revisão…")}${mfTile("tour", "dica", "Como usar o app", "Mostro cada parte em 1 minuto")}${mfTile("rotina", "livro", "Como estudar", "Como organizar o seu dia de estudo")}</section>
+    <section class="card"><h2>Ajustes</h2>${mfTile("conta", "eu", "Minha conta", "Seus dados, senha, avisos e cópia de segurança")}${mfTile("completo", "tudo", "Mostrar o app completo", "Todos os números e funções na tela")}</section>`;
 }
 const MF_PALAVRAS = [
   ["Edital", "É o documento oficial do concurso. Diz as vagas, as regras, a data da prova e as matérias que vão cair."],
@@ -3553,31 +3552,34 @@ function abrirHud(){
 /* ---------- tutorial guiado (pode pular; aparece uma vez e fica em Minha conta) ---------- */
 const TOUR = [
   {t:"Bem-vindo ao Plano Tático", x:"Em um minuto você conhece cada parte do app. Se preferir, pode pular: o tutorial fica guardado em Minha conta para ver depois."},
-  {sel:'nav.tabs [data-tab="hoje"]', tab:"hoje", t:"Hoje", x:"Suas missões do dia: a aula nova (no máximo 3 por dia), as revisões que vencem hoje e os flashcards do dia. Comece sempre por aqui."},
+  {sel:'nav.tabs [data-tab="hoje"]', tab:"hoje", t:"Hoje", x:"Só o que é para fazer hoje: as revisões que vencem, os flashcards e a aula nova (no máximo 3 por dia). Comece sempre por aqui."},
   {sel:"#tmToggle", tab:"hoje", t:"Cronômetro de horas líquidas", x:"Escolha a matéria e o assunto e toque para começar. Pause quando parar. O tempo vai para o gráfico da aba Horas."},
-  {sel:'nav.tabs [data-tab="aulas"]', tab:"aulas", t:"Aulas", x:"Todo o edital, por matéria. Toque numa aula para abrir o link do curso, tocar em Terminei quando concluir e acompanhar as revisões de 48 horas, 7 e 30 dias."},
-  {sel:'nav.tabs [data-tab="horas"]', tab:"horas", t:"Horas", x:"O gráfico do seu tempo por matéria e por assunto, na semana, no mês ou no período que quiser. Aqui você também registra as questões do TEC, com acertos e erros."},
-  {sel:'nav.tabs [data-tab="crono"]', tab:"crono", t:"Plano", x:"Seu plano semana a semana até a prova, montado pelo diagnóstico. Também mostra o curso indicado na plataforma que você escolheu."},
-  {sel:'nav.tabs [data-tab="rotina"]', tab:"rotina", t:"Rotina", x:"Como organizar o dia de estudo, os filtros do caderno de questões, os seus blocos de matérias e o backup dos dados."},
+  {sel:'nav.tabs [data-tab="aulas"]', tab:"aulas", t:"Aulas", x:"Todo o edital, por matéria. Toque numa aula para abrir o link do curso, tocar em Terminei quando concluir e acompanhar as revisões de 48 horas, 7 e 30 dias. A lei seca e o edital verticalizado também ficam aqui."},
+  {sel:'nav.tabs [data-tab="treinar"]', tab:"treinar", t:"Questões", x:"Treine certo ou errado por assunto, registre o resultado dos seus cadernos e veja o acerto em cada matéria."},
+  {sel:'nav.tabs [data-tab="horas"]', tab:"horas", t:"Horas", x:"O gráfico do seu tempo por matéria e por assunto, na semana, no mês ou no período que quiser. Esqueceu o cronômetro? Lance as horas aqui."},
+  {sel:'nav.tabs [data-tab="crono"]', tab:"crono", t:"Plano", x:"Seu plano semana a semana até a prova, montado pelo diagnóstico. Mostra também os seus blocos de matérias."},
+  {sel:'nav.tabs [data-tab="rotina"]', tab:"rotina", t:"Rotina", x:"Como organizar o seu dia de estudo e quais são os seus dias de estudo e de descanso."},
   {sel:'nav.tabs [data-tab="grupo"]', tab:"grupo", t:"Ranking", x:"Veja quem mais estudou e bateu metas na semana, e crie ou entre em grupos de estudo."},
   {sel:"#player", t:"Patente e conquistas", x:"Cada aula, revisão e hora estudada dá experiência. Suba de patente, mantenha a sequência de dias e desbloqueie conquistas. Toque aqui para ver."},
-  {sel:"#acct", t:"Minha conta", x:"Seus dados, a troca de senha, refazer o diagnóstico e rever este tutorial quando quiser."},
+  {sel:"#acct", t:"Minha conta", x:"Seus dados, a sincronização, o backup, refazer o diagnóstico e rever este tutorial quando quiser."},
   {t:"Tudo pronto!", x:"Agora é com você. Comece pela aba Hoje e siga o plano um dia de cada vez. Bons estudos!", fim:true}
 ];
 /* novidades da versão: mesmo balão do tutorial, aparece uma vez para quem já fez o tutorial e fica em Minha conta */
-const NOV_V = "v94";
+const NOV_V = "v109";
+const NOV_ABAS = {sel:'nav.tabs [data-tab="treinar"]', tab:"treinar", t:"Cada coisa na sua aba", x:"As questões ganharam uma aba só delas. A lei seca e o seu curso estão em Aulas, os blocos em Plano, e o backup em Minha conta. Nada do seu progresso mudou."};
 const NOV_INST = {t:"O instrutor agora te cobra", x:"Uma vez por dia ele abre o app com as suas aulas, as revisões e o que está atrasado. No celular, pode mandar um bom dia com a missão e uma cobrança à noite, só se faltar algo. Ligue em Minha conta, no botão \"Instrutor no celular\"."};
-const NOV_TEC = {t:"Seus cadernos do TEC no plano", x:"Vincule uma vez o caderno do TEC Concursos de cada matéria. O botão \"Resolver no TEC\" aparece nas aulas e revisões dela, e você pode trazer os acertos e erros colando a página do gabarito. Fica em Minha conta e na aba Horas. Não pedimos sua senha do TEC."};
-const TOUR_V94 = () => (S.nov || {}).v92 ? [Object.assign({fim:true}, NOV_TEC)] : [NOV_INST, Object.assign({fim:true}, NOV_TEC)]; // quem já viu as novidades anteriores vê só o que falta
+const NOV_TEC = {t:"Seus cadernos do TEC no plano", x:"Vincule uma vez o caderno do TEC Concursos de cada matéria. O botão \"Resolver no TEC\" aparece nas aulas e revisões dela, e você pode trazer os acertos e erros colando a página do gabarito. Fica em Minha conta e na aba Questões. Não pedimos sua senha do TEC."};
+const TOUR_V94 = () => (S.nov || {}).v94 ? [Object.assign({fim:true}, NOV_ABAS)] : (S.nov || {}).v92 ? [Object.assign({fim:true}, NOV_TEC)] : [NOV_INST, Object.assign({fim:true}, NOV_TEC)]; // quem já viu as novidades anteriores vê só o que falta
 const TOUR_NOVO = [
   {t:"Novidades no seu Plano Tático", x:"Seu plano ganhou funções novas. Em poucos passos eu te mostro onde estão. Se preferir, pode fechar: as novidades ficam em Minha conta."},
   {sel:"#evRm", tab:"aulas", fv:"edital", t:"Escolha os assuntos que vai estudar", x:"No edital verticalizado, toque em \"Escolher assuntos\" e desmarque os itens que você não vai estudar. As aulas ligadas só a esses itens saem do seu plano, sem atrasar nada. Mudou de ideia? É só marcar de novo."},
   {sel:".mpdCtl", tab:"crono", t:"Quantas matérias por dia", x:"Escolha quantas matérias novas estudar por dia: 1, 2 ou 3. No Automático, o plano decide pelas suas horas de estudo. O ritmo e a previsão de fechar o edital se ajustam na hora."},
   {sel:"#secAula", tab:"hoje", t:"Dia livre, aula opcional", x:"Nos dias que não são de estudo no seu plano, as aulas aparecem como opcionais: estudar adianta, descansar não atrasa. Só as revisões continuam valendo."},
   {sel:"#secRev", tab:"hoje", t:"Revisar já liga o cronômetro", x:"Ao tocar em Revisar, o cronômetro começa sozinho na matéria e no assunto da revisão. Você só estuda; o tempo já vai para as suas horas."},
-  {sel:"#lsAbre", tab:"hoje", t:"Lei seca com filtro de matérias", x:"No Vade Mecum, filtre as leis pela matéria que está estudando e leia os artigos com as marcações do Plano Tático."},
+  {sel:"#lsAbre", tab:"aulas", fv:"aulas", t:"Lei seca com filtro de matérias", x:"No Vade Mecum, filtre as leis pela matéria que está estudando e leia os artigos com as marcações do Plano Tático."},
+  NOV_ABAS,
   NOV_INST,
-  Object.assign({sel:".tecConv", tab:"horas"}, NOV_TEC),
+  Object.assign({sel:".tecConv", tab:"treinar"}, NOV_TEC),
   {t:"É isso!", x:"Bons estudos. Para rever estas novidades, abra Minha conta e toque em \"Ver novidades\".", fim:true}
 ];
 const TOUR_FACIL = [
@@ -3586,14 +3588,14 @@ const TOUR_FACIL = [
   {sel:".mfCard", tab:"hoje", t:"Um passo por vez", x:"Aqui aparece o que fazer agora. Não entendeu o assunto? Toque em Me explica."},
   {sel:".mfOuv", tab:"hoje", t:"Prefere ouvir?", x:"Toque aqui e o celular lê para você."},
   {sel:'nav.tabs [data-tab="treinar"]', tab:"treinar", t:"Questões", x:"Escolha a matéria e responda certo ou errado. Eu explico cada resposta."},
-  {sel:'nav.tabs [data-tab="mais"]', tab:"mais", t:"Mais", x:"Suas horas, seu plano, as palavras difíceis e o app completo."},
+  {sel:'nav.tabs [data-tab="mais"]', tab:"mais", t:"Mais", x:"Cartões de memória, a lei, suas horas, seu plano e as palavras difíceis."},
   {t:"Tudo pronto!", x:"Comece pelo primeiro passo de hoje. Bons estudos!", fim:true}
 ];
 let TOUR_I = -1, TOURL = TOUR, TOUR_NOV = false, TOUR_FV = null;
 function tourVai(p){ let mud = false; if (p.tab && tab !== p.tab){ tab = p.tab; mud = true; } if (p.fv && fVis !== p.fv){ if (TOUR_FV === null) TOUR_FV = fVis; fVis = p.fv; mud = true; } if (mud) render(); }
 function tourAlvo(p){ if (!p.sel) return null; const e = document.querySelector(p.sel); if (!e || e.hidden || !e.getClientRects().length) return null; return e; }
 function tourFim(){ TOUR_I = -1; const w = $("tour"); if (w) w.remove(); window.removeEventListener("resize", tourPos); document.removeEventListener("keydown", tourTecla);
-  S.nov = S.nov || {}; S.nov[NOV_V] = S.nov.v92 = S.nov.v89 = 1; INST_SES = true; // não abre o pop-up do dia logo em seguida
+  S.nov = S.nov || {}; S.nov[NOV_V] = S.nov.v94 = S.nov.v92 = S.nov.v89 = 1; INST_SES = true; // não abre o pop-up do dia logo em seguida
   if (!TOUR_NOV) S.tour = 1; // quem acabou de fazer o tutorial já vê o app atual
   if (TOUR_FV !== null){ fVis = TOUR_FV; TOUR_FV = null; }
   TOURL = TOUR; TOUR_NOV = false; save(); }
@@ -3637,6 +3639,7 @@ function tourIr(i, dir){
 function abrirTour(){ closeDlgQuiet(); TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = facil() ? TOUR_FACIL : TOUR; TOUR_NOV = false; tourIr(0); }
 function abrirNovidades(auto){ try { closeDlgQuiet(); } catch(e){} TOUR_I = -1; const w = $("tour"); if (w) w.remove(); TOURL = auto === true && (S.nov || {}).v89 ? TOUR_V94() : TOUR_NOVO; TOUR_NOV = true; tourIr(0); }
 function talvezNov(){
+  if (facil() && (S.nov||{}).v94) S.nov[NOV_V] = 1; // a mudança das abas é do app completo
   if ((S.nov||{})[NOV_V]){ talvezInst(); return; }
   const ocup = () => !S.tour || (S.nov||{})[NOV_V] || INST_SES || telaOcupada();
   if (ocup()) return;
@@ -3731,7 +3734,7 @@ function render(){
     contGaranta(cargoAtual()).then(ok => { if ((CONC[cargoAtual()].T || []).length){ aplicaConcurso(); render(); } else if (!ok) v.innerHTML = `<section class="card"><h2>Sem conexão</h2><div class="muted">Conecte-se à internet e abra o app de novo para carregar o seu plano.</div><div class="row"><button class="btn small" id="cvRe">Tentar de novo</button></div></section>`; if ($("cvRe")) $("cvRe").onclick = render; });
     return;
   }
-  document.documentElement.dataset.modo = facil() ? "facil" : "completo"; if (!facil() && (tab === "treinar" || tab === "mais")) tab = "hoje";
+  document.documentElement.dataset.modo = facil() ? "facil" : "completo"; if (!facil() && tab === "mais") tab = "hoje";
   v.innerHTML = tab==="hoje" ? vHoje() : tab==="treinar" ? vTreinar() : tab==="mais" ? vMais() : tab==="aulas" ? vAulas() : tab==="horas" ? vHoras() : tab==="crono" ? vCrono() : tab==="grupo" ? vGrupo() : vRotina();
   if (tab==="aulas"){ v.querySelectorAll("details.mat").forEach((d,i) => { if (open[i]) d.open = true; }); }
   main.scrollTop = keep;
@@ -3739,7 +3742,6 @@ function render(){
   sbAtualiza();
   bind();
   if (tab==="grupo") bindGrupo(v);
-  if (tab==="hoje") waLiga();
   if (!S.tour && TOUR_I < 0) talvezTour(); else if (TOUR_I < 0) talvezNov();
 }
 function bind(){
@@ -3758,7 +3760,6 @@ function bind(){
   v.querySelectorAll("[data-bloco]").forEach(b => b.onclick = () => { fBloco = b.dataset.bloco; render(); });
   v.querySelectorAll("[data-vis]").forEach(b => b.onclick = () => { fVis = b.dataset.vis; render(); });
   const pnIni = v.querySelector("#pnIni"); if (pnIni) pnIni.onclick = () => { if (tmPassou()){ tmPergunta(); return; } if (S.tm.run){ tmStop(); toast("Pausado: " + hm(tmDay(today())) + " hoje"); } else { if (!(S.tm.cur||{}).m && curPadrao().m) S.tm.cur = curPadrao(); tmStart(); toast("Cronômetro rodando"); } render(); };
-  const pnEd = v.querySelector("#pnEdital"); if (pnEd) pnEd.onclick = () => { tab = "aulas"; fVis = "edital"; document.getElementById("main").scrollTop = 0; render(); };
   v.querySelectorAll("[data-pnir]").forEach(el => el.onclick = () => { let alvo = el.dataset.pnir; if (alvo.startsWith("tab:")){ const [, tb, id] = alvo.split(":"); tab = tb; render(); try { history.replaceState(history.state, "", "#" + tab); } catch(e){} alvo = id; } const a = document.getElementById(alvo); if (a) a.scrollIntoView({behavior: "smooth", block: "start"}); });
   const evRe = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
   v.querySelectorAll("[data-evx]").forEach(el => el.onclick = () => { EVX = EVX === el.dataset.evx ? "" : el.dataset.evx; evRe(); });
@@ -3798,15 +3799,20 @@ function bind(){
   const zr = v.querySelector("#zrGo"); if (zr){ let arm = 0; zr.onclick = () => {
     const per = v.querySelector("#zrP").value, nome = {dia:"de hoje", semana:"desta semana", mes:"deste mês", total:"de todo o período"}[per];
     if (Date.now() - arm > 6000){ arm = Date.now(); zr.textContent = "Toque de novo para apagar as horas " + nome; setTimeout(() => { if (zr.isConnected){ zr.textContent = "Zerar horas"; } }, 6000); return; }
-    const t = today(), x = parse(t), [de, ate] = per === "dia" ? [t, t] : per === "semana" ? [weekStart(t), add(weekStart(t), 6)] : per === "mes" ? [iso(new Date(x.getFullYear(), x.getMonth(), 1)), iso(new Date(x.getFullYear(), x.getMonth()+1, 0))] : ["0000-01-01", "9999-12-31"];
+    const t = today(), [de, ate] = perZera(per);
     if (per !== "total" && tmTrava()) return;
     if (S.tm.run && t >= de && t <= ate) tmStop(parse(de).getTime()); // o que rodou antes do período fica
     for (const ch of ["days","by","byA"]) for (const d of Object.keys(S.tm[ch]||{})) if (d >= de && d <= ate) delete S.tm[ch][d];
-    if (v.querySelector("#zrQ").checked) for (const d of Object.keys(S.q||{})) if (d >= de && d <= ate) delete S.q[d];
     save(); G = null; render(); toast("Horas " + nome + " zeradas"); }; }
+  const zq = v.querySelector("#zqGo"); if (zq){ let arm = 0; zq.onclick = () => {
+    const per = v.querySelector("#zqP").value, nome = {dia:"de hoje", semana:"desta semana", mes:"deste mês", total:"de todo o período"}[per];
+    if (Date.now() - arm > 6000){ arm = Date.now(); zq.textContent = "Toque de novo para apagar as questões " + nome; setTimeout(() => { if (zq.isConnected) zq.textContent = "Apagar questões"; }, 6000); return; }
+    const [de, ate] = perZera(per); for (const d of Object.keys(S.q||{})) if (d >= de && d <= ate) delete S.q[d];
+    save(); G = null; render(); toast("Questões " + nome + " apagadas"); }; v.querySelector("#zqP").onchange = () => { arm = 0; zq.textContent = "Apagar questões"; }; }
   const mhA = v.querySelector("#mhA"); if (mhA) mhA.onchange = () => { v.querySelector("#mhB").innerHTML = opcoesAssunto(mhA.value); };
   const qxM = v.querySelector("#qxM"); if (qxM) qxM.onchange = () => { QXM = qxM.value; QXA = ""; render(); };
   const qxA = v.querySelector("#qxA"); if (qxA) qxA.onchange = () => { QXA = qxA.value; };
+  const qf = v.querySelector(".mfFora"); if (qf) qf.ontoggle = () => { QXAB = qf.open; };
   v.querySelectorAll("[data-qreg]").forEach(b => b.onclick = () => { const id = b.dataset.qreg, ac = Math.max(0, parseInt(v.querySelector("#"+id+"Ac").value)||0), er = Math.max(0, parseInt(v.querySelector("#"+id+"Er").value)||0);
     if (!ac && !er){ toast("Informe acertos e erros"); return; }
     const m = id === "qx" ? v.querySelector("#qxM").value : ((S.tm.cur||{}).qm || ""), a = id === "qx" ? v.querySelector("#qxA").value : ((S.tm.cur||{}).a || "");
@@ -3821,27 +3827,7 @@ function bind(){
   const busca = v.querySelector("#busca");
   if (busca) busca.oninput = e => { fBusca = e.target.value; const pos = e.target.selectionStart; render(); const nb = document.getElementById("busca"); nb.focus(); try{ nb.setSelectionRange(pos,pos); }catch(_){} };
   v.querySelectorAll("[data-week]").forEach(c => c.onchange = e => { S.w[c.dataset.week] = e.target.checked; save(); });
-  const sg = v.querySelector("#syncGo"); if (sg) sg.onclick = () => syncNow(false);
   const lo = v.querySelector("#lgOut"); if (lo) lo.onclick = sair;
-  const gc = v.querySelector("#goConta"); if (gc) gc.onclick = openConta;
-
-  const bc = v.querySelector("#bkCopy");
-  if (bc){
-    bc.onclick = async () => {
-      const txt = JSON.stringify(S), ta = document.getElementById("bkText");
-      try { await navigator.clipboard.writeText(txt); toast("Backup copiado"); }
-      catch(e){ ta.value = txt; ta.select(); toast("Selecione o texto e copie"); }
-    };
-    v.querySelector("#bkRestore").onclick = () => {
-      try { const o = JSON.parse(document.getElementById("bkText").value); if (!objPuro(o) || !objPuro(o.t) || (o.tm && !objPuro(o.tm.days)) || !(hasData(o) || (o.perfil && o.perfil.cargo))) throw 0; lsPoe(".antes-restaurar", JSON.stringify(S)); S = Object.assign({}, o, {w:o.w||{}, tm:o.tm||{run:null,days:{}}, sy:S.sy, tecv:o.tecv || (S.tecv && S.tecv.c ? {c:S.tecv.c} : undefined)}); G = null; aplicaMetas(); save(); render(); toast("Backup restaurado"); }
-      catch(e){ toast("Backup inválido: cole o texto completo"); }
-    };
-    let armed = false;
-    v.querySelector("#bkReset").onclick = e => {
-      if (!armed){ armed = true; e.target.textContent = "Toque de novo para apagar tudo"; setTimeout(()=>{ armed=false; if (e.target.isConnected) e.target.textContent="Apagar todo o progresso"; }, 4000); return; }
-      S = {t:{}, w:{}, tm:{run:null,days:{}}, ach:{}, car:S.car, perfil:S.perfil, modo:S.modo, sy:S.sy, tecv:tecZera()}; G = null; save(); render(); toast("Progresso apagado");
-    };
-  }
 }
 /* menu lateral (computador): perfil, atalhos e prova */
 function sbAtualiza(){
@@ -3856,7 +3842,7 @@ function sbAtualiza(){
 }
 document.querySelectorAll("nav.tabs .sbX").forEach(a => a.onclick = ev => { ev.preventDefault(); const ir = a.dataset.ir; const main = document.getElementById("main");
   if (ir === "edital"){ tab = "aulas"; fVis = "edital"; main.scrollTop = 0; render(); return; }
-  if (fVis === "edital") fVis = "aulas"; tab = "hoje"; render(); if (ir === "ls"){ abrirLeiSeca(); return; } const alvo = document.getElementById(ir === "rev" ? "secRev" : ir === "qs" ? "secQs" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
+  if (fVis === "edital") fVis = "aulas"; tab = ir === "ls" ? "aulas" : "hoje"; render(); if (ir === "ls"){ abrirLeiSeca(); return; } const alvo = document.getElementById(ir === "rev" ? "secRev" : "secFc"); if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"}); });
 document.querySelectorAll("nav.tabs button[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === "aulas" && fVis === "edital" && window.innerWidth >= 1000) fVis = "aulas"; if (tab==="grupo" && GR){ GR = null; } document.getElementById("main").scrollTop = 0; render(); try{ history.replaceState(history.state,"","#"+tab); }catch(e){} });
 let tt; function toast(m){ m = !m || m === "Erro" || m === "erro" ? "Não deu certo. Tente de novo" : m === "sessao" ? "Sua sessão terminou. Entre de novo na sua conta" : m === "limite" ? "Limite diário atingido. Amanhã libera de novo" : m; const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>el.classList.remove("show"), 2200); }
 const h0 = (location.hash||"").slice(1); if (["hoje","aulas","horas","crono","rotina","grupo","treinar","mais"].includes(h0)) tab = h0;
@@ -4323,11 +4309,31 @@ async function abrirAdminVendas(){
   };
 }
 function closeDlgQuiet(){ dlgFim(); tmVolta(); $("dlg").classList.remove("open"); }
+/* sincronização e cópia de segurança: ficam em Minha conta */
+function backupLiga(v){
+  const bc = v.querySelector("#bkCopy");
+  if (bc){
+    bc.onclick = async () => {
+      const txt = JSON.stringify(S), ta = document.getElementById("bkText");
+      try { await navigator.clipboard.writeText(txt); toast("Backup copiado"); }
+      catch(e){ ta.value = txt; ta.select(); toast("Selecione o texto e copie"); }
+    };
+    v.querySelector("#bkRestore").onclick = () => {
+      try { const o = JSON.parse(document.getElementById("bkText").value); if (!objPuro(o) || !objPuro(o.t) || (o.tm && !objPuro(o.tm.days)) || !(hasData(o) || (o.perfil && o.perfil.cargo))) throw 0; lsPoe(".antes-restaurar", JSON.stringify(S)); S = Object.assign({}, o, {w:o.w||{}, tm:o.tm||{run:null,days:{}}, sy:S.sy, tecv:o.tecv || (S.tecv && S.tecv.c ? {c:S.tecv.c} : undefined)}); G = null; aplicaMetas(); save(); render(); toast("Backup restaurado"); }
+      catch(e){ toast("Backup inválido: cole o texto completo"); }
+    };
+    let armed = false;
+    v.querySelector("#bkReset").onclick = e => {
+      if (!armed){ armed = true; e.target.textContent = "Toque de novo para apagar tudo"; setTimeout(()=>{ armed=false; if (e.target.isConnected) e.target.textContent="Apagar todo o progresso"; }, 4000); return; }
+      S = {t:{}, w:{}, tm:{run:null,days:{}}, ach:{}, car:S.car, perfil:S.perfil, modo:S.modo, sy:S.sy, tecv:tecZera()}; G = null; save(); render(); toast("Progresso apagado");
+    };
+  }
+}
 function openConta(){
   const c = syncCfg(); if (!c) return;
   const sh = $("sheet");
   sh.innerHTML = `<h2 style="margin:0">Minha conta</h2>
-    <div class="kv"><b>Status</b><span id="syncSt2">${esc(syncTxt())}</span><b>Login</b><span>${esc(c.u)}</span></div>
+    <div class="kv"><b>Login</b><span>${esc(c.u)}</span></div>
     <label class="f">Nome<input type="text" id="pNome" value="${esc(c.nome||"")}" maxlength="60"></label>
     <label class="f">E-mail para recuperar a senha<input type="email" id="pEmail" value="${esc(c.email||"")}" autocapitalize="none" spellcheck="false" placeholder="seuemail@exemplo.com"></label>
     <label class="f">Carreira (patentes e insígnias)<select id="pCar" style="height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px">${[["pm","Polícia Militar"],["bm","Bombeiro Militar"],["prf","Policial Rodoviário Federal"],["pc","Polícia Civil"]].map(([v,l]) => `<option value="${v}"${carreira()===v?" selected":""}>${l}${carreiraPadrao()===v?" (padrão do seu cargo)":""}</option>`).join("")}</select></label>
@@ -4347,9 +4353,16 @@ function openConta(){
     <div class="row"><button class="btn small" id="pIndica">Indique um amigo e ganhe 30 dias</button></div>
     <div class="row"><button class="btn small ghost" data-tecv="c">TEC Concursos: ${tecTem() ? "cadernos vinculados" : "vincular cadernos"}</button></div>
     <div class="row"><button class="btn small ghost" id="pDiag">${S.perfil ? "Refazer diagnóstico" : "Fazer diagnóstico"}</button><button class="btn small ghost" id="pTour">Ver tutorial do app</button>${S.perfil ? `<button class="btn small ghost" id="pModo">${facil() ? "Mostrar o app completo" : "Ligar o modo fácil"}</button>` : ""}<button class="btn small ghost" id="pNov">Ver novidades</button></div>
+    <details class="ctDet"><summary>Sincronização celular ↔ PC</summary><div class="kv"><b>Status</b><span id="syncSt">${esc(syncTxt())}</span><b>Versão do app</b><span>${APP_V}${window.CFO ? " · atualiza sozinho" : ""}</span></div>
+      <div class="muted">Seu progresso e suas horas aparecem em qualquer aparelho em que você entrar. Sincroniza ao abrir, a cada alteração e a cada minuto.</div><div class="row"><button class="btn small ghost" id="syncGo">Sincronizar agora</button></div></details>
+    <details class="ctDet"><summary>Backup dos seus dados</summary><div class="muted">${mem ? "Este navegador não está guardando dados: o progresso some ao fechar. " : ""}O progresso fica salvo neste aparelho e na sincronização. Copie o backup de vez em quando e guarde em lugar seguro (por exemplo, mande para você mesmo no WhatsApp).</div>
+      <div class="row"><button class="btn small" id="bkCopy">Copiar backup</button><button class="btn small ghost" id="bkRestore">Restaurar backup</button></div>
+      <textarea id="bkText" rows="4" placeholder="Para restaurar, cole o backup aqui e toque em Restaurar backup" aria-label="Texto do backup"></textarea>
+      <button class="btn small danger" id="bkReset">Apagar todo o progresso</button></details>
     <div class="row"><button class="btn small danger" id="pSair">Sair da conta</button><button class="btn small ghost" id="pFechar">Fechar</button></div>
     <div class="muted">Ao sair, o progresso continua salvo na conta e neste aparelho.</div>`;
   $("dlg").classList.add("open");
+  backupLiga(sh); $("syncGo").onclick = () => syncNow(false);
   if ($("pModo")) $("pModo").onclick = () => setModo(facil() ? "completo" : "facil");
   $("pFechar").onclick = closeDlg; $("pSair").onclick = sair; $("pDiag").onclick = () => { closeDlgQuiet(); abrirDiagnostico(); }; $("pTour").onclick = abrirTour; if ($("pNov")) $("pNov").onclick = abrirNovidades; if ($("pVendas")) $("pVendas").onclick = abrirAdminVendas; if ($("pAlunos")) $("pAlunos").onclick = () => { closeDlgQuiet(); abrirCentral(); };
   $("pApar").onchange = e => setAparencia(e.target.value); $("pAgenda").onclick = abrirAgenda; $("pLembrete").onclick = abrirLembrete; $("pIndica").onclick = abrirIndicacao;
@@ -4532,17 +4545,6 @@ function metaAtualiza(){
   } catch(e){ console.warn("metas", e); }
 }
 function waNum(x){ let d = String(x || "").replace(/\D/g, ""); if (d.length === 10 || d.length === 11) d = "55" + d; return d.length >= 12 && d.length <= 13 ? d : ""; }
-function waCard(){
-  if (!syncCfg() || !S.perfil || (S.wa && (S.wa.n || S.wa.nao))) return "";
-  return `<section class="card" id="waCard"><h2>Avisos no WhatsApp</h2><div class="muted">Quer receber um toque no WhatsApp quando ficar para trás nas metas? É opcional e você pode sair quando quiser.</div>
-    <label class="f">Seu WhatsApp com DDD<input type="tel" id="waN" inputmode="tel" placeholder="(61) 99999-9999" maxlength="20"></label>
-    <div class="row"><button class="btn small" id="waOk">Quero receber</button><button class="btn small ghost" id="waNao">Agora não</button></div></section>`;
-}
-function waLiga(){
-  if (!$("waOk")) return;
-  $("waOk").onclick = () => { const n = waNum($("waN").value); if (!n){ toast("Confira o número com DDD"); return; } S.wa = {n, ok: true, em: Date.now()}; save(); render(); toast("Pronto: avisos no WhatsApp ligados"); };
-  $("waNao").onclick = () => { S.wa = {nao: true, em: Date.now()}; save(); render(); };
-}
 /* ---------- indique um amigo: quando ele assinar, quem indicou ganha 30 dias ---------- */
 try { const ind = new URLSearchParams(location.search).get("ind"); if (ind) localStorage.setItem("pt.ind", ind.replace(/[^a-z0-9]/gi, "").slice(0, 16)); } catch(e){}
 function indCodigo(){ try { return localStorage.getItem("pt.ind") || ""; } catch(e){ return ""; } }
@@ -4784,10 +4786,10 @@ function tecPrevia(){
   if ($("tecOk")) $("tecOk").onclick = () => { if (bl.some(b => b.erro)){ toast("Confira o link do caderno"); return; }
     let n = 0; for (const b of bl){ if (!b.itens.length) continue; if (b.url && !tecDe(b.m)) tecVincula(b.m, b.url); const pula = new Set(b.pula ? tecPlano(b.itens, b.m, cad(b)).filter(p => p.mao).map(p => p.d) : []); n += tecGrava(b.itens.filter(x => !pula.has(x.d)), b.m, cad(b)); } // refaz a conta com o estado de agora: a sincronização pode ter trazido lançamentos
     save(); TEC_D.txt = ""; TEC_D.bl = null; toast(n ? pl(n, "questão lançada", "questões lançadas") : "Nada novo para lançar"); abrirTec("r");
-    $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Horas.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
+    $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Questões.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 108, PAGES = "https://planotatico.github.io/";
+const APP_V = 109, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
