@@ -527,6 +527,7 @@ html[data-tema="prf"]{--navy:#0a2657;--navy2:#123a7a;--navy3:#1b4b98;--navy0:#03
 :root[data-ins="cbmgo"]{--c1:#9b111e;--c0:#7a0c17;--co:#f37021;--cb:#ff9a45}
 :root[data-ins="prf"]{--c1:#123a7a;--c0:#0a2657;--co:#ffcc00;--cb:#ffd633}
 :root[data-ins="pcdf"]{--c1:#2b2b2b;--c0:#0c0c0c;--co:#c9a227;--cb:#f2c94c}
+:root[data-ins="pcto"]{--c1:#1d2b3a;--c0:#0d151d;--co:#c9a227;--cb:#f0c64a}
 :root[data-ins="pcmg"]{--c1:#1f2a44;--c0:#0f172a;--co:#c9a227;--cb:#e8c25a}
 .top .player{background:linear-gradient(135deg,var(--c1),var(--c0));border-color:var(--co)}
 .top .player .plv{color:var(--cb)}.top .player .xpbar i{background:linear-gradient(90deg,var(--co),var(--cb))}
@@ -1400,7 +1401,28 @@ CONC.cfo.emb = "CFO"; CONC.prf.emb = "PRF"; CONC.cfo.trilha = "oficial";
 Object.assign(CONC, {pmgosd: {nome:"Soldado · PMGO", curto:"Plano Soldado PMGO", kicker:"Rumo à farda", car:"pm", emb:"PM", trilha:"praca", T:T_CFO, MAT:MAT_CFO, PESO:{PORT:6, GO:4, CONST:6, ADM:5, PEN:7, PP:6, LPE:5, DPM:3, DPPM:3}, links:true,
   edital:"Edital-base: Instituto AOCP 2022 (Soldado)", info:"50 questões objetivas (15 de conhecimentos gerais e 35 específicos) e redação. Os específicos são os mesmos do Cadete: Penal, Constitucional, Processo Penal, Administrativo, Penal Militar, Processo Penal Militar e legislação. O plano usa as aulas do curso de Cadete do Estratégia, que cobrem esse conteúdo.",
   banca:CONC.cfo.banca, gnome:CONC.cfo.gnome}});
-Object.assign(SHORT_EXTRA, {ESP:"Específicos"});
+/* Polícia Civil do Tocantins: editais nº 1 de 17/12/2026 (Cebraspe). O conteúdo é o texto público do edital, lido de editais/<chave>.json */
+const PCTO_AREAS = {pctop14:["Medicina Legal","Medicina Legal","Medicina",40], pctop1:["Contabilidade","Contabilidade","Ciências Contábeis ou Econômicas",2], pctop2:["Engenharia Elétrica","Eng. Elétrica","Engenharia Elétrica, Eletrônica, de Redes de Comunicação ou de Telecomunicações",3],
+  pctop3:["Computação","Computação","Análise de Sistemas, Ciências da Computação, Engenharia da Computação, Informática, Processamento de Dados ou Sistemas de Informação",4], pctovet:["Veterinária e Agronomia","Veterinária","Engenharia Agronômica, Agronomia, Medicina Veterinária, Zoologia ou Zootecnia",3],
+  pctop5:["Trânsito e Física","Trânsito e Física","Engenharia de Tráfego, Educação e Gestão no Trânsito e Transporte, Física, Engenharia de Transportes ou de Segurança no Trabalho",2], pctop6:["Química e Farmácia","Química e Farmácia","Engenharia Química, Engenharia de Alimentos, Química, Química Industrial, Farmácia ou Bioquímica",2],
+  pctop7:["Engenharia Civil","Engenharia Civil","Engenharia Civil ou Arquitetura",3], pctop11:["Fonoaudiologia","Fonoaudiologia","Fonoaudiologia",1]};
+const PCTO_NUM = {pctop1:1, pctop2:2, pctop3:3, pctovet:4, pctop5:5, pctop6:6, pctop7:7, pctop11:11, pctop14:14};
+const ehPeritoTO = k => !!PCTO_AREAS[k];
+CONC_EXTRA.pctoi = {nome:"Oficial Investigador · PCTO", curto:"Plano Investigador PCTO", kicker:"Rumo ao distintivo", car:"pc", tema:"pcto", emb:"PC", trilha:"praca", local:true, prova:"2027-04-25",
+  edital:"Edital-base: Cebraspe 2026 (Oficial Investigador, Edital nº 1, de 17/12/2026)",
+  info:"80 questões de múltipla escolha com 5 alternativas, 1 ponto cada: Informática 17, Português 10, Matemática e Raciocínio Lógico 10, Administrativo 5, Constitucional 5, Penal 5, Processo Penal 5, Direitos Humanos 5, Contabilidade 5, Estatística 5, História e Geografia do Tocantins 4 e Legislação especial 4. Mínimo de 40 pontos. Mais uma redação de até 15 linhas (20 pontos). São 4h30 de prova, prevista para 25/04/2027. O cargo reúne as funções de investigação e de cartório e pede curso superior em qualquer área e CNH B.",
+  banca:"Cebraspe, em múltipla escolha com 5 alternativas (neste edital, questão errada não tira ponto). Treine com provas recentes do Cebraspe para polícias civis", T:[],
+  MAT:{INFO:"Informática", PORT:"Língua Portuguesa", RLM:"Matemática e Raciocínio Lógico", PEN:"Noções de Direito Penal", PP:"Noções de Direito Processual Penal", CONST:"Noções de Direito Constitucional", ADM:"Noções de Direito Administrativo", DH:"Direitos Humanos", CONT:"Contabilidade Geral", EST:"Estatística", LPCTO:"Legislação especial (PCTO)", HGTO:"História e Geografia do Tocantins"},
+  PESO:{INFO:17, PORT:10, RLM:10, PEN:5, PP:5, CONST:5, ADM:5, DH:5, CONT:5, EST:5, LPCTO:4, HGTO:4}, links:false, gnome:{}};
+for (const k in PCTO_AREAS){ const a = PCTO_AREAS[k];
+  CONC_EXTRA[k] = {nome:"Perito Oficial · " + a[0] + " · PCTO", curto:"Plano Perito PCTO", kicker:"Rumo à perícia", car:"pc", tema:"pcto", emb:"PC", trilha:"praca", local:true, prova:"2027-04-18",
+    edital:"Edital-base: Cebraspe 2026 (Perito Oficial, Área " + PCTO_NUM[k] + ", Edital nº 1, de 17/12/2026)",
+    info:"80 questões de múltipla escolha com 5 alternativas, 1 ponto cada: 50 de conhecimentos específicos da área e 30 gerais (Português 8, Penal e Processo Penal 8, Legislação especial 4, Raciocínio lógico e científico 4, Criminalística e Medicina Legal 3, História e Geografia do Tocantins 3). Mínimo de 40 pontos. Mais 2 questões discursivas de até 15 linhas (30 pontos). São 5 horas de prova, prevista para 18/04/2027. Vagas da área: " + a[3] + ". Formação exigida: " + a[2] + ", e CNH B.",
+    banca:"Cebraspe, em múltipla escolha com 5 alternativas (neste edital, questão errada não tira ponto). Treine com provas do Cebraspe para perícia oficial na sua área", T:[],
+    MAT:{ESP:a[0], PORT:"Língua Portuguesa", PEN:"Noções de Direito Penal", PP:"Noções de Direito Processual Penal", RLM:"Raciocínio Lógico e Científico", CRIML:"Noções de Criminalística e Medicina Legal", LPCTO:"Legislação especial (PCTO)", HGTO:"História e Geografia do Tocantins"},
+    PESO:{ESP:50, PORT:8, PEN:4, PP:4, RLM:4, CRIML:3, LPCTO:4, HGTO:3}, links:false, gnome:{}}; }
+CONC_EXTRA.pctovet.MAT.ESP = "Medicina Veterinária";
+Object.assign(SHORT_EXTRA, {ESP:"Específicos", CRIML:"Criminalística", LPCTO:"Leg. PCTO", HGTO:"Tocantins"});
 CONC_EXTRA.pcdfvet = {"nome": "Perito Criminal · Medicina Veterinária · PCDF", "curto": "Plano Perito Veterinário PCDF", "kicker": "Rumo à perícia", "car": "pc", "tema": "pcdf", "emb": "PC", "trilha": "praca", "edital": "Edital-base: IADES 2016 (Perito Criminal da PCDF) e Cebraspe 2026 (Medicina Veterinária)", "info": "O edital de 2016 da PCDF não tinha vaga para Medicina Veterinária, e o próximo ainda não saiu. Por isso o plano junta as matérias gerais de 2016 com o programa de Medicina Veterinária do Cebraspe em 2026, cobrado para perito no Maranhão e no Tocantins. Em 2016 foram 80 questões, metade de conhecimentos gerais e metade da área, e 4 discursivas. Veterinária vale mais: o plano começa por ela e por Português. Quando o novo edital sair, o plano será ajustado.", "banca": "IADES e Cebraspe (múltipla escolha com 5 alternativas). A banca do próximo edital ainda não foi definida. Use também provas de perito veterinário de outros estados, sem as anuladas", "local": true, "T": [], "MAT": {"ESP": "Medicina Veterinária", "PORT": "Língua Portuguesa", "CONST": "Noções de Direito Constitucional", "ADM": "Noções de Direito Administrativo", "PEN": "Noções de Direito Penal", "PP": "Noções de Direito Processual Penal", "RLM": "Matemática, Estatística e Raciocínio Lógico", "LEG": "Legislação Especial", "LODF": "Lei Orgânica do DF", "GEODF": "Aspectos Geopolíticos do DF"}, "PESO": {"ESP": 40, "PORT": 8, "CONST": 4, "ADM": 4, "PEN": 4, "PP": 4, "RLM": 6, "LEG": 3, "LODF": 3, "GEODF": 4}, "links": false, "gnome": {}};
 for (const k in CONC_EXTRA){ CONC[k] = Object.assign({trilha: /cfo|of$|cad$/.test(k) ? "oficial" : "praca"}, {emb: k.indexOf("of")>0 || k.indexOf("cfo")>0 ? "CFO" : CONC_EXTRA[k].car === "bm" ? "BM" : "PM"}, CONC_EXTRA[k]); }
 Object.assign(SHORT, SHORT_EXTRA);
@@ -1409,7 +1431,7 @@ CONC.cbmgocad = Object.assign({}, CONC.cbmgo, {nome:"Cadete · Bombeiro GO (CBMG
   info: CONC.cbmgo.info.replace("Soldado e Cadete seguem o mesmo plano até sair o novo edital.", "O Cadete fez prova com as mesmas matérias do Soldado no edital de 2022; o plano é o mesmo até sair o novo edital.")});
 { const ordem = ["cfo","pmgosd","cbmgocad","cbmgo","pmdfcfo","pmdfsd","cbmdfof","cbmdfsd","prf","pcdfag","pcdfodo","pcdfvet","pcmginv","pcmgesc"], o = {}; ordem.forEach(k => { if (CONC[k]) o[k] = CONC[k]; }); for (const k in CONC) if (!o[k]) o[k] = CONC[k]; for (const k in CONC) delete CONC[k]; Object.assign(CONC, o); }
 /* ---------- conteúdo protegido: planos de aula, edital, subtítulos e vídeos vêm do servidor só depois do login ---------- */
-const N_UNID = {"cfo": 139, "pmgosd": 139, "prf": 117, "cbmgo": 60, "cbmgocad": 60, "pmdfsd": 82, "pmdfcfo": 100, "cbmdfsd": 66, "cbmdfof": 52, "pcdfag": 95, "pcdfodo": 76, "pcdfvet": 103, "pcmginv": 85, "pcmgesc": 68};
+const N_UNID = {"cfo": 139, "pmgosd": 139, "prf": 117, "cbmgo": 60, "cbmgocad": 60, "pmdfsd": 82, "pmdfcfo": 100, "cbmdfsd": 66, "cbmdfof": 52, "pcdfag": 95, "pcdfodo": 76, "pcdfvet": 103, "pcmginv": 85, "pcmgesc": 68, "pctoi": 123, "pctop14": 64, "pctop1": 81, "pctop2": 64, "pctop3": 74, "pctovet": 104, "pctop5": 79, "pctop6": 64, "pctop7": 66, "pctop11": 60};
 for (const k in CONC) CONC[k].nT = N_UNID[k] || 0;
 const CONT_SRC = {pmgosd: "cfo", cbmgocad: "cbmgo"}, CONT = {}, CONT_ESP = {};
 const contSrc = c => CONT_SRC[c] || c;
@@ -1587,7 +1609,8 @@ function qzRender(){
   } else if (st === 0){
     corpo = `<small class="qk">${kc || "Escolha do cargo"}</small><h3>${curto ? "Em qual concurso você quer passar?" : "Qual é o seu cargo?"}</h3>
       <p class="lead">${curto ? "Escolha um só. Depois dá para trocar." : "Foque em um cargo só. Quando terminar todas as matérias dele, aí sim você inclui outro."}</p>
-      ${chips("cargo", Object.keys(CONC).map(k => [k, CONC[k].nome + (VENDAS.ativa && !temAcesso(k) ? (precoDe(k) ? " · " + precoDe(k) + "/mês" : " · assinatura") : "")]), QZ.cg ? d.cargo : "")}
+      ${chips("cargo", Object.keys(CONC).filter(k => !ehPeritoTO(k) || k === (ehPeritoTO(d.cargo) ? d.cargo : "pctop14")).map(k => ehPeritoTO(k) ? [k, "Perito Oficial · PCTO"] : [k, CONC[k].nome + (VENDAS.ativa && !temAcesso(k) ? (precoDe(k) ? " · " + precoDe(k) + "/mês" : " · assinatura") : "")]), QZ.cg ? d.cargo : "")}
+      ${QZ.cg && ehPeritoTO(d.cargo) ? `<div class="fld" id="qArea"><label>Qual é a sua área de perito?</label>${chips("cargo", Object.keys(PCTO_AREAS).map(k => [k, PCTO_AREAS[k][0]]), d.cargo)}<div class="muted" style="font-size:13px">Formação exigida: ${esc(PCTO_AREAS[d.cargo][2])}.${VENDAS.ativa && !temAcesso(d.cargo) ? (precoDe(d.cargo) ? " " + esc(precoDe(d.cargo)) + "/mês." : " Assinatura.") : ""}</div></div>` : ""}
       <div class="muted" style="font-size:13px">Outros concursos chegam em breve.</div>${curto ? "" : `
       <div class="fld"><label for="qMotivo">Por que você escolheu este cargo? (não vale só dinheiro)</label><textarea id="qMotivo" rows="3" class="qta" placeholder="Seus motivos aparecem para você nos dias difíceis.">${esc(d.motivo)}</textarea></div>
       <div class="fld"><label>Você se identifica com uns 80% das matérias do edital?</label>${chips("ident", [["sim","Sim, gosto de estudá-las"],["nao","Não muito"]], d.ident)}</div>
@@ -1662,6 +1685,8 @@ function qzRender(){
   });
   const mo = $("qMotivo"); if (mo) mo.oninput = () => d.motivo = mo.value;
   const pr = $("qProva"); if (pr) pr.onchange = () => { d.prova = pr.value; qzRender(); };
+  if (st === 1 && QZ.pv !== d.cargo){ const of = CONC[d.cargo].prova, meu = S.perfil && S.perfil.cargo === d.cargo && d.prova; // edital aberto: a data da prova já vem marcada
+    if (of && of > today() && !meu){ d.prova = of; d.semEdital = false; QZ.pv = d.cargo; setTimeout(qzRender, 0); } else if (QZ.pv && !of){ d.prova = ""; d.semEdital = true; QZ.pv = d.cargo; setTimeout(qzRender, 0); } else QZ.pv = d.cargo; }
   if (st === 1 && !d.prova){ const x = new Date(); x.setMonth(x.getMonth()+8); d.prova = iso(x); setTimeout(qzRender, 0); }
   const bk = $("qBack"); if (bk) bk.onclick = () => { QZ.step--; qzRender(); };
   const cl = $("qClose"); if (cl) cl.onclick = () => { $("quiz").classList.remove("on"); QZ = null; aplicaConcurso(); render(); paywall(); };
@@ -2025,7 +2050,7 @@ function fcS(){ const f = (S.fc = S.fc || {}); f.c = f.c || {}; f.l = f.l || {};
 const FC_DK = {}, FC_DK_ESP = {}; let FC_IDX = null;
 function fcBase(){ return (window.CFO || !/^https?:$/.test(location.protocol) && location.protocol !== "file:" ? "https://planotatico.github.io/" : "") + "baralhos/"; }
 /* planos novos aproveitam os baralhos de um concurso parecido, só nas matérias que o edital deles também cobra */
-const FC_IRMAO = {pcdfvet: ["pcdfag", ["PORT","CONST","ADM","PEN","PP"]]};
+const FC_IRMAO = {pctoi: ["pcdfag", ["PORT","CONST","ADM","PEN","PP","DH"]]}; for (const k in PCTO_AREAS) FC_IRMAO[k] = ["pcdfag", ["PORT"]]; FC_IRMAO.pcdfvet = ["pcdfag", ["PORT","CONST","ADM","PEN","PP"]];
 const fcCg = (mk, cg) => { const i = FC_IRMAO[cg]; return i && (mk || []).some(m => i[1].includes(m)) ? i[0] : cg; };
 function fcMk(d){ return (d.mk || []).find(k => MAT[k]) || ""; }
 async function fcIndice(){ if (FC_IDX) return FC_IDX; try { FC_IDX = (await (await fetch(fcBase() + "index.json?v=" + APP_V)).json()).baralhos || []; } catch(e){ FC_IDX = []; } return FC_IDX; }
@@ -4796,7 +4821,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Questões.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 110, PAGES = "https://planotatico.github.io/";
+const APP_V = 111, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
