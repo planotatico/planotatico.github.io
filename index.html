@@ -4257,11 +4257,12 @@ async function abrirAdminVendas(){
   sh.querySelectorAll("[data-copia]").forEach(b => b.onclick = async e => { e.preventDefault(); try { await navigator.clipboard.writeText(b.dataset.copia); toast("Link copiado"); } catch(x){ toast(b.dataset.copia); } });
   $("vCopia").onclick = async () => { try { await navigator.clipboard.writeText(wh); toast("Endereço copiado"); } catch(e){ $("vWh").select(); toast("Selecione e copie"); } };
   $("vSalvar").onclick = async () => {
-    const n = {ativa: $("vAtiva").checked, cursos: {}};
+    const n = {...cfg, ativa: $("vAtiva").checked, cursos: {}};   // mantém o que o painel não mostra (ex.: teste grátis)
+    for (const k in cfg.cursos || {}) n.cursos[k] = {...cfg.cursos[k]};
     sh.querySelectorAll("[data-k]").forEach(i => { const k = i.dataset.k; n.cursos[k] = n.cursos[k] || {}; n.cursos[k][i.dataset.f] = i.type === "checkbox" ? i.checked : i.value.trim(); });
     for (const k in n.cursos){ if (n.cursos[k].material && !/^https:\/\//.test(n.cursos[k].material)){ toast("O link do material precisa começar com https://"); return; }
       if (n.cursos[k].checkout && !/^https:\/\//.test(n.cursos[k].checkout)){ toast("O link do checkout precisa começar com https://"); return; } }
-    try { const x = await api({acao:"admin_cfg", t:c.t, cfg:n}); if (!x.ok){ toast(x.erro); return; } VENDAS = {ativa:n.ativa, cursos:n.cursos}; guardaV(); toast("Configuração salva"); } catch(e){ toast("Sem conexão"); }
+    try { const x = await api({acao:"admin_cfg", t:c.t, cfg:n}); if (!x.ok){ toast(x.erro); return; } VENDAS = {ativa:n.ativa, cursos:n.cursos, teste:Number(n.teste)||0}; guardaV(); toast("Configuração salva"); } catch(e){ toast("Sem conexão"); }
   };
   const dt = n => n ? new Date(n).toLocaleDateString("pt-BR") : "—";
   const dth = n => n ? new Date(n).toLocaleString("pt-BR").slice(0,17).replace(",", "") : "nunca";
@@ -4822,7 +4823,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Questões.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 112, PAGES = "https://planotatico.github.io/";
+const APP_V = 113, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
