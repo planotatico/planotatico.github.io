@@ -164,7 +164,7 @@
   async function aulasDe(cargo){
     if (CT[cargo]) return CT[cargo];
     const c = syncCfg(), R = {};
-    try { const r = await api({acao: "conteudo", t: c.t, c: cargo}); if (r.ok && r.x){ CT[cargo] = R; for (const row of (r.x.T || [])) R[row[0]] = row; for (const row of (r.x.TE || [])) R[row[0]] = R[row[0]] || row; } } catch(e){}
+    try { const r = await contBusca(cargo, c) || {}; if (r.ok && r.x){ CT[cargo] = R; for (const row of (r.x.T || [])) R[row[0]] = row; for (const row of (r.x.TE || [])) R[row[0]] = R[row[0]] || row; } } catch(e){}
     return R;
   }
   async function ficha(u){

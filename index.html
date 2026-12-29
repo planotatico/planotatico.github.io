@@ -1400,14 +1400,16 @@ CONC.cfo.emb = "CFO"; CONC.prf.emb = "PRF"; CONC.cfo.trilha = "oficial";
 Object.assign(CONC, {pmgosd: {nome:"Soldado · PMGO", curto:"Plano Soldado PMGO", kicker:"Rumo à farda", car:"pm", emb:"PM", trilha:"praca", T:T_CFO, MAT:MAT_CFO, PESO:{PORT:6, GO:4, CONST:6, ADM:5, PEN:7, PP:6, LPE:5, DPM:3, DPPM:3}, links:true,
   edital:"Edital-base: Instituto AOCP 2022 (Soldado)", info:"50 questões objetivas (15 de conhecimentos gerais e 35 específicos) e redação. Os específicos são os mesmos do Cadete: Penal, Constitucional, Processo Penal, Administrativo, Penal Militar, Processo Penal Militar e legislação. O plano usa as aulas do curso de Cadete do Estratégia, que cobrem esse conteúdo.",
   banca:CONC.cfo.banca, gnome:CONC.cfo.gnome}});
+Object.assign(SHORT_EXTRA, {ESP:"Específicos"});
+CONC_EXTRA.pcdfvet = {"nome": "Perito Criminal · Medicina Veterinária · PCDF", "curto": "Plano Perito Veterinário PCDF", "kicker": "Rumo à perícia", "car": "pc", "tema": "pcdf", "emb": "PC", "trilha": "praca", "edital": "Edital-base: IADES 2016 (Perito Criminal da PCDF) e Cebraspe 2026 (Medicina Veterinária)", "info": "O edital de 2016 da PCDF não tinha vaga para Medicina Veterinária, e o próximo ainda não saiu. Por isso o plano junta as matérias gerais de 2016 com o programa de Medicina Veterinária do Cebraspe em 2026, cobrado para perito no Maranhão e no Tocantins. Em 2016 foram 80 questões, metade de conhecimentos gerais e metade da área, e 4 discursivas. Veterinária vale mais: o plano começa por ela e por Português. Quando o novo edital sair, o plano será ajustado.", "banca": "IADES e Cebraspe (múltipla escolha com 5 alternativas). A banca do próximo edital ainda não foi definida. Use também provas de perito veterinário de outros estados, sem as anuladas", "local": true, "T": [], "MAT": {"ESP": "Medicina Veterinária", "PORT": "Língua Portuguesa", "CONST": "Noções de Direito Constitucional", "ADM": "Noções de Direito Administrativo", "PEN": "Noções de Direito Penal", "PP": "Noções de Direito Processual Penal", "RLM": "Matemática, Estatística e Raciocínio Lógico", "LEG": "Legislação Especial", "LODF": "Lei Orgânica do DF", "GEODF": "Aspectos Geopolíticos do DF"}, "PESO": {"ESP": 40, "PORT": 8, "CONST": 4, "ADM": 4, "PEN": 4, "PP": 4, "RLM": 6, "LEG": 3, "LODF": 3, "GEODF": 4}, "links": false, "gnome": {}};
 for (const k in CONC_EXTRA){ CONC[k] = Object.assign({trilha: /cfo|of$|cad$/.test(k) ? "oficial" : "praca"}, {emb: k.indexOf("of")>0 || k.indexOf("cfo")>0 ? "CFO" : CONC_EXTRA[k].car === "bm" ? "BM" : "PM"}, CONC_EXTRA[k]); }
 Object.assign(SHORT, SHORT_EXTRA);
 CONC.cbmgo.nome = "Soldado · Bombeiro GO (CBMGO)"; CONC.cbmgo.curto = "Plano Soldado CBMGO"; CONC.cbmgo.kicker = "Rumo ao quartel"; CONC.cbmgo.trilha = "praca"; CONC.cbmgo.emb = "BM";
 CONC.cbmgocad = Object.assign({}, CONC.cbmgo, {nome:"Cadete · Bombeiro GO (CBMGO)", curto:"Plano CFO CBMGO", kicker:"Rumo ao oficialato", trilha:"oficial", emb:"CFO",
   info: CONC.cbmgo.info.replace("Soldado e Cadete seguem o mesmo plano até sair o novo edital.", "O Cadete fez prova com as mesmas matérias do Soldado no edital de 2022; o plano é o mesmo até sair o novo edital.")});
-{ const ordem = ["cfo","pmgosd","cbmgocad","cbmgo","pmdfcfo","pmdfsd","cbmdfof","cbmdfsd","prf","pcdfag","pcdfodo","pcmginv","pcmgesc"], o = {}; ordem.forEach(k => { if (CONC[k]) o[k] = CONC[k]; }); for (const k in CONC) if (!o[k]) o[k] = CONC[k]; for (const k in CONC) delete CONC[k]; Object.assign(CONC, o); }
+{ const ordem = ["cfo","pmgosd","cbmgocad","cbmgo","pmdfcfo","pmdfsd","cbmdfof","cbmdfsd","prf","pcdfag","pcdfodo","pcdfvet","pcmginv","pcmgesc"], o = {}; ordem.forEach(k => { if (CONC[k]) o[k] = CONC[k]; }); for (const k in CONC) if (!o[k]) o[k] = CONC[k]; for (const k in CONC) delete CONC[k]; Object.assign(CONC, o); }
 /* ---------- conteúdo protegido: planos de aula, edital, subtítulos e vídeos vêm do servidor só depois do login ---------- */
-const N_UNID = {"cfo": 139, "pmgosd": 139, "prf": 117, "cbmgo": 60, "cbmgocad": 60, "pmdfsd": 82, "pmdfcfo": 100, "cbmdfsd": 66, "cbmdfof": 52, "pcdfag": 95, "pcdfodo": 76, "pcmginv": 85, "pcmgesc": 68};
+const N_UNID = {"cfo": 139, "pmgosd": 139, "prf": 117, "cbmgo": 60, "cbmgocad": 60, "pmdfsd": 82, "pmdfcfo": 100, "cbmdfsd": 66, "cbmdfof": 52, "pcdfag": 95, "pcdfodo": 76, "pcdfvet": 103, "pcmginv": 85, "pcmgesc": 68};
 for (const k in CONC) CONC[k].nT = N_UNID[k] || 0;
 const CONT_SRC = {pmgosd: "cfo", cbmgocad: "cbmgo"}, CONT = {}, CONT_ESP = {};
 const contSrc = c => CONT_SRC[c] || c;
@@ -1470,6 +1472,8 @@ function contLimpa(){ for (const k in CONTX) delete CONTX[k]; try { Object.keys(
 function robo(){ // navegador controlado por automação (robôs, agentes de IA): não recebe o conteúdo pago
   try { return !!navigator.webdriver && !(ACC && ACC.dono) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname); } catch(e){ return false; }
 }
+/* planos com o edital no próprio site (CONC[c].local) não passam pelo servidor de conteúdo */
+const contBusca = (c, cf) => CONC[c] && CONC[c].local ? Promise.resolve().then(() => fetch((window.CFO || location.protocol === "file:" ? "https://planotatico.github.io/" : "") + "editais/" + c + ".json?v=" + APP_V)).then(r => r.ok ? r.json() : null).then(x => x && Array.isArray(x.T) ? {ok: true, x} : null) : api({acao: "conteudo", t: cf.t, c});
 function contGaranta(c, forcar){
   c = c || cargoAtual(); const src = contSrc(c), cf = syncCfg();
   if (!cf) return Promise.resolve(false);
@@ -1477,7 +1481,7 @@ function contGaranta(c, forcar){
   if (!forcar && CONT[src] && !CONT[src].parcial && CONT[src].fresco) return Promise.resolve(true);
   if (!CONT[src]) contCache(c);
   if (CONT_ESP[src] && !forcar) return CONT_ESP[src];
-  return CONT_ESP[src] = api({acao: "conteudo", t: cf.t, c}).then(r => {
+  return CONT_ESP[src] = contBusca(c, cf).then(r => {
     delete CONT_ESP[src];
     if (r && r.erro === "limite") toast("Limite diário de downloads de conteúdo atingido. Amanhã libera de novo.");
     if (!r || !r.ok) return !!CONT[src];
@@ -2020,6 +2024,9 @@ const FC_NOVOS_DIA = 20;
 function fcS(){ const f = (S.fc = S.fc || {}); f.c = f.c || {}; f.l = f.l || {}; f.p = f.p || {}; f.dk = f.dk || {}; return f; }
 const FC_DK = {}, FC_DK_ESP = {}; let FC_IDX = null;
 function fcBase(){ return (window.CFO || !/^https?:$/.test(location.protocol) && location.protocol !== "file:" ? "https://planotatico.github.io/" : "") + "baralhos/"; }
+/* planos novos aproveitam os baralhos de um concurso parecido, só nas matérias que o edital deles também cobra */
+const FC_IRMAO = {pcdfvet: ["pcdfag", ["PORT","CONST","ADM","PEN","PP"]]};
+const fcCg = (mk, cg) => { const i = FC_IRMAO[cg]; return i && (mk || []).some(m => i[1].includes(m)) ? i[0] : cg; };
 function fcMk(d){ return (d.mk || []).find(k => MAT[k]) || ""; }
 async function fcIndice(){ if (FC_IDX) return FC_IDX; try { FC_IDX = (await (await fetch(fcBase() + "index.json?v=" + APP_V)).json()).baralhos || []; } catch(e){ FC_IDX = []; } return FC_IDX; }
 function fcCarrega(id){
@@ -2034,7 +2041,7 @@ function fcTodos(){
   const out = Object.entries(fcS().c).filter(([id,c]) => !c.del).map(([id,c]) => Object.assign({id}, c));
   const cg = cargoAtual();
   for (const k in FC_DK){ const ativo = !!fcS().dk[k], d = FC_DK[k], mk = fcMk(d);
-    d.c.forEach((x, i) => { if (x.k && !x.k.split(",").includes(cg)) return; const id = "d:" + k + ":" + x.i, p = fcS().p[id]; if (p && p.sus) return; if (!ativo && !(p && p.rp)) return; out.push(Object.assign({id, f: x.f, v: x.v, t: x.t, m: mk, dk: k, cr: i, rp: 0, iv: 0, ef: 2.5}, p || {})); }); }
+    d.c.forEach((x, i) => { if (x.k && !x.k.split(",").includes(fcCg(mk ? [mk] : [], cg))) return; const id = "d:" + k + ":" + x.i, p = fcS().p[id]; if (p && p.sus) return; if (!ativo && !(p && p.rp)) return; out.push(Object.assign({id, f: x.f, v: x.v, t: x.t, m: mk, dk: k, cr: i, rp: 0, iv: 0, ef: 2.5}, p || {})); }); }
   return out;
 }
 function fcRec(id){ return id.startsWith("d:") ? (fcS().p[id] = fcS().p[id] || {}) : fcS().c[id]; }
@@ -2113,14 +2120,14 @@ function fcPalAula(t){ const p = fcPalavras(t); for (const w of [...p]) (FC_SIN[
 const FC_POR_AULA = 15; // cartões de fixação por aula; os mesmos voltam nas revisões de 48h, 7 e 30 dias
 async function fcDaAula(id, rev){ // cartões ligados ao assunto da aula: os criados nela e os dos baralhos prontos da mesma matéria (rev: inclui os que ainda não venceram no Anki)
   const x = byId(id); if (!x) return [];
-  const m = x[I_MAT], pal = fcPalAula(x[I_TIT]), cg = cargoAtual(), t = today();
+  const m = x[I_MAT], pal = fcPalAula(x[I_TIT]), cg = cargoAtual(), cgf = fcCg([m], cg), t = today();
   const meus = fcTodos().filter(c => c.a === id);
   const lst = await fcIndice(), achados = [];
   const dks = [];
-  for (const d of lst.filter(d => ((d.mk || []).includes(m) || d.src === "sb") && (!d.nk || d.nk[cg]))){ try { dks.push([d, await fcCarrega(d.id)]); } catch(e){} }
-  const notaTop = fcNotaTopicos([...new Set(dks.flatMap(([d, dk]) => dk.c.filter(c => !c.k || c.k.split(",").includes(cg)).map(c => c.t)))], x[I_TIT]);
+  for (const d of lst.filter(d => ((d.mk || []).includes(m) || d.src === "sb") && (!d.nk || d.nk[fcCg(d.mk, cg)]))){ try { dks.push([d, await fcCarrega(d.id)]); } catch(e){} }
+  const notaTop = fcNotaTopicos([...new Set(dks.flatMap(([d, dk]) => dk.c.filter(c => !c.k || c.k.split(",").includes(cgf)).map(c => c.t)))], x[I_TIT]);
   for (const [d, dk] of dks){
-    dk.c.forEach((c, i) => { if (c.k && !c.k.split(",").includes(cg)) return; const n = c.au ? (c.au.includes(id) ? 99 : 0) : notaTop[c.t]; if (!n) return; const cid = "d:" + d.id + ":" + c.i, p = fcS().p[cid] || {}; if (p.sus) return;
+    dk.c.forEach((c, i) => { if (c.k && !c.k.split(",").includes(cgf)) return; const n = c.au ? (c.au.includes(id) ? 99 : 0) : notaTop[c.t]; if (!n) return; const cid = "d:" + d.id + ":" + c.i, p = fcS().p[cid] || {}; if (p.sus) return;
       achados.push(Object.assign({id: cid, f: c.f, v: c.v, t: c.t, m, dk: d.id, cr: i, rp: 0, iv: 0, ef: 2.5, _n: n}, p)); });
   }
   const pri = c => (!c.rp ? 0 : c.due <= t ? 1 : 2), ja = new Set(meus.map(c => c.id));
@@ -2669,8 +2676,8 @@ function fcBaralhos(){
     <div id="fbProntos" class="fcBars"><div class="muted">Carregando…</div></div>
     <button class="btn ghost" id="fbFecha">Fechar</button>`;
   fcIndice().then(lst => { const box = sh.querySelector("#fbProntos"); if (!box) return;
-    const cg = cargoAtual(), meus = lst.filter(d => !d.nk || d.nk[cg]);
-    box.innerHTML = meus.length ? `<div class="muted">Só o que cai em ${esc(CONC[cg].nome)}.</div>` + meus.map(d => `<div class="item"><div class="txt"><div class="tt">${esc(d.nome)}</div><div class="muted">${d.nk ? d.nk[cg] : d.n} cartões</div></div>${fcS().dk[d.id] ? `<button class="btn small ghost" data-fbdes="${d.id}">Desativar</button>` : `<button class="btn small" data-fbat="${d.id}">Ativar</button>`}</div>`).join("") : lst.length ? `<div class="muted">Ainda não há baralhos prontos para ${esc(CONC[cg].nome)}.</div>` : `<div class="muted">Não consegui carregar a lista agora. Confira a internet.</div>`;
+    const cg = cargoAtual(), meus = lst.filter(d => !d.nk || d.nk[fcCg(d.mk, cg)]);
+    box.innerHTML = meus.length ? `<div class="muted">${FC_IRMAO[cg] ? "Matérias do seu edital. Alguns cartões podem ir além do que ele pede." : `Só o que cai em ${esc(CONC[cg].nome)}.`}</div>` + meus.map(d => `<div class="item"><div class="txt"><div class="tt">${esc(d.nome)}</div><div class="muted">${d.nk ? d.nk[fcCg(d.mk, cg)] : d.n} cartões</div></div>${fcS().dk[d.id] ? `<button class="btn small ghost" data-fbdes="${d.id}">Desativar</button>` : `<button class="btn small" data-fbat="${d.id}">Ativar</button>`}</div>`).join("") : lst.length ? `<div class="muted">Ainda não há baralhos prontos para ${esc(CONC[cg].nome)}.</div>` : `<div class="muted">Não consegui carregar a lista agora. Confira a internet.</div>`;
     box.querySelectorAll("[data-fbat]").forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = "Baixando…"; try { await fcCarrega(b.dataset.fbat); fcS().dk[b.dataset.fbat] = 1; save(); toast("Baralho ativado"); fcBaralhos(); } catch(e){ toast("Sem conexão. Tente de novo"); b.disabled = false; b.textContent = "Ativar"; } });
     box.querySelectorAll("[data-fbdes]").forEach(b => b.onclick = () => { if (b.dataset.ok !== "1"){ b.dataset.ok = "1"; b.textContent = "Toque de novo"; return; } fcS().dk[b.dataset.fbdes] = 0; save(); toast("Baralho desativado. Seu progresso fica guardado"); fcBaralhos(); });
   });
@@ -4789,7 +4796,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Questões.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 109, PAGES = "https://planotatico.github.io/";
+const APP_V = 110, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
