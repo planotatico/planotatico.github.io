@@ -3691,6 +3691,7 @@ function talvezInst(){
     if (INST_SES) return;
     if (!instPode()){ if (++n < 8) INST_T = setTimeout(tenta, 1500); return; }
     const conv = await convDevido(); if (!instPode()) return;
+    if (semDevida()){ abrirSemana(); return; }
     if (!facil() && !S.instOff && !instVisto()) abrirInstrutor(conv); else if (conv) abrirConvite(); };
   INST_T = setTimeout(tenta, 1500);
 }
@@ -3713,6 +3714,28 @@ function instLista(d){
   const li = (cls, tit, l, tx) => l.length ? `<div class="instBl${cls}"><b>${tit}</b>${l.slice(0, 3).map(o => `<span>${esc(tx(o))}</span>`).join("")}${l.length > 3 ? `<span class="muted">e mais ${l.length - 3}</span>` : ""}</div>` : "";
   const t = today(), at = d.rv.filter(o => o.n.d < t), hj = d.rv.filter(o => o.n.d === t), nm = x => nomeAtiv(x[I_MAT]) + " · " + x[I_TIT];
   return li(" late", plr(at.length, "revisão atrasada", "revisões atrasadas"), at, o => nm(o.x)) + li("", plr(hj.length, "revisão para hoje", "revisões para hoje"), hj, o => nm(o.x)) + li("", plr(d.aulas.length, "aula nova", "aulas novas") + (d.folga ? (d.aulas.length === 1 ? " · opcional" : " · opcionais") : ""), d.aulas, nm);
+}
+/* ---------- fechamento da semana: toda sexta, 1 vez, só para quem ainda não bateu a meta de aulas ou de horas ---------- */
+function semFalta(){ // o que falta para a meta dos últimos 7 dias; null = meta batida ou aluno novo demais para cobrar
+  metaAtualiza(); const m = S.met, pf = S.perfil; if (!m || !pf || (pf.feito && pf.feito > add(today(), -6))) return null;
+  const aulas = Math.max(0, (m.meta7 || 0) - (m.aulas7 || 0)), horas = Math.max(0, Math.round(((m.metaH7 || 0) - (m.h7 || 0)) * 10) / 10);
+  return aulas || horas ? {m, aulas, horas} : null;
+}
+function semDevida(){ return !S.instOff && parse(today()).getDay() === 5 && S.semd !== today() && !!semFalta(); }
+function semFrase(f){
+  const m = f.m, zero = !m.aulas7 && !m.h7;
+  return (zero ? "Esta semana você ainda não estudou pelo plano." : "A meta da semana ainda não fechou.") + " " +
+    (m.late ? `Comece ${m.late === 1 ? "pela revisão atrasada" : "pelas revisões atrasadas"} e depois faça uma aula. Uma já conta.` : zero ? "Faça só a primeira aula hoje. O importante é voltar." : "Ainda dá para avançar hoje: faça a próxima aula do plano.");
+}
+function abrirSemana(){
+  const f = semFalta(); if (!f) return;
+  INST_SES = true; const c = syncCfg(); S.semd = S.instd = today(); lsPoe(".instd", today() + "|" + ((c && c.u) || "")); save();
+  const v = n => String(n).replace(".", ","), m = f.m, sh = $("sheet"), lin = (t, a, b) => b ? `<div class="instBl"><b>${t}</b><span>${a} de ${b}</span></div>` : "";
+  sh.innerHTML = `<div class="mascDlg" id="instMasc"></div><h2 style="margin:0;text-align:center">${esc(instNome() ? instNome() + ", hoje é sexta" : "Hoje é sexta, aluno")}</h2><p class="instTx">${esc(semFrase(f))}</p>
+    <div class="instLs">${lin("Aulas nos últimos 7 dias", m.aulas7, m.meta7)}${lin("Horas nos últimos 7 dias", v(m.h7) + "h", m.metaH7 ? v(m.metaH7) + "h" : "")}${m.late ? `<div class="instBl late"><b>${plr(m.late, "revisão atrasada", "revisões atrasadas")}</b></div>` : ""}</div>
+    <div class="row instBt"><button class="btn" id="semVai">Estudar agora</button><button class="btn ghost" id="semFecha">Fechar</button></div>`;
+  $("dlg").classList.add("open"); sh.scrollTop = 0; mascAnim($("instMasc"), "relogio", 118);
+  $("semFecha").onclick = closeDlg; $("semVai").onclick = () => { closeDlgQuiet(); tab = "hoje"; render(); };
 }
 function abrirInstrutor(conv){
   INST_SES = true; const c = syncCfg(); S.instd = today(); lsPoe(".instd", today() + "|" + ((c && c.u) || ""));
@@ -4823,7 +4846,7 @@ function tecPrevia(){
     $("tecPrev").innerHTML = `<div class="alert ok on">${n ? `<b>${pl(n, "questão lançada", "questões lançadas")}.</b> O resultado já aparece na aba Questões.` : "Tudo isso já estava lançado."}</div>`; $("tecPrev").scrollIntoView({block: "nearest"}); }; }
 /* ==================== fim do TEC CONCURSOS ==================== */
 /* ---------- atualização automática (GitHub Pages) ---------- */
-const APP_V = 113, PAGES = "https://planotatico.github.io/";
+const APP_V = 114, PAGES = "https://planotatico.github.io/";
 async function checkUpdate(){
   if (!navigator.onLine || QZ || TOUR_I >= 0 || document.querySelector("#dlg.open, #leiseca.on, #central.on")) return; // não recarrega no meio do diagnóstico ou de uma sessão
   if (!window.CFO){ // no navegador: se saiu versão nova, recarrega já com ela (sem esperar o cache)
